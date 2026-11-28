@@ -1,25 +1,16 @@
 # Contributing
 
-Thank you for your interest in contributing to the Artie project!
-We welcome contributions to help improve and expand the capabilities of Artie Framework,
-so long as they align with the project's vision (or especially if they fix bugs :D)
+Thank you for your interest in contributing to the Artie project! We welcome contributions to help improve and expand the capabilities of Artie Framework, so long as they align with the project's vision (or especially if they fix bugs :D)
 
 ## Vision
 
 So what is the vision?
 
-**Artie Framework** seeks to be a reliable and easy-to-use robotics platform for citizen scientists and professional
-researchers alike, particularly for the field of developmental robotics.
+**Artie Framework** seeks to be a reliable and easy-to-use robotics platform for citizen scientists and professional researchers alike, particularly for the field of developmental robotics.
 
-**Artie00** seeks to be a fully open source, 3D-printable robot that is as affordable as possible,
-while still being easy to use and extend. The 00 means this is the very first version of Artie,
-and it represents a human infant that is 0 months old. Future Arties might be Artie03 (3-month old), Artie06 (6-month old),
-etc. Each Artie's main purpose is for data collection and testing developmental robotics theories,
-but a side effect of this is that Artie can also be used for education and hobbyist robotics.
+**Artie00** seeks to be a fully open source, 3D-printable robot that is as affordable as possible, while still being easy to use and extend. The 00 means that it represents a human infant that is 0 months old. Future Arties might be Artie03 (3-month old), Artie06 (6-month old), etc. Each Artie's main purpose is for data collection and testing developmental robotics theories, but a side effect of this is that Artie can also be used for education and hobbyist robotics.
 
-The so-called "north star" is that one day we will build a robot that is indistinguishable from a human infant in terms
-of its learning and development. There is obviously a long way to go before we reach that point, but every contribution
-that helps us get closer to that goal is welcome!
+The so-called "north star" is that one day we will build a robot that is indistinguishable from a human infant in terms of its learning and development. There is obviously a long way to go before we reach that point, but every contribution that helps us get closer to that goal is welcome!
 
 To that end, we have compiled a list of requirements for Artie.
 TODO: Link to the list of requirements when it is ready.
