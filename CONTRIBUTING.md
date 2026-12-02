@@ -13,7 +13,7 @@ So what is the vision?
 The so-called "north star" is that one day we will build a robot that is indistinguishable from a human infant in terms of its learning and development. There is obviously a long way to go before we reach that point, but every contribution that helps us get closer to that goal is welcome!
 
 To that end, we have compiled a list of requirements for Artie in two flavors:
-* Engineering requirements (indexed and with a glossary in [Artie Requirements](./docs/requirements/README.md)):
+* Engineering requirements (indexed and with a glossary in [Artie Requirements](./docs/requirements/README.md)). These are the more traditional software and hardware requirements:
   - [Driver Requirements](./docs/requirements/driver-requirements.md) - The requirements for the SBC driver layer
   - [Firmware Requirements](./docs/requirements/firmware-requirements.md) - The requirements for the MCU firmware layer, including the bootloader
   - [Yocto Image Requirements](./docs/requirements/yocto-image-requirements.md) - The requirements for the operating system images on the SBCs
@@ -25,15 +25,10 @@ To that end, we have compiled a list of requirements for Artie in two flavors:
   - [Simulator Requirements](./docs/requirements/simulator-requirements.md) - The requirements for the Artie Simulator, a simulated 3D environment for testing Artie without a physical robot
   - [Artie00 Electrical Requirements](https://github.com/ArtieBots/Artie00/blob/main/docs/requirements/electronic-design-requirements.md) - The requirements for Artie00's electronics
   - [Artie00 Mechanical Requirements](https://github.com/ArtieBots/Artie00/blob/main/docs/requirements/mechanical-design-requirements.md) - The requirements for Artie00's mechanical design
-* Research requirements
-  - []
-
-The engineering requirements are the more traditional software and hardware requirements. Each is kept alongside the
-contribution guide for the component it covers.
-
-The research requirements are unlike your typical engineering requirements document. They consist of a list of
-developmental biology and psychology research results that provide a snapshot at different timepoints in human development
-with links to the original research papers. If Artie replicates these results, he meets the requirements of being human.
+* Research requirements (indexed in [Research Requirements](./docs/requirements/research/README.md)). These are unlike your typical engineering requirements documents. They consist of a list of developmental biology and psychology research findings that provide a snapshot at different timepoints in human development with links to the original research papers. If Artie replicates these findings, he meets the requirements of being human:
+  - [Auditory Requirements](./docs/requirements/research/auditory.md)
+  - [Motor Requirements](./docs/requirements/research/motor.md)
+  - [Visual Requirements](./docs/requirements/research/visual.md)
 
 ## Contribution Philosophy
 
@@ -52,7 +47,7 @@ Broadly, there are a few classes of contributions:
 ## AI Policy
 
 We adopt the same philosophy as many other OSS repositories. In particular, our policy
-is taken (with some minor modifications) **verbatim from Numpy** (see here: [Numpy 2.5 AI Policy](https://numpy.org/doc/stable/dev/ai_policy.html)).
+is taken (with some modifications) **verbatim from Numpy** (see here: [Numpy 2.5 AI Policy](https://numpy.org/doc/stable/dev/ai_policy.html)).
 
 "AI" herein refers to generative AI tools like large language models (LLMs) that can generate, edit, and review software code, create and manipulate images, or generate human-like communication.
 
@@ -140,7 +135,9 @@ and `artie-tool workspace status` shows where each one currently resolves to. Se
 
 ## Contribution Guide
 
-Please read the following documents for more information on contributing:
+**TODO**: Stitch the requirements and research contribution documentation into the doc tree in the way that is most intuitive
+
+Please read the following documents for more information on contributing to the Artie Framework itself. For research contributions, including extending our reference robot, please see the [Research Roadmap](https://github.com/ArtieBots/Artie/blob/main/docs/contributing/research-roadmap.md):
 
 1. [Release process](https://github.com/ArtieBots/ArtieTool/blob/main/docs/contributing/release-process.md)
 1. [Versioning and releases](./docs/contributing/versioning.md)

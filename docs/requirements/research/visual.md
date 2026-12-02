@@ -24,7 +24,7 @@ What a human infant (or fetus) can see, attend to, and tell apart, at a particul
 - **Finding:** Fetuses can distinguish between face-like and non-face-like visual stimuli (and will engage more with face-like stimuli)
 - **Age:** Fetus
 - **Source:** Reid et al., *The Human Fetus Preferentially Engages with Face-like Visual Stimuli*. DOI [10.1016/j.cub.2017.05.044](https://doi.org/10.1016/j.cub.2017.05.044) (`reid-fetus`)
-- **Paradigm:** *TODO*
+- **Paradigm:** 4D ultrasound of third-trimester fetuses' head turns towards upright versus inverted face-like light patterns projected through the uterine wall. *(From the abstract; check against the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** See also [F-V5](#f-v5-eye-contact).
 
@@ -33,16 +33,16 @@ What a human infant (or fetus) can see, attend to, and tell apart, at a particul
 - **Finding:** Newborns will view themselves in a mirror for longer if it matches their physical experience.
 - **Age:** Newborn
 - **Source:** Filippetti et al., *Body Perception in Newborns*. DOI [10.1016/j.cub.2013.10.017](https://doi.org/10.1016/j.cub.2013.10.017) (`filippetti-body`)
-- **Paradigm:** *TODO*
+- **Paradigm:** Preferential looking at an upright (or, as control, inverted) infant face being stroked in synchrony versus out of synchrony with stroking of the newborn's own face. *(From the abstract; check against the full text.)*
 - **Reproduced when:** *TODO*
-- **Notes:** Intermodal (visual and the infant's own bodily sensation).
+- **Notes:** Intermodal (visual and the infant's own bodily sensation). *(From the abstract: the stimulus is not a mirror but a video of an infant face stroked in or out of synchrony with stroking of the newborn's own face; the effect holds only for an upright face.)*
 
 ## F-V3: Physical causality
 
 - **Finding:** Newborns "prefer" (not sure what they mean by this - the abstract does not say) causal interactions of events to simultaneous ones.
 - **Age:** Newborn
 - **Source:** Mascalzoni et al., *The cradle of causal reasoning: newborns’ preference for physical causality*. DOI [10.1111/desc.12018](https://doi.org/10.1111/desc.12018) (`mascalzoni-causal`)
-- **Paradigm:** *TODO*
+- **Paradigm:** Preferential looking at Michotte launching events versus delayed-launching and non-causal events, in newborns a few hours old. *(From the abstract; check against the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** -
 
@@ -60,7 +60,7 @@ What a human infant (or fetus) can see, attend to, and tell apart, at a particul
 - **Finding:** Newborns (2-to-5-day olds) look at images of people making eye contact with them preferentially.
 - **Age:** 2-5 days
 - **Source:** Farroni et al., *Eye contact detection in humans from birth*. DOI [10.1073/pnas.152159999](https://doi.org/10.1073/pnas.152159999) (`farroni-eyecontact`)
-- **Paradigm:** *TODO*
+- **Paradigm:** Preferential looking at faces with direct versus averted gaze in 2- to 5-day-olds; a second experiment measures 4-month-olds' brain electrical activity to faces with direct gaze. *(From the abstract; check against the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** The results here are quite black/white. Infants pay vastly more attention to faces that are making eye contact with them as opposed to faces that are not. And this effect is clear from essentially birth. This paired with the [F-V1](#f-v1-face-like-stimuli-before-birth) paper seems to indicate that humans are hard-wired to attend to eye contact. See [10.1016/j.jecp.2006.08.001](https://doi.org/10.1016/j.jecp.2006.08.001) for further details.
 
@@ -78,7 +78,7 @@ What a human infant (or fetus) can see, attend to, and tell apart, at a particul
 - **Finding:** Newborns attend more to novel faces than ones they have seen before, except a caregiver’s face.
 - **Age:** Newborn
 - **Source:** Cecchini et al., *Newborn preference for a new face vs. a previously seen communicative or motionless face*. DOI [10.1016/j.infbeh.2011.04.002](https://doi.org/10.1016/j.infbeh.2011.04.002) (`cecchini-novelface`)
-- **Paradigm:** *TODO*
+- **Paradigm:** Visual preference between a new face and a known face, after newborns were exposed either to a communicative face or to a still face. *(From the abstract; check against the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** Not open access.
 
@@ -105,15 +105,15 @@ What a human infant (or fetus) can see, attend to, and tell apart, at a particul
 - **Finding:** Infants’ face tracking behavior declines over their first 5 months of life.
 - **Age:** 0-5 months
 - **Source:** Johnson et al., *Newborns' preferential tracking of face-like stimuli and its subsequent decline*. DOI [10.1016/0010-0277(91)90045-6](https://doi.org/10.1016/0010-0277(91)90045-6) (`johnson-tracking`)
-- **Paradigm:** *TODO*
+- **Paradigm:** Following a slowly moving schematic face, a scrambled face or a blank stimulus with head and eyes, within the first hour of life; then a different technique to trace preferential tracking over the first five months. *(From the abstract; check against the full text.)*
 - **Reproduced when:** *TODO*
-- **Notes:** Not open access.
+- **Notes:** Not open access. *(From the abstract: the decline in preferential tracking happens during the second month.)*
 
 ## F-V11: Preference for female faces
 
-- **Finding:** Newborns attend more to female faces than to male faces, and their ability to distinguish between sex is based on the facial features, not external features like hair.
-- **Age:** Newborn
+- **Finding:** 3-4 month old infants attend more to female faces than to male faces, and their ability to distinguish between sex is based on the facial features, not external features like hair.
+- **Age:** 3-4 months
 - **Source:** Quinn et al., *Representation of the Gender of Human Faces by Infants: A Preference for Female*. DOI [10.1068/p3331](https://doi.org/10.1068/p3331) (`quinn-gender`)
-- **Paradigm:** *TODO*
+- **Paradigm:** Visual preference after familiarization with female or male faces, plus spontaneous preference tests, in infants aged 3 to 4 months. *(From the abstract; check against the full text.)*
 - **Reproduced when:** *TODO*
-- **Notes:** Not open access.
+- **Notes:** Not open access. *(From the abstract: the infants were 3 to 4 months old, not newborns, and infants raised by a male primary caregiver tended to prefer male faces.)*

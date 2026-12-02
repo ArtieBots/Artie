@@ -34,19 +34,18 @@ A project has one or more of these types:
 
 ## Project format
 
-**TODO**: Update this to match what we've landed on for format in the P1 project file.
-
-Each project is a file named `P<n>-<short-name>.md`, that follows the following template:
+Each project is a file named `P<n>-<short-name>.md`, with the sections below.
+[P1](./P1-oral-cavity.md) is the worked example.
 
 | Section | Contents |
 |---|---|
-| **Summary** | The goal. |
-| **Type** | Reproduce, Engineer, and/or Theory. |
-| **Status** | Idea, Proposed, Active, Done, or Dropped. |
-| **Targets** | The findings (`F-…`) it aims to reproduce. |
-| **Theories** | The theories (`T-…`) it tests or builds on. |
-| **Builds on** | Robotics references (`R…`), other references, and earlier projects. |
-| **Engineering requirements** | New requirements for the Artie project and for the Artie in question. |
-| **Outputs** | What it produces: hardware, software, data, papers. |
-| **Leads to** | Projects that depend on it. |
+| **Summary** | What the project seeks to do, as a short list of goals. |
+| **Status** | *Idea*, *Under review*, *Active*, *Done*, or *Dropped*, with a line on where it stands. |
+| **Outputs** | Three tables, one for each [project type](#project-types) the project has (omit a table the project has no deliverables for):<br>- **Findings deliverables** (Reproduce): each finding (`F-…`) the robot will reproduce - finding, explanation, verification method.<br>- **Engineering deliverables** (Engineer): what the Artie Framework and the Artie will be capable of - deliverable, explanation, verification method.<br>- **Research deliverables** (Theory): what the project contributes to research, including the theories (`T-…`) it tests - deliverable, explanation, publication. A short paragraph before the table describes the intended publication. |
+| **Literature that feeds into this project** | Robotics references (`R…`), findings and theories it draws on, other references, and the literature still to be reviewed. |
+| **Changes to engineering requirements** | The changes the project needs in each component's requirements, grouped by requirements file. |
+| **Implementation plan** | The phases the work happens in, in order. |
+| **Projects this one unlocks** | A table of the projects that depend on it, and why each needs it. |
 | **Open questions** | Decisions still to be made. |
+| **Appendix 1: Verification methodologies** | The verification methods in full detail, including a [plausibility protocol](../biological-plausibility.md#the-protocol) for each finding or theory the research deliverables test (in P1, `P1-BP1`). |
+| **Appendix 2: Implementation details** | A scratch space for proposing implementation details and narrowing them down to a plan. |

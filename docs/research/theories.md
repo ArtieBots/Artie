@@ -9,7 +9,6 @@ theories in their own right.
 Each entry lists the findings it bears on (**Explains**) once that has been worked out.
 
 **TODO**: trace each paper to the [findings](../requirements/research/README.md) that it tries to explain.
-**TODO**: Go through and add "TODO" to each entry that needs a finding.
 
 | ID | Theory | Modality |
 |---|---|---|
