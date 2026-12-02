@@ -21,7 +21,7 @@ What a human infant can hear, and what it can tell apart (auditorally), at a par
 - **Finding:** Newborns are capable of sound localization to at least hemifield accuracy
 - **Age:** Newborn
 - **Source:** Morrongiello et al., *Sound localization in newborn human infants*. DOI [10.1002/dev.420270805](https://doi.org/10.1002/dev.420270805) (`morrongiello-localization`)
-- **Paradigm:** *TODO*
+- **Paradigm:** Head-turn localization: newborns' head turns towards a sound source, in two experiments with different psychophysical procedures, including shifting the location of an ongoing sound within a hemifield. *(From the abstract; check against the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** Not open access
 
@@ -30,7 +30,7 @@ What a human infant can hear, and what it can tell apart (auditorally), at a par
 - **Finding:** Newborns can distinguish between speech and non-speech
 - **Age:** Newborn
 - **Source:** Vouloumanos and Werker, *Listening to language at birth: evidence for a bias for speech in neonates*. DOI [10.1111/j.1467-7687.2007.00549.x](https://doi.org/10.1111/j.1467-7687.2007.00549.x) (`vouloumanos-listening`)
-- **Paradigm:** *TODO*
+- **Paradigm:** High-amplitude sucking: newborns' sucking controls what they hear, comparing speech with non-speech analogues matched on key spectral and temporal properties. *(From the abstract; check against the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** -
 
@@ -39,7 +39,7 @@ What a human infant can hear, and what it can tell apart (auditorally), at a par
 - **Finding:** Newborns can distinguish between mother’s voice and other voices
 - **Age:** Newborn
 - **Source:** DeCasper and Fifer, *Of Human Bonding: Newborns Prefer Their Mothers' Voices*. DOI [10.1126/science.7375928](https://doi.org/10.1126/science.7375928) (`decasper-bonding`)
-- **Paradigm:** *TODO*
+- **Paradigm:** Contingent non-nutritive sucking: sucking in one pattern plays the mother's voice, in another a different woman's voice; preference is which pattern the newborn produces more. *(From the abstract; check against the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** -
 
@@ -66,7 +66,7 @@ What a human infant can hear, and what it can tell apart (auditorally), at a par
 - **Finding:** Newborns can discriminate between different languages (but only between certain languages).
 - **Age:** Newborn
 - **Source:** Nazzi et al., *Language discrimination by newborns: Toward an understanding of the role of rhythm*. DOI [10.1037/0096-1523.24.3.756](https://doi.org/10.1037/0096-1523.24.3.756) (`nazzi-discrimination`)
-- **Paradigm:** *TODO*
+- **Paradigm:** Discrimination of low-pass filtered sentences (prosody kept, segments removed) between pairs and groups of foreign languages, in French newborns. The response measure is not given in the abstract. *(From the abstract; check against the full text.)*
 - **Reproduced when:** *TODO*
 - **Evidence:** *TODO*
 - **Notes:** -

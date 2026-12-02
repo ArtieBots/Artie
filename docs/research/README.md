@@ -26,7 +26,19 @@ robotics (R…)   ──┘     e.g. P1 oral       e.g. Artie00 mechanical
                         cavity             and electrical requirements
 ```
 
-**TODO**: Once the engineering requirements have been met for the project, the project's research steps begin, which involve running the developed robot through findings-reproducing experiments and through novel experiments that lead us to supporting a particular theory of human development or which show off a particular engineering contribution.
+A project has two halves. The first is engineering: the requirements it adds are met, and the robot
+gains whatever the project needs. The second is research, and it starts once the engineering is done:
+
+1. **Reproducing findings.** The robot is run through experiments that follow the paradigms of the
+   findings the project targets, and its results are compared with the infant data. Whether it
+   meets a finding, and how plausible its mechanism is, is decided by a plausibility protocol written
+   and frozen before any of those experiments run - see [Biological plausibility](./biological-plausibility.md)
+   and, for an example, [P1's protocol](./projects/P1-oral-cavity.md#p1-bp1-plausibility-protocol-for-f-m2).
+2. **New experiments.** Experiments of the project's own design: ones that provide evidence for
+   one theory of development over another, or that show off the project's engineering contribution.
+
+The project's outputs - findings reproduced, engineering delivered, research results and
+publications - are listed in its [project file](./projects/README.md#project-format).
 
 ## IDs
 
