@@ -27,7 +27,7 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 - **Finding:** Significant movements (which probably aid in the infants' motor development) occur throughout pregnancy, starting at 7 weeks post-menstruation
 - **Age:** Fetus, from 7 weeks post-menstruation
 - **Source:** Lüchinger et al., *Fetal Onset of General Movements*. DOI [10.1203/PDR.0b013e31815ed03e](https://doi.org/10.1203/PDR.0b013e31815ed03e) (`luchinger-general`)
-- **Paradigm:** Longitudinal ultrasound: weekly sonographic assessment of 18 fetuses through the first trimester, classifying the movements that appear (sideways bending, then general movements). *(From the abstract; check against the full text.)*
+- **Paradigm:** Longitudinal transvaginal ultrasound: 18 IVF pregnancies (exact gestational age known), observed for 15 minutes at a time between 7 and 13 weeks postmenstrual age (73 observations in all), recorded on video and classified off-line by two observers (sideways bending, general movements), with inter-observer agreement checked. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** Take a look at this paper as well: Kuniyoshi, *Fusing autonomy and sociality via embodied emergence and development of behaviour and cognition from fetal period*, Phil. Trans. R. Soc. B 374: 20180031 (2019), DOI [10.1098/rstb.2018.0031](https://doi.org/10.1098/rstb.2018.0031) (`kuniyoshi-fetal`), open access. It is a simulation of an infant’s motor system in the womb compared to a simulation of a premature infant, lying in an incubator.
 
@@ -38,14 +38,14 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 - **Source:** Vice and Gewolb, *Respiratory patterns and strategies during feeding in preterm infants*. DOI [10.1111/j.1469-8749.2008.02065.x](https://doi.org/10.1111/j.1469-8749.2008.02065.x) (`vice-respiratory`)
 - **Paradigm:** Longitudinal bottle feeding: each infant recorded weekly from the start of bottle feeding until discharge, with pharyngeal pressure, nasal airflow, and thoraco-abdominal movement recorded simultaneously.
 - **Reproduced when:** *TODO*: proposed in [P1's plausibility protocol](../../research/projects/P1-oral-cavity.md#p1-bp1-plausibility-protocol-for-f-m2), to be copied here once the full text has been read.
-- **Notes:** Similar findings exist for at-term newborns (e.g., Bamford et al., *The Relationship between Rhythmic Swallowing and Breathing during Suckle Feeding in Term Neonates*, DOI [10.1203/00006450-199206000-00016](https://doi.org/10.1203/00006450-199206000-00016), `bamford-swallowing`). Worked on by [P1: Oral cavity](../../research/projects/P1-oral-cavity.md).
+- **Notes:** Similar findings exist for at-term newborns (e.g., Bamford et al., *The Relationship between Rhythmic Swallowing and Breathing during Suckle Feeding in Term Neonates*, DOI [10.1203/00006450-199206000-00016](https://doi.org/10.1203/00006450-199206000-00016), `bamford-swallowing`). Worked on by [P1: Oral cavity](../../research/projects/P1-oral-cavity.md). *(From the full text: the paper describes the maturation of these patterns qualitatively and gives no numbers for them; its only table is respiratory synchrony by age. The quantitative measures are in the same group's Gewolb and Vice (2006), DOI [10.1017/S001216220600123X](https://doi.org/10.1017/S001216220600123X) (`gewolb-maturational`), and the recording methods in Gewolb et al. (2001) (`gewolb-rhythmic`).)*
 
 ## F-M3: Fetal facial expressions
 
 - **Finding:** Fetuses show facial gestalts (patterns of muscle activations related to facial expressions).
 - **Age:** Fetus
 - **Source:** Reissland et al., *Do Facial Expressions Develop before Birth?*. DOI [10.1371/journal.pone.0024081](https://doi.org/10.1371/journal.pone.0024081) (`reissland-facial`)
-- **Paradigm:** 4D ultrasound with facial-movement coding adapted from adult and infant coding systems; two fetuses scanned between 24 and 35 weeks' gestation, counting co-occurring facial movements. *(From the abstract; check against the full text.)*
+- **Paradigm:** 4D ultrasound of two fetuses (both girls), scanned for about 20 minutes at 24, 27 and 34 weeks and at 24, 28, 32 and 35 weeks, with no stimulation. For each session, 600 seconds of full-face video were coded frame by frame with a scheme of 19 fetal facial movements derived from the Facial Action Coding System, and co-occurring movements were counted. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** This paper has very low statistical power, as it has only two participants. However, the finding seems obvious, so I’m not so sure it matters.
 
@@ -63,9 +63,9 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 ## F-M5: Arm into a beam of light
 
 - **Finding:** Neonates can direct their arm into a beam of light and then keep it there.
-- **Age:** Neonate
+- **Age:** 10-24 days (mean 19 days)
 - **Source:** Van Der Meer, *Keeping the arm in the limelight: Advanced visual control of arm movements in neonates*. DOI [10.1016/S1090-3798(97)80040-2](https://doi.org/10.1016/S1090-3798(97)80040-2) (`vandermeer-limelight`)
-- **Paradigm:** Spontaneous arm waving in the dark, with a narrow beam of light placed so that the arm the newborn faces is visible only when the hand is in the beam; measuring the arm's position, velocity and deceleration. *(From the abstract; check against the full text.)*
+- **Paradigm:** Six full-term newborns aged 10 to 24 days lay supine on a tilted bed, head turned to one side, in dim light. A narrow (7 cm) beam of light shone either over the nose or over the chest, so that the arm the baby faced was visible only when the hand entered the beam. Infrared markers on the wrists tracked both arms at 62.5 frames per second, over twelve 30-second trials, with the infant alert. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** Visual-motor.
 
@@ -83,7 +83,7 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 - **Finding:** This paper describes an experimental procedure used for determining head posture control in infants from 0 to 4 months and shows that head control (unsurprisingly) gets better with time.
 - **Age:** 0-4 months
 - **Source:** Lima-Alvarez et al., *Early Development of Head Movements Between Birth and 4 Months of Age: A Longitudinal Study*. DOI [10.1080/00222895.2014.929562](https://doi.org/10.1080/00222895.2014.929562) (`limaalvarez-head`)
-- **Paradigm:** Longitudinal kinematics of head posture and movement while tracking a visual object, in 18 infants from birth to 4 months, analysed as movement units. *(From the abstract; check against the full text.)*
+- **Paradigm:** Longitudinal kinematics: 18 healthy full-term infants assessed monthly (at about 13, 32, 61, 88 and 121 days). The infant lay supine while a black-and-white smiley-face card (10 x 10 cm) was moved slowly from side to side at 25-40 cm; three 60 Hz cameras tracked markers on the head, and head movements were analysed as movement units. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** -
 
@@ -92,7 +92,7 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 - **Finding:** Fetuses exhibit motor planning behaviors (deceleration of hands as they approach the face), but these behaviors disappear at birth, then reemerge at around 4 months
 - **Age:** Fetus; absent at birth; around 4 months
 - **Source:** Zoia et al., *The Development of Upper Limb Movements: From Fetal to Post-Natal Life*. DOI [10.1371/journal.pone.0080876](https://doi.org/10.1371/journal.pone.0080876) (`zoia-upperlimb`)
-- **Paradigm:** Longitudinal kinematics of hand-to-mouth and hand-to-eye movements in the same individuals at 14, 18 and 22 weeks' gestation and at 1, 2, 3, 4, 8 and 12 months, later compared with reaching for objects. *(From the abstract; check against the full text.)*
+- **Paradigm:** Longitudinal kinematics of the same eight babies: 20-minute 4D ultrasound sessions at 14, 18 and 22 weeks' gestation, then 20-minute video sessions every month from 1 to 4 months and at 8 and 12 months. Hand-to-mouth and hand-to-eye movements (later hand-to-mouth and reaching for objects) were analysed off-line, comparing the length of the deceleration phase between targets. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** -
 
@@ -101,7 +101,7 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 - **Finding:** This paper shows an experimental procedure for testing 1-month old infant’s sitting posture control. They find that infants have already begun to achieve some control against an external force even by this age.
 - **Age:** 1 month
 - **Source:** Hedberg et al., *Postural adjustments due to external perturbations during sitting in 1-month-old infants: evidence for the innate origin of direction specificity*. DOI [10.1007/s00221-003-1811-z](https://doi.org/10.1007/s00221-003-1811-z) (`hedberg-postural`)
-- **Paradigm:** Horizontal forward and backward displacements of the support surface while sitting, with surface EMG of neck, trunk and leg muscles and kinematics, in eight 1-month-olds. *(From the abstract; check against the full text.)*
+- **Paradigm:** Eight healthy full-term infants aged 29-33 days sat on a movable platform, supported by the experimenter, who withdrew support just as the platform was triggered so that the infant sat freely during the perturbation. Each block had 16 slow then 16 fast horizontal forward and backward translations in random order; surface EMG of neck, trunk and leg muscles and kinematics were recorded. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** -
 
@@ -120,7 +120,7 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 - **Finding:** 3-month olds make postural adjustments in anticipation of being picked up
 - **Age:** 3 months
 - **Source:** Reddy et al., *Anticipatory Adjustments to Being Picked Up in Infancy*. DOI [10.1371/journal.pone.0065289](https://doi.org/10.1371/journal.pone.0065289) (`reddy-pickedup`)
-- **Paradigm:** Infants' behaviour and postural shifts on a pressure mat while their mother chats, approaches with her arms, and makes contact to pick them up; 3-month-olds, and a longitudinal group at 2, 3 and 4 months. *(From the abstract; check against the full text.)*
+- **Paradigm:** Infants lay on a pressure mat (32 x 32 grid of sensors, 20 Hz), filmed at 30 frames per second, while their mother chatted with them and then picked them up a few times, approaching from the front where the infant could see her arms. Usable pick-up episodes were selected by two judges on set criteria, and each was divided into three phases: Chat (the 5 seconds before Approach), Approach and Contact. Study 1: 18 three-month-olds; Study 2: 10 infants at 2, 3 and 4 months. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** -
 
@@ -129,7 +129,7 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 - **Finding:** 5-month old children’s postural control while sitting differs drastically based on culture.
 - **Age:** 5 months
 - **Source:** Karasik et al., *Places and Postures: A Cross-Cultural Comparison of Sitting in 5-Month-Olds*. DOI [10.1177/0022022115593803](https://doi.org/10.1177/0022022115593803) (`karasik-sitting`)
-- **Paradigm:** Naturalistic observation: an hour at home with 5-month-olds and their mothers in six cultural groups, coding sitting proficiency, opportunities to sit, surfaces and mothers' proximity. *(From the abstract; check against the full text.)*
+- **Paradigm:** Archival home video: one hour of natural daily activity for 72 mother-infant pairs, 12 from each of six countries (Argentina, Cameroon, Italy, Kenya, South Korea and the U.S.), filmed by a researcher local to the culture. Infants were firstborn, healthy, full-term and 5 months old (plus or minus a week); sitting proficiency, opportunities to sit, sitting surfaces and the mother's proximity were coded. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** -
 
@@ -148,6 +148,6 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 - **Finding:** Infants do not seem to benefit from visual information in attempting to reach for something until around 5 months of age.
 - **Age:** Around 5 months
 - **Source:** Pogetti et al., *Early infant's use of visual feedback in voluntary reaching for a spatial target*. DOI [10.3389/fpsyg.2013.00520](https://doi.org/10.3389/fpsyg.2013.00520) (`pogetti-reaching`)
-- **Paradigm:** Reaching for a toy with the preferred arm under full vision and under visual occlusion, in 5-month-olds, comparing the straightness of the arm's path. *(From the abstract; check against the full text.)*
+- **Paradigm:** 22 five-month-olds (eight more excluded) sat in an infant seat reclined 50 degrees and reached for small toys offered at the midline. An opaque L-shaped screen beside the head blocked sight of the preferred arm until the hand was near the toy, in consecutive occlusion periods between full-vision phases; the straightness of the arm's path towards the toy was compared across conditions. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** Visual-motor.

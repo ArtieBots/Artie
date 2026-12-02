@@ -64,6 +64,9 @@ here's how it works, and we also did something kind of interesting with it". Eac
   and the dynamic field theory papers listed with T-M2.
 - [Soft Robot Toolkit](../robotics.md#soft-robots), for low-volume soft robotics manufacturing.
 - TODO: background literature review. Still to find and read:
+    - Gewolb and Vice (2006) and Gewolb et al. (2001), the quantitative companion to F-M2's paper and its recording and
+      detection methods. The plausibility protocol's statistics and detection criteria depend on them (see
+      [P1-BP1's references](#references-for-this-protocol)).
     - Newborn oral anatomy and dimensions (tongue, palate, jaw), to size the oral cavity.
     - How infant sucking is measured (intraoral suction and expression pressure, suck-swallow-breathe rhythm), so the robot can be
       measured the same way.
@@ -200,10 +203,32 @@ way coordination responds to a change of fluid it was never trained on (E4), wit
 E1 and E3 come from the same infants, so E3 tests generalisation across development, not across
 studies. E4 is the independent test, and adding it as a finding is part of the literature review.
 
+**The infants behind E1 and E3** (from Vice and Gewolb's full text): 34 preterm infants (18 boys)
+born at 26-33 weeks' gestation (mean 28.4) weighing 718-1590 g (mean 1065 g), each studied weekly on
+two or more occasions from 1-5 days after oral feeding began (usually at 32-34 weeks PMA) until
+discharge, between 32.1 and 39.6 weeks PMA. Every feed was a normally scheduled bottle feed of the
+infant's usual breast milk or preterm formula - nutritive sucking, which is why the protocol assumes
+"nutritive" for open question 6.
+
 #### Primary outcomes
 
-From what Vice and Gewolb's abstract reports. Exact definitions, detection criteria, and
-exclusion rules are copied from the full text once it is read (*TODO*).
+From Vice and Gewolb's full text, which describes these patterns qualitatively:
+
+- **O1:** a few infants at 32-33 weeks PMA showed short runs (5-7 s) of *apneic swallows* - several
+  swallows with no breaths between them - alternating with runs of tidal breathing, most often with a
+  period of 10-16 s. The pattern never lasted a whole feed, and was seen only in the earliest studies.
+- **O2:** swallow and breathing rhythms "clash" (swallowing at about 60/min against breathing at, for
+  example, 48/min), and the breathing phase drifts relative to swallows ("modulation") until it settles
+  into *islands of stability* lasting 2-5 s. Islands became more common with age.
+- **O3:** the commonest relationships are expiration-swallow-expiration and
+  inspiration-swallow-expiration, though every phase relationship occurs; expiration follows the
+  swallow in most cases, especially at term. Stable 2:1 swallow:breath ratios appear occasionally in
+  older preterm infants.
+
+The paper gives no numbers for O1-O3: no counts of infants or feeds showing O1, and no means or
+standard deviations for O2 or O3. Those come from the same group's quantitative companion,
+Gewolb and Vice (2006), which this protocol should take its O1-O3 statistics from (*TODO*: get and
+read it).
 
 | ID | Outcome | Level | Measured from | Developmental claim it tests |
 |---|---|---|---|---|
@@ -219,11 +244,16 @@ not as a failure.
 **Measurement mapping.** Pharyngeal pressure → the robot's pharyngeal pressure sensor; nasal
 airflow → airflow at the robot's airway; thoraco-abdominal movement → the airway pump's
 displacement. Swallows and breaths are detected from the robot's signals with the papers'
-criteria (*TODO*). No mapping parameter is fitted to the infant data.
+criteria. The infant recordings used a transnasal pharyngeal pressure catheter, a nasal thermistor and a
+thoracic strain gauge; the criteria for detecting swallows and breaths from them are in Gewolb et al.
+(2001), which Vice and Gewolb's methods cite rather than restate (*TODO*: get and read it). No mapping
+parameter is fitted to the infant data.
 
 #### Margins
 
-*TODO*, once the papers' statistics are extracted. Δ for each outcome comes from the
+*TODO*, once the statistics are extracted from Gewolb and Vice (2006) and Bamford et al. (1992):
+Vice and Gewolb (2008) reports O1-O3 only qualitatively, so it cannot supply margins on its own. Δ for
+each outcome comes from the
 [usual order](../biological-plausibility.md#choosing-the-margin-δ). Between-study variation is
 possible for O2 and O3 at term, since Bamford et al., Mizuno et al. and Qureshi et al. (1999) all
 measure term swallow–breath coordination. Otherwise Δ is the small-telescopes margin, from Vice and
@@ -239,7 +269,8 @@ Gewolb's 34 infants. O1 is a proportion, and its margin is on the difference in 
 - **Hardware:** every run records the tongue part used, and each part's cycle count, so that
   wear and part-to-part differences can be checked as covariates.
 - **How many:** an equivalence power analysis for each primary outcome, from the infants'
-  standard deviations and Δ, aiming at 80% power (*TODO*). With only a few robot individuals, the
+  standard deviations and Δ, aiming at 80% power (*TODO*: needs the standard deviations from Gewolb and
+  Vice, 2006). With only a few robot individuals, the
   [single-case fallback](../biological-plausibility.md#when-there-are-only-a-few-robot-individuals)
   supports "within the infant range" and nothing more.
 - **Fixed sample.** The number of individuals is set here. Results are not looked at until every
@@ -295,13 +326,20 @@ replication of their preterm data). For E4 it is the same for Mizuno et al.'s.
 - A run interrupted by a hardware failure (a torn tongue, a crashed driver) resumes from its saved
   learned state on a replacement part, and the replacement is recorded. A run that loses more than
   *TODO* feeds to failures is excluded and re-run from scratch. Every exclusion is reported.
-- Feeds are excluded only by the infant papers' own exclusion rules (*TODO*).
+- Feeds are excluded only by the infant papers' own exclusion rules. Vice and Gewolb state none for
+  feeds, only eligibility criteria for infants: older than 32 weeks PMA when studied and 24 weeks
+  gestational age at birth, bottle-fed for about half their oral feeds, and no intraventricular
+  hemorrhage above grade 2, concurrent sepsis, craniofacial anomalies or maternal drug abuse. These have
+  no robot equivalent beyond "a healthy, working individual". (*TODO*: check Gewolb and Vice (2006) and
+  Bamford et al. (1992) for feed-level exclusion rules.)
 - Any change to this protocol after the first test experiment is run is committed as an amendment,
   with the reason, and reported with the results.
 
 #### References for this protocol
 
 - Bamford, O., Taciak, V., & Gewolb, I. H. (1992). The relationship between rhythmic swallowing and breathing during suckle feeding in term neonates. *Pediatric Research*. DOI [10.1203/00006450-199206000-00016](https://doi.org/10.1203/00006450-199206000-00016) (`bamford-swallowing`)
+- Gewolb, I. H., Vice, F. L., Schweitzer-Kenney, E. L., Taciak, V. L., & Bosma, J. F. (2001). Developmental patterns of rhythmic suck and swallow in preterm infants. *Developmental Medicine & Child Neurology*, 43, 22-27. DOI [10.1111/j.1469-8749.2001.tb00381.x](https://doi.org/10.1111/j.1469-8749.2001.tb00381.x) - the recording and detection methods Vice and Gewolb cite. Not yet read.
+- Gewolb, I. H., & Vice, F. L. (2006). Maturational changes in the rhythms, patterning, and coordination of respiration and swallow during feeding in preterm and term infants. *Developmental Medicine & Child Neurology*, 48, 589-594. DOI [10.1017/S001216220600123X](https://doi.org/10.1017/S001216220600123X) - the quantitative source for O1-O3. Not yet read.
 - Mizuno, K., Ueda, A., & Takeuchi, T. (2002). Effects of different fluids on the relationship between swallowing and breathing during nutritive sucking in neonates. *Biology of the Neonate*. DOI [10.1159/000047183](https://doi.org/10.1159/000047183) (`mizuno-fluids`)
 - Qureshi, M., et al. (1999). Changes in rhythmic swallow patterns and swallow-breath interactions during suckle feeding in term infants during the first month of life. *Pediatric Research* (abstract). DOI [10.1203/00006450-199904020-01304](https://doi.org/10.1203/00006450-199904020-01304) (`qureshi-swallow`)
 - Vice, F. L., & Gewolb, I. H. (2008). Respiratory patterns and strategies during feeding in preterm infants. *Developmental Medicine & Child Neurology*. DOI [10.1111/j.1469-8749.2008.02065.x](https://doi.org/10.1111/j.1469-8749.2008.02065.x) (`vice-respiratory`)

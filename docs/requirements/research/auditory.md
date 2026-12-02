@@ -64,12 +64,12 @@ What a human infant can hear, and what it can tell apart (auditorally), at a par
 ## F-A6: Language discrimination by rhythm
 
 - **Finding:** Newborns can discriminate between different languages (but only between certain languages).
-- **Age:** Newborn
+- **Age:** Newborn (mean age 3 days)
 - **Source:** Nazzi et al., *Language discrimination by newborns: Toward an understanding of the role of rhythm*. DOI [10.1037/0096-1523.24.3.756](https://doi.org/10.1037/0096-1523.24.3.756) (`nazzi-discrimination`)
-- **Paradigm:** Discrimination of low-pass filtered sentences (prosody kept, segments removed) between pairs and groups of foreign languages, in French newborns. The response measure is not given in the abstract. *(From the abstract; check against the full text.)*
+- **Paradigm:** High-amplitude sucking: sucks on a pacifier fitted with a pressure transducer trigger low-pass filtered sentences (prosody kept, segments removed). Infants are familiarized with one language until their sucking meets a criterion, then switched to another language (experimental group) or kept on the same one (control), and recovery of sucking shows discrimination. French newborns, mean age 3 days; in experiment 1, 40 infants completed (10 per language-order and condition subgroup). *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Evidence:** *TODO*
-- **Notes:** -
+- **Notes:** *(From the full text: 51 of the 91 newborns tested were excluded - falling asleep, irregular or insufficient sucking, not reaching the familiarization criterion within 15 minutes, rejecting the pacifier, or crying. An Artie experiment needs the same exclusion rules.)*
 
 ## F-A7: Memory for speech sounds
 
