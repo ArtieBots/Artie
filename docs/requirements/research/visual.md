@@ -22,18 +22,18 @@ What a human infant (or fetus) can see, attend to, and tell apart, at a particul
 ## F-V1: Face-like stimuli before birth
 
 - **Finding:** Fetuses can distinguish between face-like and non-face-like visual stimuli (and will engage more with face-like stimuli)
-- **Age:** Fetus
+- **Age:** Fetus, 33-36 weeks' gestation
 - **Source:** Reid et al., *The Human Fetus Preferentially Engages with Face-like Visual Stimuli*. DOI [10.1016/j.cub.2017.05.044](https://doi.org/10.1016/j.cub.2017.05.044) (`reid-fetus`)
-- **Paradigm:** 4D ultrasound of third-trimester fetuses' head turns towards upright versus inverted face-like light patterns projected through the uterine wall. *(From the abstract; check against the full text.)*
+- **Paradigm:** 39 fetuses at 33-36 weeks' gestation (231-252 days) were observed with 4D ultrasound while three red (650 nm) laser dots, arranged as an upright or an inverted triangle, were projected through the maternal tissue and moved; laser power was set by the measured tissue thickness. Head turns towards each configuration were coded. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** See also [F-V5](#f-v5-eye-contact).
 
 ## F-V2: Body perception
 
 - **Finding:** Newborns will view themselves in a mirror for longer if it matches their physical experience.
-- **Age:** Newborn
+- **Age:** Newborn (12-103 hours)
 - **Source:** Filippetti et al., *Body Perception in Newborns*. DOI [10.1016/j.cub.2013.10.017](https://doi.org/10.1016/j.cub.2013.10.017) (`filippetti-body`)
-- **Paradigm:** Preferential looking at an upright (or, as control, inverted) infant face being stroked in synchrony versus out of synchrony with stroking of the newborn's own face. *(From the abstract; check against the full text.)*
+- **Paradigm:** Newborns aged 12-103 hours sat on the experimenter's lap about 30 cm from a monitor showing two identical videos side by side of an infant's face being stroked; one video was synchronous with stroking applied to the newborn's own face, the other asynchronous. Looking time to each was measured from video of the infant's eyes. Experiment 1 used an upright face, experiment 2 an inverted one; 20 infants completed each. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** Intermodal (visual and the infant's own bodily sensation). *(From the abstract: the stimulus is not a mirror but a video of an infant face stroked in or out of synchrony with stroking of the newborn's own face; the effect holds only for an upright face.)*
 
@@ -60,7 +60,7 @@ What a human infant (or fetus) can see, attend to, and tell apart, at a particul
 - **Finding:** Newborns (2-to-5-day olds) look at images of people making eye contact with them preferentially.
 - **Age:** 2-5 days
 - **Source:** Farroni et al., *Eye contact detection in humans from birth*. DOI [10.1073/pnas.152159999](https://doi.org/10.1073/pnas.152159999) (`farroni-eyecontact`)
-- **Paradigm:** Preferential looking at faces with direct versus averted gaze in 2- to 5-day-olds; a second experiment measures 4-month-olds' brain electrical activity to faces with direct gaze. *(From the abstract; check against the full text.)*
+- **Paradigm:** Preferential looking: 17 newborns aged 24-120 hours (mean 72 hours) saw paired colour photographs of the same female face side by side, one with direct gaze and one with averted gaze, after a flashing central light drew their attention; the sides were swapped between two trials. Looking time and number of orientations to each face gave a preference score, (direct - averted) / (direct + averted). A second experiment measured 4-month-olds' event-related potentials to faces with direct versus averted gaze. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** The results here are quite black/white. Infants pay vastly more attention to faces that are making eye contact with them as opposed to faces that are not. And this effect is clear from essentially birth. This paired with the [F-V1](#f-v1-face-like-stimuli-before-birth) paper seems to indicate that humans are hard-wired to attend to eye contact. See [10.1016/j.jecp.2006.08.001](https://doi.org/10.1016/j.jecp.2006.08.001) for further details.
 
