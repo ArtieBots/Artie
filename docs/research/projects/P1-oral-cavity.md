@@ -78,7 +78,8 @@ here's how it works, and we also did something kind of interesting with it". Eac
 
 These requirements files will need the following changes as a result of this project:
 
-Artie00's current "mouth" is an LCD and LED behind the mouth MCU and driver. The oral cavity is a new, physical subsystem.
+Artie00's current "mouth" is an LCD and LED behind the mouth MCU and driver. The oral cavity is a new, physical subsystem,
+and it replaces the LCD mouth (open question 5).
 
 - [Mechanical](https://github.com/ArtieBots/Artie00/blob/main/docs/requirements/mechanical-design-requirements.md)
     - An oral cavity (tongue, palate, jaw) at full-term newborn scale, from the newborn anatomy in the literature review.
@@ -109,6 +110,10 @@ Artie00's current "mouth" is an LCD and LED behind the mouth MCU and driver. The
     - Build, flash and test tasks for the new firmware and driver. The existing requirements already cover these kinds of task.
     - The experiment tasks (TE1 to TE3) are needed for the research phase: running the controllers through the comparison
       experiments and exporting the results.
+- [ArtieExperiments](https://github.com/ArtieBots/ArtieExperiments)
+    - The first experiments, for F-M2 (from Vice and Gewolb, and the term data of Bamford et al.), the first benchmark,
+      and P1-BP1's machine-readable half, following its
+      [specification](https://github.com/ArtieBots/ArtieExperiments/blob/main/docs/specifications/Experiments.md).
 - [Artie Workbench](https://github.com/ArtieBots/ArtieWorkbench/blob/main/docs/requirements/artie-workbench-requirements.md)
     - Viewing the oral cavity's sensor data live and after the fact (W12), and teleoperating it (W9) while developing it.
 
@@ -145,9 +150,12 @@ See the [roadmap](./README.md#roadmap).
 
 1. Scope: sucking alone, or sucking, swallowing and breathing together (as in F-M2)?
 2. Which parts of BabyBot's design to reproduce as-is, and which to adapt for Artie00.
-3. The license on BabyBot's design, and on anything we reuse from it.
+3. The license on BabyBot's design, and on anything we reuse from it. So far (see [R2's notes](../robotics.md#r2-babybot)):
+   the paper is CC BY 4.0, no patent turned up, and no design files are published, so rebuilding it from the paper looks
+   free to do; files would have to be asked for.
 4. What counts as success: matching BabyBot's results, or matching F-M2's infant data directly?
-5. Does the oral cavity replace Artie00's LCD mouth, or sit behind it until P2 adds a face?
+5. ~~Does the oral cavity replace Artie00's LCD mouth, or sit behind it until P2 adds a face?~~ Decided: it replaces the
+   LCD mouth. The LCD dates from a less ambitious plan.
 6. Non-nutritive sucking only (dry), or nutritive sucking with liquid? Liquid makes the findings more faithful, and the
    mechanics, sealing and cleaning much harder.
 7. How the tongue is actuated, which decides most of the electrical requirements. Follow BabyBot, or choose something easier

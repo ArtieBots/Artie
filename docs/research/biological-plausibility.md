@@ -12,11 +12,11 @@ levels those experiments measure*, when it passes these tests:
 
 1. its implementation breaks no known biological constraint,
 2. it is run through the same experiments as human infants,
-3. on every primary outcome, it is shown to be **statistically equivalent** to the infants: the
-   difference is shown to be smaller than a margin declared in advance.
+3. on every primary outcome, it is shown to be *statistically equivalent* to the infants: the
+   difference is shown to be smaller than a margin that is declared in advance.
 
-One mechanism is **more** plausible than another when it predicts the human data better on
-experiments that neither was tuned on.
+One mechanism is *more* plausible than another when it predicts the human data better on
+experiments that neither was tuned on (held-out experiments).
 
 This turns "biologically plausible" from an adjective into a claim that can be tested, with a
 fixed form:
@@ -27,34 +27,51 @@ fixed form:
 > *n* human subjects), at the *\<levels\>* level. Compared with mechanism *M′*, it scores
 > Δelpd = *a* (SE *b*) on held-out experiments.
 
-Two points matter more than anything else in this document:
+For example, with invented numbers:
+
+> Under protocol P1-BP1 (benchmark v1), the NGST sucking controller (implementing theory T-M3) is
+> admissible, and is statistically equivalent to preterm infants on suck rate and sucks per
+> swallow during bottle feeding (F-M2), within ±0.15 Hz and ±0.5 sucks per swallow (two one-sided
+> tests, α = 0.05, 20 robot individuals, 24 infants), at the behavioral and physiological levels.
+> Compared with the DST sucking controller (T-M2), it scores Δelpd = 6.2 (SE 2.1) on held-out
+> experiments.
+
+Since that's quite dense, let's break it down part by part:
+
+| Part of the claim | What it means |
+|---|---|
+| Under protocol P1-BP1 (benchmark v1) | The fixed test plan for [P1](./projects/P1-oral-cavity.md#p1-bp1-plausibility-protocol-for-f-m2), written before any data was collected, run against version 1 of the list of experiments. A later version with more experiments could change the result. |
+| the NGST sucking controller (implementing theory T-M3) | What is being judged: one specific controller, built on [Neuronal Group Selection Theory](./theories.md#t-m3-neuronal-group-selection-theory). |
+| is admissible | Its design breaks none of the known hard biological constraints - for example, it gets no more feeding practice than an infant would. See [Claim 0](#claim-0-admissible). |
+| statistically equivalent to preterm infants on suck rate and sucks per swallow (F-M2) | On the outcomes the protocol named in advance, the robots and the infants were shown to be *the same*, within a stated tolerance. See [Claim 2](#claim-2-equivalent). |
+| within ±0.15 Hz and ±0.5 sucks per swallow | The tolerances (margins), which are also set in advance; "the same" means no more than 0.15 sucks per second apart in rate, and half a suck apart in sucks per swallow. |
+| two one-sided tests, α = 0.05 | The statistics that show the difference is *small*. One test shows the robots are not too slow, the other that they are not too fast. |
+| 20 robot individuals, 24 infants | 20 separate developmental runs of the controller, compared against the 24 infants in the original study. See [individuals](#individuals). |
+| at the behavioral and physiological levels | How deep the claim goes in terms of abstraction layers - here we are discussing behavior and physiology, but we are not saying anything about, say, neurons, because no neural data was compared. See [levels](#observables-and-levels). |
+| Compared with the DST sucking controller, Δelpd = 6.2 (SE 2.1) on held-out experiments | On experiments that neither controller was tuned on, the NGST controller predicted the infant data better than the [Dynamic Systems](./theories.md#t-m2-dynamic-systems-theory) controller. The advantage is about three standard errors, and Δelpd is above 4, the usual rule of thumb for a clear difference. See [Claim 4](#claim-4-more-plausible-than). |
+
+There are two important notes to understand about this definition of biological plausibility:
 
 - **"No significant difference" is not the claim.** A test that fails to find a difference has
   not shown there is none: it may just have too few subjects. We claim
   [equivalence](#claim-2-equivalent), which has to be shown positively.
 - **Plausibility is earned at the levels that were measured, and only there.** A model written in
-  terms of ion channels is no more plausible than a rate model until it has been compared with
-  data at a level where the two differ. See [levels](#observables-and-levels).
+  terms of ion channels is no more plausible than a more abstracted neuron firing rate model until
+  it has been compared with data at the same level. See [levels](#observables-and-levels).
 
 ## Why Artie needs a method
 
-The [research requirements](../requirements/research/README.md) say that when two
-implementations both reproduce a finding, we prefer the one that is more biologically plausible.
-Without a definition, that tie-breaker is a matter of taste, and two kinds of mistake are easy
-to make:
+When extending Artie to meet findings, we will often find more than one model works. For example,
+perhaps we find that two competing models both enable Artie00 to localize sound. In this case,
+which do we prefer? The answer is that we should choose the one that is more *biologically plausible*.
+While that sounds reasonable (after all, we are attempting to model biology), what exactly does it
+mean? This document describes how we operationalize the term.
 
-- **Accepting the null.** "We ran the robot and the infants through the experiment and found no
-  significant difference" sounds like evidence. With small samples, which is the normal case in
-  infant research and certainly the case with one robot, it is closer to no evidence at all.
-- **Plausibility by vocabulary.** Calling a mechanism "neural" or "spiking" doesn't make it more
-  plausible. A detailed model with made-up parameters may be further from the biology than a
-  simple one that has been checked against data.
-
-This method fixes both. It works by asking the same question a hypothesis test asks: *given the
+It works by asking the same question a hypothesis test asks: *given the
 data, what can we say about the difference between these two systems?* It is close in spirit to
-Turner et al. (2017), who argue that a model which predicts behaviour, but not the internal states
-we can measure, should be rejected in favour of one that predicts both. It is also close to
-Brain-Score (Schrimpf et al., 2020), which benchmarks vision models against behavioural and neural
+Turner et al. (2017), who argue that a model which predicts behavior, but not the internal states
+we can measure, should be rejected in favor of one that predicts both. It is also close to
+Brain-Score (Schrimpf et al., 2020), which benchmarks vision models against behavioral and neural
 data together.
 
 ## Definitions
@@ -71,9 +88,40 @@ responsible for. Everything outside it is held as similar as practical between t
 Artie, and is listed as part of the [protocol](#the-protocol), since it is where the
 two set-ups can differ without the mechanism being at fault.
 
+```mermaid
+flowchart LR
+    IN["<b>Inputs</b><br/>controlled by the experimenter<br/><i>nipple flow rate, stimuli,<br/>perturbations</i>"]
+
+    subgraph INFANT["Infant: inside the boundary"]
+        SI["<b>System under study</b><br/>oral motor coordination of<br/>sucking and swallowing"]
+    end
+
+    subgraph ARTIE["Artie: inside the boundary"]
+        SA["<b>Mechanism M</b><br/>e.g. a sucking controller,<br/>on its substrate"]
+    end
+
+    OI["<b>Outputs</b><br/>measured<br/><i>sucks, pressures,<br/>swallow timing</i>"]
+    OA["<b>Outputs</b><br/>measured the same way"]
+    CMP{"Compared"}
+
+    OUT["<b>Outside the boundary</b><br/>held as similar as practical,<br/>and listed in the protocol<br/><i>bottle and nipple, milk, posture,<br/>feeding schedule, handling</i>"]
+
+    IN --> SI --> OI --> CMP
+    IN --> SA --> OA --> CMP
+    OUT -. same for both .-> INFANT
+    OUT -. same for both .-> ARTIE
+
+    style INFANT stroke-dasharray: 6 4
+    style ARTIE stroke-dasharray: 6 4
+```
+
+*The same inputs go into the infant and into Artie, and the same outputs are measured from both.
+The dashed boxes are the boundary: what happens inside them is the mechanism's responsibility.
+Differences outside them are differences in the set-up, so the protocol keeps them as alike as it
+can and records them.*
+
 The **substrate** is what the mechanism runs on: the physical robot (*in robo*) or a simulation
-(*in silico*). It is part of the boundary statement. A result in simulation is a result about the
-mechanism *and* the simulated body, and it is reported as such.
+(*in silico*). It is part of the boundary statement.
 
 ### Observables and levels
 
@@ -82,7 +130,7 @@ with the **level** it measures:
 
 | Level | Measures | Examples |
 |---|---|---|
-| **B** - Behaviour | What the whole organism does | Looking time, head turn, suck rate, which stimulus is preferred |
+| **B** - Behavior | What the whole organism does | Looking time, head turn, suck rate, which stimulus is preferred |
 | **P** - Physiology | How the body does it | Intraoral pressure, tongue kinematics, breathing/swallow timing, muscle activation (EMG) |
 | **N** - Neural systems | What populations of neurons do | EEG/MEG, fMRI, population firing |
 | **C** - Cellular | What single cells do | Spike times, membrane potential |
@@ -90,13 +138,10 @@ with the **level** it measures:
 
 A mechanism has a **claimed level**: the deepest level its state variables are written at.
 It also has a **verified level** for each experiment: the levels at which it has been shown
-equivalent to the human data. **Plausibility is credited at verified levels only.** Most of
-Artie's work will be verified at B and P, because that is where infant data exists.
+equivalent to the human data. **Plausibility is credited at verified levels only.**
 
-Levels replace the notion of "going down" in abstraction with something measurable. Making a
-mechanism more biologically plausible means passing equivalence tests on observables at more levels.
-Making it more explanatory means passing them on more experiments. Both mean adding experiments
-to the benchmark and passing them.
+Making a mechanism more biologically plausible means passing equivalence tests on observables at more levels.
+Making it more explanatory means passing them on more experiments.
 
 ### Experiments and the benchmark
 
@@ -110,6 +155,15 @@ ideally the individual subjects' data.
 
 A **benchmark** is a versioned list of experiments. Every plausibility result names the
 benchmark version it was computed against, since adding an experiment can change the result.
+
+Experiments, benchmarks and the machine-readable half of each [protocol](#the-protocol) are kept
+as versioned code and instructions in [ArtieExperiments](https://github.com/ArtieBots/ArtieExperiments),
+so that they can be found, reused by later projects, and re-run on the same Artie a publication
+reported on. Each run produces a **result bundle** that pins the release manifest, the hardware
+manifest, the protocol, the benchmark and every experiment version. Its
+[specification](https://github.com/ArtieBots/ArtieExperiments/blob/main/docs/specifications/Experiments.md)
+gives the formats and the versioning rules. Benchmarks there are named by what they cover, so a
+claim names one as, for example, "newborn-feeding v1".
 
 ### Mechanism, implementation, and free choices
 
@@ -184,7 +238,7 @@ The mechanism, run through the experiment, shows the effect in the human study: 
 direction, significant by the same test the human study used, at the same developmental stage.
 This is the AND of the three criteria in the
 [research requirements](../requirements/research/README.md#research-requirements): the same
-behaviour, the same developmental stage, and the same kind of paradigm.
+behavior, the same developmental stage, and the same kind of paradigm.
 
 ### Claim 2: Equivalent
 
@@ -324,7 +378,7 @@ The comparison is the sum of the per-experiment differences, with its standard e
   SE = √(*E* · Var<sub>e</sub>(δ<sub>e</sub>))
 
 where *E* is the number of test experiments. Δelpd / SE reads like a *z*-statistic: positive
-favours *A*. With few test experiments, the standard error is itself unreliable. A common rule of
+favors *A*. With few test experiments, the standard error is itself unreliable. A common rule of
 thumb in the cross-validation literature is to treat |Δelpd| < 4, or small *E*, as no clear
 difference. The result is reported in every case.
 
@@ -427,7 +481,7 @@ the theory being tested:
 *The numbers here are invented to show how the method works. They are not from any study.*
 
 Suppose a mechanism for sucking is tested on one primary outcome of a feeding finding: mean
-suck rate during nutritive sucking, at level P. The human study reports 1.10 Hz (SD 0.20,
+suck rate during nutritive sucking, at level B. The human study reports 1.10 Hz (SD 0.20,
 *n* = 24). Before running anything, the protocol sets Δ = 0.15 Hz, from the spread of suck rates
 across replications.
 
@@ -442,7 +496,7 @@ was a test experiment, and the ledger is clean, the report reads:
 
 > Under protocol P1-BP1 (benchmark v1), the *T-M3* sucking controller is admissible, and is
 > statistically equivalent to preterm infants in nutritive suck rate within ±0.15 Hz (TOST,
-> α = 0.05; 20 robot individuals, 24 infants), at the physiological level.
+> α = 0.05; 20 robot individuals, 24 infants), at the behavioral level.
 
 **With a single robot individual** at 1.05 Hz, the Crawford–Howell test gives *t* = −0.25
 (*p* = 0.81), and the robot sits at an estimated 40th percentile of the infants. This supports
@@ -456,7 +510,7 @@ C and N rather than B and P:
 - Experiments are recordings: spike-time prediction against held-out recordings (scored, for
   instance, by the coincidence factor Γ; Jolivet et al., 2008), firing-rate and interspike-interval
   distributions, and population correlations.
-- Claim 0 includes the firing behaviours a model cannot produce at all (Izhikevich, 2004).
+- Claim 0 includes the firing behaviors a model cannot produce at all (Izhikevich, 2004).
 - Claim 4 is the question "does a more complicated model buy anything?". Gerstner and Naud (2009)
   and Teeter et al. (2018) asked exactly this, and the answer depends on the data the models are
   compared against. That is the point of crediting plausibility at verified levels only.
