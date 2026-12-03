@@ -1,0 +1,368 @@
+"""Generate timeline.html: every research finding plotted against developmental age.
+
+Run from anywhere after editing the findings:
+
+    python docs/requirements/research/make_timeline.py
+
+It reads auditory.md, visual.md and motor.md in this folder, places each finding's **Age** field on
+one axis - postmenstrual age (PMA) in weeks, where full-term birth is 40 weeks - and writes a
+self-contained, interactive timeline.html next to them. Only the standard library is used.
+
+An Age field it cannot place is reported, and the finding is left off the timeline until either the
+Age field is made more specific or an entry is added to OVERRIDES below.
+"""
+import html
+import json
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+FILES = {"auditory.md": "Auditory", "visual.md": "Visual", "motor.md": "Motor"}
+GITHUB = "https://github.com/ArtieBots/Artie/blob/main/docs/requirements/research/"
+
+BIRTH = 40.0              # weeks PMA at full-term birth
+DAYS_PER_WEEK = 7.0
+WEEKS_PER_MONTH = 30.44 / 7.0
+
+# Findings whose Age field is too vague to parse, with the span to plot (weeks PMA) and why.
+OVERRIDES = {
+    "F-M1": (7.0, 40.0, "fetal movements from 7 weeks' gestation onward, through pregnancy"),
+    "F-M2": (32.0, 40.0, "preterm infants studied from 32.1 to 39.6 weeks PMA (Vice and Gewolb)"),
+    "F-M3": (24.0, 35.0, "two fetuses scanned between 24 and 35 weeks' gestation (Reissland et al.)"),
+    "F-M8": (14.0, BIRTH + 4 * WEEKS_PER_MONTH, "planning seen in fetuses from 14 weeks, absent at birth, reemerging at about 4 months"),
+    "F-M10": (BIRTH, BIRTH + 2 * WEEKS_PER_MONTH, "stepping reflex in newborns, fading by about 2 months"),
+}
+
+
+def slug(heading):
+    """The anchor GitHub gives a Markdown heading."""
+    h = re.sub(r"[^\w\- ]", "", heading.strip().lower())
+    return h.replace(" ", "-")
+
+
+def postnatal(value, unit):
+    unit = unit.lower()
+    if unit.startswith("hour"):
+        return BIRTH + value / 24.0 / DAYS_PER_WEEK
+    if unit.startswith("day"):
+        return BIRTH + value / DAYS_PER_WEEK
+    if unit.startswith("week"):
+        return BIRTH + value
+    if unit.startswith("month"):
+        return BIRTH + value * WEEKS_PER_MONTH
+    raise ValueError(unit)
+
+
+def parse_age(text):
+    """Return (start, end) in weeks PMA for an Age field, or None if it cannot be placed."""
+    t = text.lower()
+    # Fetal ages given in weeks of gestation or post-menstruation: already PMA.
+    m = re.search(r"(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*weeks?'?\s*(?:gestation|post-?menstruation|pma)", t)
+    if m:
+        return float(m.group(1)), float(m.group(2))
+    m = re.search(r"(\d+(?:\.\d+)?)\s*weeks?'?\s*(?:gestation|post-?menstruation|pma)", t)
+    if m:
+        w = float(m.group(1))
+        return w, w
+    # Postnatal ranges and points: "0-5 months", "2-5 days", "12-103 hours", "3 months".
+    m = re.search(r"(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*(hours?|days?|weeks?|months?)", t)
+    if m:
+        return postnatal(float(m.group(1)), m.group(3)), postnatal(float(m.group(2)), m.group(3))
+    m = re.search(r"(?:mean (?:age )?)?(\d+(?:\.\d+)?)\s*(hours?|days?|weeks?|months?)", t)
+    if m and not t.startswith(("newborn", "neonate")) or (m and "mean" not in t and re.match(r"\s*(around|about)?\s*\d", t)):
+        v = postnatal(float(m.group(1)), m.group(2))
+        return v, v
+    # Plain words. Newborn: the first week; neonate: the first four weeks.
+    if t.startswith("newborn"):
+        mm = re.search(r"\((?:mean (?:age )?)?(\d+(?:\.\d+)?)\s*-?\s*(\d+(?:\.\d+)?)?\s*(hours?|days?)", t)
+        if mm:
+            a = postnatal(float(mm.group(1)), mm.group(3))
+            b = postnatal(float(mm.group(2)), mm.group(3)) if mm.group(2) else a
+            return a, b
+        return BIRTH, BIRTH + 1.0
+    if t.startswith("neonate"):
+        return BIRTH, BIRTH + 4.0
+    return None
+
+
+def findings():
+    out, problems = [], []
+    for fname, modality in FILES.items():
+        text = (HERE / fname).read_text(encoding="utf-8")
+        # Only findings (## F-...); overview papers are ### headings and are skipped.
+        for sec in re.split(r"(?m)^(?=## F-)", text)[1:]:
+            head = re.match(r"## ((F-[A-Z]+\d+): (.*))", sec)
+            fid, title = head.group(2), head.group(3).strip()
+            field = lambda name: (re.search(rf"- \*\*{name}:\*\* (.*)", sec) or [None, ""])[1].strip()
+            age, finding, source = field("Age"), field("Finding"), field("Source")
+            if fid in OVERRIDES:
+                start, end, why = OVERRIDES[fid]
+                placement = f"Plotted as {why}."
+            else:
+                span = parse_age(age)
+                if span is None:
+                    problems.append(f"{fid}: cannot place Age '{age}' (add it to OVERRIDES or make the Age field specific)")
+                    continue
+                start, end = span
+                placement = ""
+            source = re.sub(r"\s*\(`[^`]+`\)", "", source)
+            source = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", source)
+            out.append({
+                "id": fid, "title": title, "modality": modality,
+                "start": round(min(start, end), 3), "end": round(max(start, end), 3),
+                "age": age, "finding": re.sub(r"\*([^*]+)\*", r"\1", finding),
+                "source": re.sub(r"\*([^*]+)\*", r"\1", source)[:300],
+                "placement": placement,
+                "url": GITHUB + fname + "#" + slug(head.group(1)),
+            })
+    return out, problems
+
+
+PAGE = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findings Timeline</title>
+<!-- Generated by make_timeline.py from the research requirements. Do not edit by hand. -->
+<style>
+:root {
+  --bg: #ffffff; --fg: #1f2328; --muted: #59636e; --grid: #e6e8eb; --birth: #cf222e;
+  --panel: #f6f8fa; --border: #d1d9e0;
+  --auditory: #0969da; --visual: #8250df; --motor: #1a7f37;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117; --fg: #e6edf3; --muted: #9198a1; --grid: #262c36; --birth: #ff7b72;
+    --panel: #151b23; --border: #3d444d;
+    --auditory: #4493f8; --visual: #ab7df8; --motor: #3fb950;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg);
+       font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+p.lede { margin: 0 0 12px; color: var(--muted); max-width: 70ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 8px; }
+.controls fieldset { border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; margin: 0; }
+.controls legend { font-size: 12px; color: var(--muted); padding: 0 4px; }
+.controls label { margin-right: 10px; white-space: nowrap; cursor: pointer; }
+button { font: inherit; color: var(--fg); background: var(--panel); border: 1px solid var(--border);
+         border-radius: 6px; padding: 3px 10px; cursor: pointer; margin: 2px 4px 2px 0; }
+button[aria-pressed="true"] { border-color: var(--fg); font-weight: 600; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+#chart { width: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); }
+svg { display: block; width: 100%; touch-action: pan-y; }
+.row-label { font-size: 12px; fill: var(--fg); cursor: pointer; }
+.row-label:hover { text-decoration: underline; }
+.tick { font-size: 11px; fill: var(--muted); }
+.mark { cursor: pointer; }
+.mark:focus { outline: none; stroke: var(--fg); stroke-width: 2; }
+#tip { position: fixed; pointer-events: none; max-width: 360px; padding: 8px 10px; border-radius: 6px;
+       background: var(--panel); border: 1px solid var(--border); box-shadow: 0 4px 14px rgba(0,0,0,.15);
+       font-size: 13px; display: none; z-index: 10; }
+#tip b { display: block; margin-bottom: 2px; }
+#tip .meta { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Findings Timeline</h1>
+<p class="lede">Every <a href="__README__">research requirement</a> plotted at the developmental age it describes. The axis is
+postmenstrual age: weeks of gestation before birth, then days and months after a full-term birth at 40 weeks.
+Hover a finding for details; click it to open it. To zoom, use the span buttons, or hold Ctrl (Cmd on a Mac) and
+scroll over the chart, or pinch on a trackpad; drag to pan.</p>
+<div class="controls">
+  <fieldset><legend>Modality</legend>__MODALITIES__</fieldset>
+  <fieldset><legend>Span</legend>
+    <button data-span="all" aria-pressed="true">Everything</button>
+    <button data-span="fetal">Before birth</button>
+    <button data-span="birth">Around birth</button>
+    <button data-span="infant">First 6 months</button>
+  </fieldset>
+</div>
+<div id="chart"><svg id="svg" role="img" aria-label="Timeline of research findings by developmental age"></svg></div>
+<p class="note">__COUNT__ findings. Spans for findings with vague ages are explained in their details. Generated from the findings
+files by <code>make_timeline.py</code>; regenerate it after editing them.</p>
+<div id="tip" role="tooltip"></div>
+<script>
+const DATA = __DATA__;
+const BIRTH = 40, WPM = 30.44 / 7;
+const COLORS = { Auditory: "var(--auditory)", Visual: "var(--visual)", Motor: "var(--motor)" };
+const SPANS = { all: [4, BIRTH + 6.5 * WPM], fetal: [4, BIRTH + 0.5], birth: [BIRTH - 1, BIRTH + 4.5], infant: [BIRTH - 0.5, BIRTH + 6.5 * WPM] };
+const svg = document.getElementById("svg"), tip = document.getElementById("tip");
+const NS = "http://www.w3.org/2000/svg";
+let domain = SPANS.all.slice();
+const shown = new Set(Object.keys(COLORS));
+const LABEL_W = 230, ROW_H = 22, TOP = 30, BOTTOM = 34, RIGHT = 16;
+
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function ageLabel(w) {
+  if (w < BIRTH - 0.01) return Math.round(w) + " wk";
+  const d = (w - BIRTH) * 7;
+  if (d < 0.5) return "birth";
+  if (d < 28) return Math.round(d) + " d";
+  return (+(d / 30.44).toFixed(1)) + " mo";
+}
+function ticks(lo, hi) {
+  const out = [];
+  const width = hi - lo;
+  if (lo < BIRTH) {
+    const step = width > 20 ? 4 : width > 6 ? 1 : 0.5;
+    for (let w = Math.ceil(lo / step) * step; w < Math.min(hi, BIRTH) - 0.01; w += step) out.push(w);
+  }
+  if (hi >= BIRTH) out.push(BIRTH);
+  if (hi > BIRTH) {
+    const days = (hi - BIRTH) * 7;
+    let marks;
+    if (days <= 10) marks = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(d => BIRTH + d / 7);
+    else if (days <= 40) marks = [3, 7, 14, 21, 28].map(d => BIRTH + d / 7);
+    else marks = [1, 2, 3, 4, 5, 6, 7, 8].map(m => BIRTH + m * WPM);
+    marks.filter(w => w > lo && w < hi).forEach(w => out.push(w));
+  }
+  return out;
+}
+function render() {
+  const rows = DATA.filter(d => shown.has(d.modality));
+  const W = svg.clientWidth || 900;
+  const H = TOP + rows.length * ROW_H + BOTTOM;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("height", H);
+  svg.innerHTML = "";
+  const x0 = LABEL_W, x1 = W - RIGHT;
+  const [lo, hi] = domain;
+  const X = w => x0 + (w - lo) / (hi - lo) * (x1 - x0);
+  const defs = el("defs", {}, svg);
+  const clip = el("clipPath", { id: "plot" }, defs);
+  el("rect", { x: x0, y: 0, width: x1 - x0, height: H }, clip);
+
+  const grid = el("g", { "clip-path": "url(#plot)" }, svg);
+  for (const w of ticks(lo, hi)) {
+    const x = X(w);
+    el("line", { x1: x, x2: x, y1: TOP - 6, y2: H - BOTTOM + 4, stroke: w === BIRTH ? "var(--birth)" : "var(--grid)", "stroke-width": w === BIRTH ? 1.5 : 1 }, grid);
+    const t = el("text", { x, y: H - BOTTOM + 18, "text-anchor": "middle", class: "tick" }, svg);
+    t.textContent = ageLabel(w);
+  }
+  if (lo < BIRTH && hi > BIRTH) {
+    const t = el("text", { x: X(BIRTH), y: TOP - 12, "text-anchor": "middle", class: "tick", fill: "var(--birth)" }, svg);
+    t.textContent = "full-term birth";
+  }
+  // Label the gestation side only where it will not collide with the birth label.
+  if (lo >= BIRTH || X(BIRTH) - x0 > 150) {
+    const lab1 = el("text", { x: x0, y: TOP - 12, class: "tick" }, svg);
+    lab1.textContent = lo < BIRTH ? "gestation →" : "after birth →";
+  }
+
+  rows.forEach((d, i) => {
+    const y = TOP + i * ROW_H + ROW_H / 2;
+    const label = el("text", { x: 8, y: y + 4, class: "row-label" }, svg);
+    label.textContent = (d.id + "  " + d.title).slice(0, 34) + ((d.id + "  " + d.title).length > 34 ? "…" : "");
+    label.addEventListener("click", () => window.open(d.url, "_blank", "noopener"));
+    el("rect", { x: 4, y: y - 5, width: 4, height: 10, rx: 1, fill: COLORS[d.modality] }, svg);
+    const xa = X(d.start), xb = X(d.end);
+    const g = el("g", { "clip-path": "url(#plot)" }, svg);
+    let mark;
+    if (xb - xa < 6) {
+      mark = el("circle", { cx: (xa + xb) / 2, cy: y, r: 5.5, fill: COLORS[d.modality], class: "mark", tabindex: 0 }, g);
+    } else {
+      mark = el("rect", { x: xa, y: y - 6, width: xb - xa, height: 12, rx: 6, fill: COLORS[d.modality], "fill-opacity": 0.85, class: "mark", tabindex: 0 }, g);
+    }
+    mark.setAttribute("aria-label", `${d.id}: ${d.title}. Age: ${d.age}`);
+    const show = ev => {
+      tip.innerHTML = `<b>${esc(d.id)}: ${esc(d.title)}</b>${esc(d.finding)}<div class="meta">Age: ${esc(d.age)}` +
+        (d.placement ? `<br>${esc(d.placement)}` : "") + `<br>${esc(d.source)}</div>`;
+      tip.style.display = "block";
+      place(ev);
+    };
+    mark.addEventListener("mouseenter", show);
+    mark.addEventListener("mousemove", place);
+    mark.addEventListener("mouseleave", () => tip.style.display = "none");
+    mark.addEventListener("focus", ev => { show({ clientX: mark.getBoundingClientRect().right, clientY: mark.getBoundingClientRect().top }); });
+    mark.addEventListener("blur", () => tip.style.display = "none");
+    mark.addEventListener("click", () => window.open(d.url, "_blank", "noopener"));
+    mark.addEventListener("keydown", ev => { if (ev.key === "Enter") window.open(d.url, "_blank", "noopener"); });
+  });
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function place(ev) {
+  const pad = 14, r = tip.getBoundingClientRect();
+  let left = ev.clientX + pad, top = ev.clientY + pad;
+  if (left + r.width > window.innerWidth - 8) left = ev.clientX - r.width - pad;
+  if (top + r.height > window.innerHeight - 8) top = ev.clientY - r.height - pad;
+  tip.style.left = Math.max(8, left) + "px";
+  tip.style.top = Math.max(8, top) + "px";
+}
+function setSpan(name) {
+  domain = SPANS[name].slice();
+  document.querySelectorAll("button[data-span]").forEach(b => b.setAttribute("aria-pressed", b.dataset.span === name));
+  render();
+}
+document.querySelectorAll("button[data-span]").forEach(b => b.addEventListener("click", () => setSpan(b.dataset.span)));
+document.querySelectorAll("input[data-modality]").forEach(c => c.addEventListener("change", () => {
+  c.checked ? shown.add(c.dataset.modality) : shown.delete(c.dataset.modality);
+  render();
+}));
+const LIMIT = [2, BIRTH + 12 * WPM];
+function plotX(ev) { const r = svg.getBoundingClientRect(); return { x: ev.clientX - r.left, w: r.width }; }
+svg.addEventListener("wheel", ev => {
+  // Zoom only with Ctrl (or Cmd) held - which is also what a trackpad pinch sends - so that an
+  // ordinary scroll over the chart still scrolls the page.
+  if (!ev.ctrlKey && !ev.metaKey) return;
+  const { x, w } = plotX(ev);
+  if (x < LABEL_W) return;
+  ev.preventDefault();
+  const [lo, hi] = domain;
+  const at = lo + (x - LABEL_W) / (w - LABEL_W - RIGHT) * (hi - lo);
+  const k = ev.deltaY > 0 ? 1.2 : 1 / 1.2;
+  let nlo = at - (at - lo) * k, nhi = at + (hi - at) * k;
+  if (nhi - nlo < 0.3) return;
+  domain = [Math.max(LIMIT[0], nlo), Math.min(LIMIT[1], nhi)];
+  document.querySelectorAll("button[data-span]").forEach(b => b.setAttribute("aria-pressed", "false"));
+  render();
+}, { passive: false });
+let drag = null;
+svg.addEventListener("pointerdown", ev => { const { x } = plotX(ev); if (x >= LABEL_W) drag = { x: ev.clientX, domain: domain.slice() }; });
+window.addEventListener("pointermove", ev => {
+  if (!drag) return;
+  const { w } = plotX(ev);
+  const [lo, hi] = drag.domain;
+  const shift = (ev.clientX - drag.x) / (w - LABEL_W - RIGHT) * (hi - lo);
+  domain = [lo - shift, hi - shift];
+  render();
+});
+window.addEventListener("pointerup", () => drag = null);
+window.addEventListener("resize", render);
+render();
+</script>
+</body>
+</html>
+"""
+
+
+def main():
+    items, problems = findings()
+    for p in problems:
+        print("WARNING:", p, file=sys.stderr)
+    modalities = "".join(
+        f'<label><input type="checkbox" data-modality="{m}" checked> '
+        f'<span class="swatch" style="background:var(--{m.lower()})"></span>{m}</label>'
+        for m in FILES.values())
+    page = (PAGE.replace("__DATA__", json.dumps(items, ensure_ascii=False))
+                .replace("__MODALITIES__", modalities)
+                .replace("__COUNT__", str(len(items)))
+                .replace("__README__", html.escape(GITHUB + "README.md")))
+    (HERE / "timeline.html").write_text(page, encoding="utf-8", newline="\n")
+    print(f"Wrote timeline.html with {len(items)} findings ({len(problems)} left off).")
+    for d in items:
+        print(f"  {d['id']:6s} {d['start']:6.2f}-{d['end']:6.2f} wk PMA  <- {d['age']}")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

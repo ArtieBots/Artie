@@ -1,6 +1,6 @@
 # Research Plan
 
-[Research requirements](../requirements/research/README.md) | [Research roadmap (contributing)](../contributing/research-roadmap.md)
+[Back to Research Roadmap](../contributing/research-roadmap.md) | [Forward to Research Requirements](../requirements/research/README.md)
 
 Artie's research is organized in four layers:
 

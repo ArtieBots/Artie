@@ -1,6 +1,6 @@
 ## Overall Architecture
 
-[Back to Pull Request Process](./pull-request-process.md) | [Forward to Development Environment](./development-environment.md)
+[Back to Versioning](./versioning.md) | [Forward to Development Environment](./development-environment.md)
 
 TODO: This document should describe the overall architecture of the Artie system,
 including hardware, software, networking, and data flow, but only at a high level.
@@ -32,4 +32,4 @@ TODO: Look into PostgreSQL for logging debug logs.
 
 For details on how the components are versioned and how releases are managed, see the [Versioning and Releases guide](./versioning.md).
 
-[Back to Pull Request Process](./pull-request-process.md) | [Forward to Development Environment](./development-environment.md)
+[Back to Versioning](./versioning.md) | [Forward to Development Environment](./development-environment.md)

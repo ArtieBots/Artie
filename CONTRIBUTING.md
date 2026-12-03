@@ -135,13 +135,27 @@ and `artie-tool workspace status` shows where each one currently resolves to. Se
 
 ## Contribution Guide
 
-**TODO**: Stitch the requirements and research contribution documentation into the doc tree in the way that is most intuitive
+The contribution documentation comes in two tracks: research and engineering.
 
-Please read the following documents for more information on contributing to the Artie Framework itself. For research contributions, including extending our reference robot, please see the [Research Roadmap](https://github.com/ArtieBots/Artie/blob/main/docs/contributing/research-roadmap.md):
+### Research track
+
+For research contributions - extending our understanding of human development or robotics, proposing
+a research project, or extending our reference robot toward a research goal:
+
+1. [Research roadmap](./docs/contributing/research-roadmap.md) - how research works in the Artie Project, and how to get involved
+1. [Research plan](./docs/research/README.md) - how findings, theories, robotics references and projects fit together
+1. [Research requirements](./docs/requirements/research/README.md) - the developmental biology/psychology findings that Artie has to reproduce
+1. [Biological plausibility](./docs/research/biological-plausibility.md) - how a mechanism is judged to reproduce a finding, and how plausibly
+1. [Research projects](./docs/research/projects/README.md) - the roadmap of projects, and the format for proposing one
+
+### Engineering track
+
+For contributions to the Artie Framework itself and to our reference robot. Each component's
+contribution guide links to that component's engineering requirements.
 
 1. [Release process](https://github.com/ArtieBots/ArtieTool/blob/main/docs/contributing/release-process.md)
-1. [Versioning and releases](./docs/contributing/versioning.md)
 1. [Pull request process](./docs/contributing/pull-request-process.md)
+1. [Versioning and releases](./docs/contributing/versioning.md)
 1. [Overall architecture](./docs/contributing/overall-architecture.md)
 1. [Setting up a development environment](./docs/contributing/development-environment.md)
 1. [Electronic design contributions](https://github.com/ArtieBots/Artie00/blob/main/docs/contributing/electronic-design.md)
