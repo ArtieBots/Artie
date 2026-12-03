@@ -25,6 +25,7 @@ Fundamentally, this project provides:
 | [ArtieCLI](https://github.com/ArtieBots/ArtieCLI) | A command line interface to a running robot, for testing and low-level debugging. |
 | [ArtieDaemons](https://github.com/ArtieBots/ArtieDaemons) | Host daemons for the Kubernetes cluster an Artie robot runs on. |
 | [Artie00](https://github.com/ArtieBots/Artie00) | The first Artie, including its hardware manifest, bill of materials, firmware, drivers, and schematics. |
+| [ArtieExperiments](https://github.com/ArtieBots/ArtieExperiments) | The experimental procedures, as versioned code and instructions: experiments, benchmarks, pre-registered protocols, and the registry of published results. |
 
 Your own code stays in your own repository. You depend on Artie's libraries, build your applications and firmware into images following the usage guidelines, and deploy them with Helm - normally through Artie Workbench or Artie Tool.
 

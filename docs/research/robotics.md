@@ -25,7 +25,55 @@ As part of a research proposal, or as part of research work, feel free to add to
 
 - **Summary:** Soft Robotic Sucking/Feeding Apparatus
 - **Source:** Dai et al., *BabyBot: Robot with infant-like feeding behaviours and developmental oral skills*. DOI [10.1038/s44182-025-00026-3](https://doi.org/10.1038/s44182-025-00026-3) (`dai-babybot`)
-- **Notes:** This is the basis of [P1: Oral cavity](./projects/P1-oral-cavity.md).
+- **Notes:** This is the basis of [P1: Oral cavity](./projects/P1-oral-cavity.md). From the full text:
+    - **Design.** An infant-scale oral cavity (about 25 ml; tongue 40 × 28 × 15 mm) with a hard palate, soft palate and
+      larynx, and separate airway and swallowing tubes. The tongue is **pneumatic**: three chambers (anterior, posterior,
+      bending) in four cast layers - Ecoflex 00-30 chambers, an Ecoflex 00-50 constraint layer and a thin PDMS surface
+      film - cast in 3D-printed moulds and sealed with Sil-Poxy. Three inflating and three vacuum pumps (12 V) through
+      solenoid valves and L298N drivers, plus a vacuum in the mouth for suction. Sensors: a pressure sensor per chamber
+      (proprioception, MPXH6115A), a piezoresistive tactile film on the hard palate (0.1-3 N), a barometric silicone gag
+      sensor on the soft palate (to 1 N, 0.02 N detection limit), and a load cell for intake. An Arduino Mega runs it.
+    - **What it shows.** A feeding reflex triggered by palate touch, a gag reflex that stops feeding, a peristaltic
+      anterior-posterior wave, programmed suck rhythms for 1, 3 and 6 months (and arrhythmic "preterm" ones), milk
+      intake compared with Taki et al. (2010), and spoon feeding of purées at 6 months.
+    - **What it does not do.** It does not breathe, so there is no suck-swallow-breathe coordination, and its rhythms are
+      programmed (open loop, with reflex triggers), not learned. Its "development" is reconfiguring the hardware and the
+      programmed parameters by hand. F-M2 and P1's research deliverables go beyond it on both counts.
+    - **Reuse.** The article is CC BY 4.0, so its text and figures can be reused with attribution. That licence covers the
+      article, not the design: a design described in a paper can be rebuilt from the description unless it is patented.
+      No patent by the authors, EPFL or Nestlé on it turned up (Google Patents, December 2026; a filing before the
+      November 2024 submission would have been published by now). No CAD, mould files or code are published; "data
+      availability" is the manuscript and supplementary information only. Files would have to be requested from the
+      authors (Benhui Dai, Josie Hughes; CREATE Lab, EPFL), under whatever licence they choose. Funded by Nestlé.
+      Not legal advice.
+    - **From the supplementary information** (figures only, no extra text):
+        - *Size.* The mouth module is about 85.5 × 65 mm in side view (98 mm tall with the larynx); two 18 mm palate
+          sensor slots on top. Laser-cut wooden head for 0-4 months, a moulded infant head for 4-6 months.
+        - *Tongue.* Cast as three silicone layers (Ecoflex 00-30 upper layer with the anterior and posterior chambers;
+          Ecoflex 00-50 constraint layer; Ecoflex 00-30 lower layer with a comb-shaped bending chamber), PDMS film on
+          top, layers glued with silicone. Ecoflex-only and hydrogel tongues were also made. Bending needs 20-35 kPa
+          (most of the motion between 30 and 35 kPa); anterior and posterior compression 2-16 kPa.
+        - *Movements as chamber patterns* (+1 inflate, -1 vacuum, 0 rest). Basic peristalsis (about 3 months): anterior,
+          both, posterior, rest. Enhanced (6 months+): six steps using all three chambers, with vacuum for grooving.
+        - *Suck rhythm parameters* (Supp. Fig. 6), one suck unit = compression t1, suction t2, release t3, stop t4:
+
+          | | Preterm-like ("abnormal") | 1 month | 3 months | 6 months |
+          |---|---|---|---|---|
+          | Compression t1 (ms) | 50-220 | 220 | 220 | 220 |
+          | Vacuum (mmHg) | random | -120 | -140 | -160 |
+          | Suction t2 (ms) | 100-130 | 130 | 160 | 200 |
+          | Release t3 (ms) | 200-400 | 220 | 220 | 220 |
+          | Stop t4 (ms) | 100-1000 | 190 | 110 | 30 |
+          | Sucks per burst n1 | - | 15 | 25 | 40 |
+          | Rest between bursts t5 (ms) | - | 3000 | 2000 | 1800 |
+          | Bursts per minute n2 | - | 4 | 3 | 2 |
+
+          So a suck lasts about 0.67-0.76 s (about 1.3-1.5 Hz). The pneumatics have to switch within tens of
+          milliseconds, which is a useful first number for P1's control-rate requirement.
+        - *Against infants* (Supp. Fig. 8, infant data from Taki et al. 2010): feeding efficiency at 1, 3 and 6 months
+          was roughly 13, 16 and 17 ml/min for the robot with one nipple, against about 17, 21 and 31 ml/min for
+          bottle-fed infants (read from the bar chart). With age-matched nipples the robot's trend was steeper (about 3,
+          7 and 23 ml/min). Their "matches human physiology" claim rests on this trend, not a statistical test.
 
 ## R3: Human-robot facial coexpression
 
