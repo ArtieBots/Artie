@@ -10,17 +10,17 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 | [F-M1](#f-m1-fetal-general-movements) | Significant movements throughout pregnancy | Fetus, from 7 weeks |
 | [F-M2](#f-m2-breathing-sucking-and-swallowing) | Learn to breathe, suck and swallow in combination | Preterm (and term) |
 | [F-M3](#f-m3-fetal-facial-expressions) | Facial gestalts (patterns of facial muscle activation) | Fetus |
-| [F-M4](#f-m4-general-movements-after-birth) | General movements dominate the first weeks | First weeks after birth |
 | [F-M5](#f-m5-arm-into-a-beam-of-light) | Direct an arm into a beam of light and keep it there | Neonate |
 | [F-M6](#f-m6-reaching-towards-seen-objects) | Direct hands towards seen objects | Neonate |
 | [F-M7](#f-m7-head-control) | Head posture control improves | 0-4 months |
 | [F-M8](#f-m8-motor-planning-before-and-after-birth) | Fetal motor planning disappears at birth, reemerges ~4 months | Fetus to 4 months |
 | [F-M9](#f-m9-sitting-posture-under-perturbation) | Some sitting posture control against external force | 1 month |
-| [F-M10](#f-m10-locomotion) | Time course of walking; elicitable stepping in neonates | Neonate onward |
+| [F-M10](#f-m10-newborn-stepping) | Newborns step when supported; the reflex fades by about 2 months, and its muscle patterns carry into walking | Newborn to about 2 months |
 | [F-M11](#f-m11-anticipating-being-picked-up) | Postural adjustments in anticipation of being picked up | 3 months |
 | [F-M12](#f-m12-sitting-across-cultures) | Sitting posture control differs by culture | 5 months |
-| [F-M13](#f-m13-gross-motor-milestones) | Time course of six gross motor milestones | Infancy |
 | [F-M14](#f-m14-visual-feedback-in-reaching) | Visual feedback helps reaching only from ~5 months | ~5 months |
+
+F-M4 and F-M13 were judged to be [overview papers](#overview-papers), not findings. That's why their numbers are missing from the table.
 
 ## F-M1: Fetal general movements
 
@@ -48,17 +48,6 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 - **Paradigm:** 4D ultrasound of two fetuses (both girls), scanned for about 20 minutes at 24, 27 and 34 weeks and at 24, 28, 32 and 35 weeks, with no stimulation. For each session, 600 seconds of full-face video were coded frame by frame with a scheme of 19 fetal facial movements derived from the Facial Action Coding System, and co-occurring movements were counted. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** This paper has very low statistical power, as it has only two participants. However, the finding seems obvious, so I’m not so sure it matters.
-
-## F-M4: General movements after birth
-
-*TODO*: Does this belong here or is it too general? We want specific findings that are reproducible. Maybe this should go in a general overview section or maybe we already have a place for it.
-
-- **Finding:** General movements (GMs) are the most typical movement observed in normal-term infants in the first weeks after birth.
-- **Age:** First weeks after birth (term)
-- **Source:** Hadders‐Algra, *Assessment of general movements: towards a better understanding of a sensitive method to evaluate brain function in young infants*. DOI [10.1111/j.1469-8749.1997.tb07390.x](https://doi.org/10.1111/j.1469-8749.1997.tb07390.x) (`haddersalgra-assessment`)
-- **Paradigm:** Longitudinal video and EMG recording of general movements until 59 weeks postmenstrual age, in term and preterm infants with abnormal movements, classified by fluency and complexity. *(From the abstract; check against the full text.)*
-- **Reproduced when:** *TODO*
-- **Notes:** This paper gives a good classification of the types of movement seen in newborn babies. *(From the abstract: the paper classifies abnormal general movements in at-risk infants.)*
 
 ## F-M5: Arm into a beam of light
 
@@ -105,15 +94,14 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 - **Reproduced when:** *TODO*
 - **Notes:** -
 
-## F-M10: Locomotion
+## F-M10: Newborn stepping
 
-**TODO**: Is this specific enough? Or should it be an overview paper?
-- **Finding:** This paper shows the typical time course for walking behavior, including the ability to elicit central pattern generation walking behavior in neonates.
-- **Age:** Neonate onward
-- **Source:** Lacquaniti et al., *Development of human locomotion*. DOI [10.1016/j.conb.2012.03.012](https://doi.org/10.1016/j.conb.2012.03.012) (`lacquaniti-locomotion`)
-- **Paradigm:** A review, not a single experiment: the development of locomotor commands (central pattern generators) from neonatal stepping onward. *(From the abstract; check against the full text.)*
+- **Finding:** Newborns exhibit a stepping reflex that typically disappears at about 2 months and reappears several months later, when it evolves into intentional walking. The newborn's patterns of muscle control are not discarded: they are retained and tuned, and new patterns are added as walking develops.
+- **Age:** Newborn; the reflex fades by about 2 months
+- **Source:** Lacquaniti et al., *Development of human locomotion*, a review. DOI [10.1016/j.conb.2012.03.012](https://doi.org/10.1016/j.conb.2012.03.012) (`lacquaniti-locomotion`). The primary study it relies on: Dominici et al., *Locomotor Primitives in Newborn Babies and Their Development*, Science 334: 997-999 (2011). DOI [10.1126/science.1210617](https://doi.org/10.1126/science.1210617) (`dominici-primitives`)
+- **Paradigm:** Supported stepping: newborns held upright with their feet on a surface step, while the muscle activity of their legs is recorded and compared with that of toddlers and adults. *(From the review's full text; the details are in Dominici et al., not yet read.)*
 - **Reproduced when:** *TODO*
-- **Notes:** -
+- **Notes:** The time course of walking is an overview; the testable part is newborn stepping. Dominici et al. should probably become the source once it is read, and this paper can be moved over completely to being an overview paper instead.
 
 ## F-M11: Anticipating being picked up
 
@@ -133,16 +121,6 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 - **Reproduced when:** *TODO*
 - **Notes:** -
 
-## F-M13: Gross motor milestones
-
-**TODO**: Seems like an overview paper.
-- **Finding:** Gives the typical time course for infant gross motor development with regards to the following six milestones: Sitting without support; Crawling; Standing with assistance; Walking with assistance; Standing alone; Walking alone
-- **Age:** Infancy (milestone-dependent)
-- **Source:** De Onis, *Relationship between physical growth and motor development in the WHO Child Growth Standards*. DOI [10.1111/j.1651-2227.2006.tb02380.x](https://doi.org/10.1111/j.1651-2227.2006.tb02380.x) (`deonis-growth`)
-- **Paradigm:** Longitudinal assessment of six gross motor milestones in 816 children, monthly from 4 to 12 months and every two months until walking alone or 24 months. *(From the abstract; check against the full text.)*
-- **Reproduced when:** *TODO*
-- **Notes:** Paper is not open-access.
-
 ## F-M14: Visual feedback in reaching
 
 - **Finding:** Infants do not seem to benefit from visual information in attempting to reach for something until around 5 months of age.
@@ -151,3 +129,24 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 - **Paradigm:** 22 five-month-olds (eight more excluded) sat in an infant seat reclined 50 degrees and reached for small toys offered at the midline. An opaque L-shaped screen beside the head blocked sight of the preferred arm until the hand was near the toy, in consecutive occlusion periods between full-vision phases; the straightness of the arm's path towards the toy was compared across conditions. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** Visual-motor.
+
+## Overview papers
+
+These papers describe motor development broadly rather than a single reproducible finding. They are
+kept for background, with their IDs (which are never reused), but are not research requirements.
+
+### F-M4: General movements after birth
+
+- **Finding:** General movements (GMs) are the most typical movement observed in normal-term infants in the first weeks after birth.
+- **Age:** First weeks after birth (term)
+- **Source:** Hadders‐Algra, *Assessment of general movements: towards a better understanding of a sensitive method to evaluate brain function in young infants*. DOI [10.1111/j.1469-8749.1997.tb07390.x](https://doi.org/10.1111/j.1469-8749.1997.tb07390.x) (`haddersalgra-assessment`)
+- **Paradigm:** Longitudinal video and EMG recording of general movements until 59 weeks postmenstrual age, in term and preterm infants with abnormal movements, classified by fluency and complexity. *(From the abstract; check against the full text.)*
+- **Notes:** This paper gives a good classification of the types of movement seen in newborn babies. *(From the abstract: the paper classifies abnormal general movements in at-risk infants.)*
+
+### F-M13: Gross motor milestones
+
+- **Finding:** Gives the typical time course for infant gross motor development with regards to the following six milestones: Sitting without support; Crawling; Standing with assistance; Walking with assistance; Standing alone; Walking alone
+- **Age:** Infancy (milestone-dependent)
+- **Source:** De Onis, *Relationship between physical growth and motor development in the WHO Child Growth Standards*. DOI [10.1111/j.1651-2227.2006.tb02380.x](https://doi.org/10.1111/j.1651-2227.2006.tb02380.x) (`deonis-growth`)
+- **Paradigm:** Longitudinal assessment of six gross motor milestones in 816 children, monthly from 4 to 12 months and every two months until walking alone or 24 months. *(From the abstract; check against the full text.)*
+- **Notes:** Paper is not open-access.

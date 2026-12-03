@@ -8,7 +8,7 @@ theories in their own right.
 
 Each entry lists the findings it bears on (**Explains**) once that has been worked out.
 
-**TODO**: trace each paper to the [findings](../requirements/research/README.md) that it tries to explain.
+**TODO**: confirm the proposed Explains links below - each was proposed from the theory's claims and the findings' content, and still needs checking against the papers.
 
 | ID | Theory | Modality |
 |---|---|---|
@@ -27,15 +27,15 @@ Each entry lists the findings it bears on (**Explains**) once that has been work
 
 - **Theory:** This is a theory of how auditory segmentation is done.
 - **Source:** Winkler and Schröger, *Auditory perceptual objects as generative models: Setting the stage for communication by sound*. DOI [10.1016/j.bandl.2015.05.003](https://doi.org/10.1016/j.bandl.2015.05.003) (`winkler-perceptual`)
-- **Explains:** *TODO*
+- **Explains:** *(proposed; confirm)* [F-A2](../requirements/research/auditory.md#f-a2-speech-vs-non-speech) - telling speech from non-speech treats them as different auditory objects; [F-A7](../requirements/research/auditory.md#f-a7-memory-for-speech-sounds) - habituation to a sound, and recovery from it, fits a generative model whose predictions improve; [F-A1](../requirements/research/auditory.md#f-a1-sound-localization) - localization is one of the cues that segment a scene into sound sources.
 - **Notes:** -
 
 ### T-A2: Self-supervised learning of speech units through vocal imitation
 
 - **Theory:** Theory of how infants acquire their primary language’s phonology via self-supervised learning.
 - **Source:** Georges et al., *Decode, Move and Speak! Self-supervised Learning of Speech Units, Gestures, and Sound Relationships Using Vocal Imitation*. DOI [10.1162/coli_a_00532](https://doi.org/10.1162/coli_a_00532) (`georges-decode`)
-- **Explains:** *TODO*
-- **Notes:** This is what I did for my thesis, except without the articulatory synthesizer.
+- **Explains:** *(proposed; confirm)* [F-A4](../requirements/research/auditory.md#f-a4-native-language-preference) - a preference for the native language implies learning from prenatal exposure; [F-A5](../requirements/research/auditory.md#f-a5-native-language-utterances) - as F-A4; [F-A6](../requirements/research/auditory.md#f-a6-language-discrimination-by-rhythm) - rhythm classes are what self-supervised learning of speech would pick up first.
+- **Notes:**
 
 ## Visual
 
@@ -43,7 +43,7 @@ Each entry lists the findings it bears on (**Explains**) once that has been work
 
 - **Theory:** Theory of how infants process faces.
 - **Source:** Johnson et al., *The two-process theory of face processing: Modifications based on two decades of data from infants and adults*. DOI [10.1016/j.neubiorev.2014.10.009](https://doi.org/10.1016/j.neubiorev.2014.10.009) (`johnson-twoprocess`)
-- **Explains:** *TODO* (candidates: the face findings in [Visual](../requirements/research/visual.md))
+- **Explains:** *(proposed by AI; confirm)* [F-V1](../requirements/research/visual.md#f-v1-face-like-stimuli-before-birth) - a preference for face-like configurations before birth: the subcortical 'Conspec' process; [F-V10](../requirements/research/visual.md#f-v10-decline-of-face-tracking) - face tracking declining in the second month is the classic evidence for Conspec handing over to cortical learning; [F-V5](../requirements/research/visual.md#f-v5-eye-contact) - the eye-contact preference is attributed to the same early bias; [F-V7](../requirements/research/visual.md#f-v7-novel-faces) - preferring a new face over a known one involves the learning ('Conlern') process; [F-V11](../requirements/research/visual.md#f-v11-preference-for-female-faces) - a preference that follows the primary caregiver's sex is learned (Conlern); [F-A8](../requirements/research/auditory.md#f-a8-mothers-voice-and-face) - mother's-face preference built through her voice is face learning across modalities.
 - **Notes:** -
 
 ## Motor
@@ -52,28 +52,28 @@ Each entry lists the findings it bears on (**Explains**) once that has been work
 
 - **Theory:** Meta-analysis of gross motor skill development studies, showing the following: Strong effect on GMD: Low birthweight. Moderate effect: Over weight; Shorter gestational age; Sleeping on back
 - **Source:** Boonzaaijer et al., *Factors associated with gross motor development from birth to independent walking: A systematic review of longitudinal research*. DOI [10.1111/cch.12830](https://doi.org/10.1111/cch.12830) (`boonzaaijer-gross`)
-- **Explains:** *TODO*
+- **Explains:** *(proposed by AI; confirm)* [F-M12](../requirements/research/motor.md#f-m12-sitting-across-cultures) - sitting proficiency varying with culture and opportunity is the kind of factor the review weighs; [F-M13](../requirements/research/motor.md#f-m13-gross-motor-milestones) - the milestone time course it explains (an overview paper).
 - **Notes:** -
 
 ### T-M2: Dynamic Systems Theory
 
 - **Theory:** Dynamic Systems Theory of motor development
 - **Source:** Spencer et al., *Twenty Years and Going Strong: A Dynamic Systems Revolution in Motor and Cognitive Development*. DOI [10.1111/j.1750-8606.2011.00194.x](https://doi.org/10.1111/j.1750-8606.2011.00194.x) (`spencer-dynamic`)
-- **Explains:** *TODO*
-- **Notes:** Additional paper for this theory: [10.1016/S1364-6613(03)00156-6](https://doi.org/10.1016/S1364-6613(03)00156-6). Also, here’s a paper about using DST to create a model of infant habituation/dishabituation results: [Using dynamic field theory to rethink infant habituation - PubMed](https://pubmed.ncbi.nlm.nih.gov/16637762/). And here is DFT *(citation TODO: the original linked a Google Drive copy)*.
+- **Explains:** *(proposed; confirm)* [F-M10](../requirements/research/motor.md#f-m10-newborn-stepping) - the stepping reflex disappearing and reappearing is a classic dynamic systems case (Thelen), explained by the body changing rather than a lost program; [F-M2](../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing) - coordination emerging from interacting suck, swallow and breathing rhythms ('islands of stability'); [F-M8](../requirements/research/motor.md#f-m8-motor-planning-before-and-after-birth) - a U-shaped course: motor planning present before birth, lost, then regained; [F-M12](../requirements/research/motor.md#f-m12-sitting-across-cultures) - context and opportunity shaping when sitting emerges.
+- **Notes:** Additional paper for this theory: [10.1016/S1364-6613(03)00156-6](https://doi.org/10.1016/S1364-6613(03)00156-6). Also, here’s a paper about using DST to create a model of infant habituation/dishabituation results: [Using dynamic field theory to rethink infant habituation - PubMed](https://pubmed.ncbi.nlm.nih.gov/16637762/). And here is DFT: Erlhagen and Schöner, *Dynamic field theory of movement preparation*, Psychological Review (2002), DOI [10.1037/0033-295X.109.3.545](https://doi.org/10.1037/0033-295X.109.3.545) (`erlhagen-dft`).
 
 ### T-M3: Neuronal Group Selection Theory
 
 - **Theory:** Neuronal Group Selection Theory of motor development
-- **Source:** Hadders-Algra, *Variation and Variability: Key Words in Human Motor Development*. DOI [10.2522/ptj.20100006](https://doi.org/10.2522/ptj.20100006) (`haddersalgra-variation`)
-- **Explains:** *TODO*
-- **Notes:** (actually, apparently this is the wrong paper, though it is the same author and it is about this theory) This is an alternative to the dynamic systems theory of motor development.
+- **Source:** Hadders-Algra, *The Neuronal Group Selection Theory: a framework to explain variation in normal motor development*, Developmental Medicine & Child Neurology (2000). DOI [10.1111/j.1469-8749.2000.tb00714.x](https://doi.org/10.1111/j.1469-8749.2000.tb00714.x) (`haddersalgra-ngst`)
+- **Explains:** *(proposed; confirm)* [F-M1](../requirements/research/motor.md#f-m1-fetal-general-movements) - the onset of general movements is the 'primary variability' the theory starts from; [F-M9](../requirements/research/motor.md#f-m9-sitting-posture-under-perturbation) - a variable repertoire of direction-specific postural adjustments at 1 month, from the theory's own research group; [F-M4](../requirements/research/motor.md#f-m4-general-movements-after-birth) - the variation and quality of general movements (an overview paper).
+- **Notes:** This is an alternative to the dynamic systems theory of motor development. Further reading by the same author on this theory: *Variation and Variability: Key Words in Human Motor Development*, DOI [10.2522/ptj.20100006](https://doi.org/10.2522/ptj.20100006) (`haddersalgra-variation`).
 
 ### T-M4: Reinforcement from Sensorimotor Predictability
 
 - **Theory:** Reinforcement from Sensorimotor Predictability (RSP)
 - **Source:** Ravid-Roth et al., *Learning to move, moving to learn: A quarter century of insights into infant motor development*. DOI [10.1016/j.infbeh.2025.102131](https://doi.org/10.1016/j.infbeh.2025.102131) (`ravidroth-learning`)
-- **Explains:** *TODO*
+- **Explains:** *(proposed; confirm)* [F-M5](../requirements/research/motor.md#f-m5-arm-into-a-beam-of-light) - keeping the hand in the light makes the arm's visual consequences predictable; [F-V2](../requirements/research/visual.md#f-v2-body-perception) - sensitivity to the synchrony between seen and felt stroking of one's own face; [F-A3](../requirements/research/auditory.md#f-a3-mothers-voice) - sucking patterns learned because they predictably produce the mother's voice; [F-M14](../requirements/research/motor.md#f-m14-visual-feedback-in-reaching) - using visual feedback to steer reaching.
 - **Notes:** Open access.
 
 ## Intrinsic Motivation

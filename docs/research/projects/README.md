@@ -1,6 +1,6 @@
 # Research Projects
 
-[Research plan](../README.md)
+[Back to Biological Plausibility](../biological-plausibility.md) | [Back to Contributing](../../../CONTRIBUTING.md) | [Research plan](../README.md)
 
 A project is a piece of research Artie actually does. It draws on the
 [findings](../../requirements/research/README.md), [theories](../theories.md) and

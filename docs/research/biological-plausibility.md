@@ -1,6 +1,6 @@
 # Biological Plausibility
 
-[Research plan](./README.md) | [Research requirements](../requirements/research/README.md) | [Projects](./projects/README.md)
+[Back to Research Requirements](../requirements/research/README.md) | [Forward to Research Projects](./projects/README.md) | [Research plan](./README.md)
 
 **Status: Draft.** This is the method Artie uses to decide, and to defend, whether a mechanism is
 biologically plausible, and whether one mechanism is more plausible than another. Comments welcome.

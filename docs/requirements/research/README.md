@@ -1,6 +1,6 @@
 # Research Requirements
 
-[All requirements](../README.md) | [Research plan](../../research/README.md)
+[Back to Research Plan](../../research/README.md) | [Forward to Biological Plausibility](../../research/biological-plausibility.md) | [All requirements](../README.md)
 
 The research requirements are what a human can do at a particular age, as shown by robust
 experimental procedures. Artie meets one when he reproduces that ability, which is verifed
@@ -55,4 +55,19 @@ Each finding is a section headed by its ID and a short statement, followed by:
 | **Reproduced when** | What an Artie would have to do in that paradigm to count as meeting the requirement. Typically this is just achieve a particular biological plausibility score when running enough Artie instances through the research paradigm described by the paper. |
 | **Notes** | Anything else: related papers, caveats, etc. |
 
-*TODO*: Let's do a big ol' timeline (interactive) that pulls in all the findings in this folder and plots them
+## Timeline
+
+[timeline.html](./timeline.html) plots every finding at the developmental age it describes, from early
+gestation to the first months after birth, with a filter by modality, zoom, and details for each
+finding. It is a standalone page: GitHub shows it as source, so open it in a browser (download it, or
+view it from a local checkout).
+
+It is generated from the findings in this folder by [make_timeline.py](./make_timeline.py), using each
+finding's **Age** field. After adding or editing findings, regenerate it:
+
+```bash
+python docs/requirements/research/make_timeline.py
+```
+
+The script lists where it placed each finding, and warns about any Age field it cannot place. Keep Age
+fields specific - "33-36 weeks' gestation", "2-5 days", "3 months" - so that they can be plotted.
