@@ -17,7 +17,7 @@ and the projects themselves are only ideas until there is an agreed-upon proposa
 
 | ID | Project | Builds on | Purpose | Status |
 |----|---------|-----------|---------|--------|
-| [P1](./P1-oral-cavity.md) | **Oral cavity**: reproduce [BabyBot's](../robotics.md#r2-babybot) oral cavity and its feeding behaviours | - | Some of the first abilities of a newborn center around feeding. A soft tongue will be needed for speech, and it can be used to study theories of motor development. | Under review |
+| [P1](./P1-oral-cavity.md) | **Oral cavity**: reproduce [BabyBot's](../robotics.md#r2-babybot) oral cavity and its feeding behaviors | - | Some of the first abilities of a newborn center around feeding. A soft tongue will be needed for speech, and it can be used to study theories of motor development. | Under review |
 | P2 | **Facial muscles**: implement a face like in [robotics R3](../robotics.md#r3-human-robot-facial-coexpression) | P1 | Design of face and cranium of the robot needs to happen early in the roadmap and this extends our soft tongue's manufacturing and control methods to more muscles, allowing for refinements of the process. Lips allow for preferential sucking paradigm. | Idea |
 | P3 | **Vocal tract**: implement a vocal tract that can be used for physical speech synthesis | P1, P2 | Extends our motor development findings and mechanisms to phonation, which is a foundational skill in newborns. | Idea |
 | P4 | **Neck and shoulders**: implement a neck and shoulders. | P1, P2 | Allows greater exercise of motor theories and allows our Artie to participate in preferential looking paradigms. | Idea |
@@ -47,5 +47,5 @@ Each project is a file named `P<n>-<short-name>.md`, with the sections below.
 | **Implementation plan** | The phases the work happens in, in order. |
 | **Projects this one unlocks** | A table of the projects that depend on it, and why each needs it. |
 | **Open questions** | Decisions still to be made. |
-| **Appendix 1: Verification methodologies** | The verification methods in full detail, including a [plausibility protocol](../biological-plausibility.md#the-protocol) for each finding or theory the research deliverables test (in P1, `P1-BP1`). |
+| **Appendix 1: Verification methodologies** | The verification methods in full detail, including a [plausibility protocol](../research-protocol.md#the-protocol) for each finding or theory the research deliverables test (in P1, `P1-BP1`). |
 | **Appendix 2: Implementation details** | A scratch space for proposing implementation details and narrowing them down to a plan. |

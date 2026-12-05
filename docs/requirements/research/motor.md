@@ -72,7 +72,7 @@ F-M4 and F-M13 were judged to be [overview papers](#overview-papers), not findin
 - **Finding:** This paper describes an experimental procedure used for determining head posture control in infants from 0 to 4 months and shows that head control (unsurprisingly) gets better with time.
 - **Age:** 0-4 months
 - **Source:** Lima-Alvarez et al., *Early Development of Head Movements Between Birth and 4 Months of Age: A Longitudinal Study*. DOI [10.1080/00222895.2014.929562](https://doi.org/10.1080/00222895.2014.929562) (`limaalvarez-head`)
-- **Paradigm:** Longitudinal kinematics: 18 healthy full-term infants assessed monthly (at about 13, 32, 61, 88 and 121 days). The infant lay supine while a black-and-white smiley-face card (10 x 10 cm) was moved slowly from side to side at 25-40 cm; three 60 Hz cameras tracked markers on the head, and head movements were analysed as movement units. *(From the full text.)*
+- **Paradigm:** Longitudinal kinematics: 18 healthy full-term infants assessed monthly (at about 13, 32, 61, 88 and 121 days). The infant lay supine while a black-and-white smiley-face card (10 x 10 cm) was moved slowly from side to side at 25-40 cm; three 60 Hz cameras tracked markers on the head, and head movements were analyzed as movement units. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** -
 
@@ -81,7 +81,7 @@ F-M4 and F-M13 were judged to be [overview papers](#overview-papers), not findin
 - **Finding:** Fetuses exhibit motor planning behaviors (deceleration of hands as they approach the face), but these behaviors disappear at birth, then reemerge at around 4 months
 - **Age:** Fetus; absent at birth; around 4 months
 - **Source:** Zoia et al., *The Development of Upper Limb Movements: From Fetal to Post-Natal Life*. DOI [10.1371/journal.pone.0080876](https://doi.org/10.1371/journal.pone.0080876) (`zoia-upperlimb`)
-- **Paradigm:** Longitudinal kinematics of the same eight babies: 20-minute 4D ultrasound sessions at 14, 18 and 22 weeks' gestation, then 20-minute video sessions every month from 1 to 4 months and at 8 and 12 months. Hand-to-mouth and hand-to-eye movements (later hand-to-mouth and reaching for objects) were analysed off-line, comparing the length of the deceleration phase between targets. *(From the full text.)*
+- **Paradigm:** Longitudinal kinematics of the same eight babies: 20-minute 4D ultrasound sessions at 14, 18 and 22 weeks' gestation, then 20-minute video sessions every month from 1 to 4 months and at 8 and 12 months. Hand-to-mouth and hand-to-eye movements (later hand-to-mouth and reaching for objects) were analyzed off-line, comparing the length of the deceleration phase between targets. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** -
 

@@ -1,11 +1,11 @@
 # Research Requirements
 
-[Back to Research Plan](../../research/README.md) | [Forward to Biological Plausibility](../../research/biological-plausibility.md) | [All requirements](../README.md)
+[Back to Research Plan](../../research/README.md) | [Forward to Research Protocol](../../research/research-protocol.md) | [All requirements](../README.md)
 
 The research requirements are what a human can do at a particular age, as shown by robust
 experimental procedures. Artie meets one when he reproduces that ability, which is verifed
 as an AND of the following three criteria:
-    - The same behaviour
+    - The same behavior
     - The same developmental stage
     - The same kind of experimental paradigm/methodology
 
@@ -14,10 +14,11 @@ Together they describe "being human" as a set of things that can be tested.
 Note that there is an additional axis of interest that can be used to break ties: if we have
 two implementations that both meet all three of those criteria, which do we use? The answer
 is the one that is most *biologically plausible*: loosely, the one that is closer to the
-suspected biological mechanism. [Biological plausibility](../../research/biological-plausibility.md)
-makes that precise. Meeting a finding (the three criteria above) shows a mechanism is *possible*;
-calling it plausible also needs it to be shown statistically equivalent to the human data, on
-experiments it was not tuned on, without breaking known biological constraints.
+suspected biological mechanism. Meeting a finding (the three criteria above) shows a mechanism is
+*possible*; the [research protocol](../../research/research-protocol.md) also requires it to be shown
+statistically equivalent to the human data, on experiments it was not tuned on, without breaking
+known biological constraints. [Biological plausibility](../../research/biological-plausibility.md)
+then makes the tie-breaker precise, by scoring one mechanism against another.
 
 They are grouped by modality, because almost every finding is about one: what an infant hears,
 sees, or does with its body. A finding that spans modalities lives with the one it is mostly

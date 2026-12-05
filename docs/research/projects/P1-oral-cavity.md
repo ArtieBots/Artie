@@ -25,14 +25,14 @@ This is the first Artie research project. It seeks to:
 | Finding | Explanation | Verification method |
 |---|---|---|
 | [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing): breathe, suck and swallow in combination | Artie00 coordinates sucking and swallowing (and, depending on scope - see open question 1 - breathing) the way a newborn does, and improves that coordination with practice, as preterm infants do. | Instrumented feeding trials: record intraoral pressure, swallow events and (if in scope) breathing, and compute the measures the infant studies report - suck rate, sucks per swallow, how breaths are interleaved with swallows, and the burst/pause pattern. Compare them against [Vice and Gewolb's preterm data](#literature-that-feeds-into-this-project) and [Bamford et al.'s term data](#literature-that-feeds-into-this-project). Repeat across training sessions to show the coordination maturing, rather than only its end state. |
-| Further newborn oral findings (TBD) | No other finding in the [research requirements](../../requirements/research/README.md) covers feeding yet. The literature review (below) should add findings for the newborn oral behaviours this project can reproduce - for example the rhythm and pressure of non-nutritive and nutritive sucking, and how they change over the first weeks - so that this table grows to match what the oral cavity can actually do. | The same instrumentation, against each new finding's paradigm and measures. |
+| Further newborn oral findings (TBD) | No other finding in the [research requirements](../../requirements/research/README.md) covers feeding yet. The literature review (below) should add findings for the newborn oral behaviors this project can reproduce - for example the rhythm and pressure of non-nutritive and nutritive sucking, and how they change over the first weeks - so that this table grows to match what the oral cavity can actually do. | The same instrumentation, against each new finding's paradigm and measures. |
 
 **Engineering Deliverables**: what the Artie Framework and Artie00 will be capable of after this project is complete.
 
 | Deliverable | Explanation | Verification method |
 |---|---|---|
 | **Artie Framework release** | This is the first project to exercise Artie Framework, so it requires the first Artie Framework release: a known-good combination of every component, pinned to a GitHub release and git tag. | A release manifest generated from components whose CI (including the nightly whole-workspace run) is green; the oral cavity built, deployed and tested using only the released versions; and the getting-started steps followed on a clean machine. |
-| **A biomimetic oral cavity** | A newborn-scale oral cavity and soft tongue, reproducing BabyBot's, and capable of being extended to include lips (P2) and a vocal tract (P3). | Reproduces BabyBot's published behaviours, on the measures BabyBot reports. Dimensions within the newborn anatomy ranges from the literature review. The extension points for lips and vocal tract reviewed against P2's and P3's needs before the design is frozen. |
+| **A biomimetic oral cavity** | A newborn-scale oral cavity and soft tongue, reproducing BabyBot's, and capable of being extended to include lips (P2) and a vocal tract (P3). | Reproduces BabyBot's published behaviors, on the measures BabyBot reports. Dimensions within the newborn anatomy ranges from the literature review. The extension points for lips and vocal tract reviewed against P2's and P3's needs before the design is frozen. |
 | **A mechanism to manufacture soft robotics components** | A cost-efficient, reliable process for making soft robotics components in low volumes, with commodity tools. | A documented process that someone other than its author follows to make a working tongue. Cost and build time per part recorded, and the fraction of parts that pass inspection. Reliability measured by cycling parts to failure, and reported as cycles to failure. |
 | **A control mechanism for a soft robotic tongue** | Firmware, a driver, an interface, its API client and a CLI module, through which any controller can drive the tongue and read its sensors - and which could be expanded upon to include control of other soft robotics components. | Unit, integration and hardware tests run through Artie Tool. The control and sensing rates keep up with the sucking rhythm. Teleoperated from Workbench. Each research controller runs on it without changes to it. |
 
@@ -52,7 +52,7 @@ here's how it works, and we also did something kind of interesting with it". Eac
 ## Literature that feeds into this project
 
 - [R1: Soft robotic tongue](../robotics.md#r1-soft-robotic-tongue).
-- [R2: BabyBot](../robotics.md#r2-babybot) - the oral cavity and feeding behaviours to reproduce.
+- [R2: BabyBot](../robotics.md#r2-babybot) - the oral cavity and feeding behaviors to reproduce.
 - [R6: A soft robotic tongue](../robotics.md#r6-a-soft-robotic-tongue-mechatronic-design-and-surface-reconstruction) - a separate,
   pneumatically actuated soft tongue made from 3D-printed molds: a candidate for how to actuate and manufacture ours.
 - Physiology overviews in [Robotics references](../robotics.md#physiology-overviews): *Suckling, Feeding, and Swallowing*, and the biomechanics of the temporomandibular joint.
@@ -173,7 +173,7 @@ TODO: the verification methods for the engineering deliverables, in full detail.
 ### P1-BP1: Plausibility protocol for F-M2
 
 **Status: Draft, not yet committed to.** This is the
-[plausibility protocol](../biological-plausibility.md#the-protocol) for the research deliverable
+[plausibility protocol](../research-protocol.md#the-protocol) for the research deliverable
 *an analysis of control schemes for motor development*. It is committed to (frozen, and changed only
 by recorded amendments) before any test experiment is run on a controller. Values marked
 *TODO* need the full text of the source papers, which have not been read yet. Only their abstracts
@@ -208,7 +208,7 @@ The split puts the two ends of development in calibration, and the course betwee
 A controller may be tuned so that it starts immature (E1) and ends mature (E2), and the time
 mapping may be fitted to those two points. It must then produce the course in between (E3), and the
 way coordination responds to a change of fluid it was never trained on (E4), without further tuning.
-E1 and E3 come from the same infants, so E3 tests generalisation across development, not across
+E1 and E3 come from the same infants, so E3 tests generalization across development, not across
 studies. E4 is the independent test, and adding it as a finding is part of the literature review.
 
 **The infants behind E1 and E3** (from Vice and Gewolb's full text): 34 preterm infants (18 boys)
@@ -241,10 +241,10 @@ read it).
 | ID | Outcome | Level | Measured from | Developmental claim it tests |
 |---|---|---|---|---|
 | **O1** | Proportion of feeds showing *alternating blocks* of suck-swallow and breathing | B | Swallow and breath event timing | Seen only in the earliest studies (32-33 weeks PMA), then disappears |
-| **O2** | Stability of the phase of swallows within the breathing cycle (for example, the circular variance of swallow phase within each feed) | P | Pharyngeal pressure and airflow | Stabilises with age |
+| **O2** | Stability of the phase of swallows within the breathing cycle (for example, the circular variance of swallow phase within each feed) | P | Pharyngeal pressure and airflow | Stabilizes with age |
 | **O3** | The distribution of swallow:breath ratios, and of where in the breathing cycle swallows fall (for example, the proportion of swallows followed by inspiration) | P | Pharyngeal pressure and airflow | Matures with age; depends on the fluid (E4) |
 
-Vice and Gewolb also report narial–thoracic synchronisation (the proportion of breaths in which
+Vice and Gewolb also report narial–thoracic synchronization (the proportion of breaths in which
 nasal airflow and chest movement coincide), which rises with age. That is a property of
 respiratory mechanics, which is outside the boundary. It is listed in the profile as *not runnable*,
 not as a failure.
@@ -262,7 +262,7 @@ parameter is fitted to the infant data.
 *TODO*, once the statistics are extracted from Gewolb and Vice (2006) and Bamford et al. (1992):
 Vice and Gewolb (2008) reports O1-O3 only qualitatively, so it cannot supply margins on its own. Δ for
 each outcome comes from the
-[usual order](../biological-plausibility.md#choosing-the-margin-δ). Between-study variation is
+[usual order](../research-protocol.md#choosing-the-margin-δ). Between-study variation is
 possible for O2 and O3 at term, since Bamford et al., Mizuno et al. and Qureshi et al. (1999) all
 measure term swallow–breath coordination. Otherwise Δ is the small-telescopes margin, from Vice and
 Gewolb's 34 infants. O1 is a proportion, and its margin is on the difference in proportions.
@@ -272,14 +272,14 @@ Gewolb's 34 infants. O1 is a proportion, and its margin is on the difference in 
 - **Individual:** one complete developmental run of one controller, from its declared immature
   initial state through to the end of E3, with its own seed and its own draw of the parameters that
   stand for individual differences. The learned state is reset between individuals. Repeated
-  feeds within a run are repeated measures of that individual, analysed the way Vice and Gewolb
-  analyse weekly recordings of the same infant.
+  feeds within a run are repeated measures of that individual, analyzed the way Vice and Gewolb
+  analyze weekly recordings of the same infant.
 - **Hardware:** every run records the tongue part used, and each part's cycle count, so that
   wear and part-to-part differences can be checked as covariates.
 - **How many:** an equivalence power analysis for each primary outcome, from the infants'
   standard deviations and Δ, aiming at 80% power (*TODO*: needs the standard deviations from Gewolb and
   Vice, 2006). With only a few robot individuals, the
-  [single-case fallback](../biological-plausibility.md#when-there-are-only-a-few-robot-individuals)
+  [single-case fallback](../research-protocol.md#when-there-are-only-a-few-robot-individuals)
   supports "within the infant range" and nothing more.
 - **Fixed sample.** The number of individuals is set here. Results are not looked at until every
   individual has run, so the decision to stop can't depend on how the results look.
@@ -327,7 +327,7 @@ replication of their preterm data). For E4 it is the same for Mizuno et al.'s.
   outcomes passed use Holm's correction.
 - **Claim 4:** Δelpd and SE between each pair of controllers on E3 and E4. With so few test
   experiments, the comparison is reported but treated as weak unless the difference is large. The
-  per-experiment normalised score *s<sub>e</sub>* is reported for each controller.
+  per-experiment normalized score *s<sub>e</sub>* is reported for each controller.
 
 #### Exclusions and amendments
 
