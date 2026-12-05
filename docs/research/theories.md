@@ -79,3 +79,5 @@ Each entry lists the findings it bears on (**Explains**) once that has been work
 ## Intrinsic Motivation
 
 No entries yet.
+
+[Research plan](./README.md)
