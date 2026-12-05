@@ -88,3 +88,5 @@ What a human infant can hear, and what it can tell apart (auditorally), at a par
 - **Paradigm:** *TODO*
 - **Reproduced when:** *TODO*
 - **Notes:** Not open access. Intermodal (auditory and visual): see also the face findings in [Visual](./visual.md). Talks about intermodal learning (voice and face). Note by the way this paper: [10.1002/(SICI)1098-2302(199907)35:1<49::AID-DEV7>3.0.CO;2-3](https://doi.org/10.1002/(SICI)1098-2302(199907)35:1%3C49::AID-DEV7%3E3.0.CO;2-3) and this paper: [10.1002/dev.21084](https://doi.org/10.1002/dev.21084), which indicate that infants are far less well-equipped to recognize their fathers.
+
+[Research requirements](./README.md) | [Visual](./visual.md) | [Motor](./motor.md)

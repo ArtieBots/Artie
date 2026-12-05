@@ -1,0 +1,28 @@
+version: 2.1
+
+# The Artie hub is mostly documentation, so this pipeline only checks generated files that
+# would otherwise go stale without anyone noticing.
+
+executors:
+  python-executor:
+    docker:
+      - image: cimg/python:3.12
+    resource_class: small
+
+jobs:
+  check-research-timeline:
+    executor: python-executor
+    steps:
+      - checkout
+      - run:
+          name: Check the Research Timeline Is Up to Date
+          # Regenerates timeline.html and timeline.svg in memory from the findings and fails if
+          # they differ from what is committed, or if a finding's Age field can't be placed.
+          # Fix it locally with: python docs/requirements/research/make_timeline.py
+          command: python docs/requirements/research/make_timeline.py --check
+
+workflows:
+  # Runs on every branch and pull request, including ones from forks: it needs no secrets.
+  docs-check:
+    jobs:
+      - check-research-timeline

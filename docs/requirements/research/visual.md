@@ -60,7 +60,7 @@ What a human infant (or fetus) can see, attend to, and tell apart, at a particul
 - **Finding:** Newborns (2-to-5-day olds) look at images of people making eye contact with them preferentially.
 - **Age:** 2-5 days
 - **Source:** Farroni et al., *Eye contact detection in humans from birth*. DOI [10.1073/pnas.152159999](https://doi.org/10.1073/pnas.152159999) (`farroni-eyecontact`)
-- **Paradigm:** Preferential looking: 17 newborns aged 24-120 hours (mean 72 hours) saw paired colour photographs of the same female face side by side, one with direct gaze and one with averted gaze, after a flashing central light drew their attention; the sides were swapped between two trials. Looking time and number of orientations to each face gave a preference score, (direct - averted) / (direct + averted). A second experiment measured 4-month-olds' event-related potentials to faces with direct versus averted gaze. *(From the full text.)*
+- **Paradigm:** Preferential looking: 17 newborns aged 24-120 hours (mean 72 hours) saw paired color photographs of the same female face side by side, one with direct gaze and one with averted gaze, after a flashing central light drew their attention; the sides were swapped between two trials. Looking time and number of orientations to each face gave a preference score, (direct - averted) / (direct + averted). A second experiment measured 4-month-olds' event-related potentials to faces with direct versus averted gaze. *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** The results here are quite black/white. Infants pay vastly more attention to faces that are making eye contact with them as opposed to faces that are not. And this effect is clear from essentially birth. This paired with the [F-V1](#f-v1-face-like-stimuli-before-birth) paper seems to indicate that humans are hard-wired to attend to eye contact. See [10.1016/j.jecp.2006.08.001](https://doi.org/10.1016/j.jecp.2006.08.001) for further details.
 
@@ -117,3 +117,5 @@ What a human infant (or fetus) can see, attend to, and tell apart, at a particul
 - **Paradigm:** Visual preference after familiarization with female or male faces, plus spontaneous preference tests, in infants aged 3 to 4 months. *(From the abstract; check against the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** Not open access. *(From the abstract: the infants were 3 to 4 months old, not newborns, and infants raised by a male primary caregiver tended to prefer male faces.)*
+
+[Research requirements](./README.md) | [Auditory](./auditory.md) | [Motor](./motor.md)

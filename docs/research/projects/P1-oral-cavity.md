@@ -6,13 +6,9 @@
 
 This is the first Artie research project. It seeks to:
 
-* Reproduce the oral cavity from the BabyBot paper ([R2](../robotics.md#r2-babybot)),
-  improving upon the design's manufacturability, cost, reliability, etc. as necessary
-  for Artie's purposes.
-* Serve as the first project to make use of the Artie Framework, and thereby exercise
-  the code, finding and fixing bugs and rough edges along the way.
-* Make use of the robotic tongue to explore theories of motor development, possibly
-  even providing supporting evidence for one.
+* Implement an oral cavity for Artie00, starting from the BabyBot paper [R2](../robotics.md#r2-babybot), improving upon the design's manufacturability, cost, reliability, etc. as necessary for Artie's purposes.
+* Serve as the first project to make use of the Artie Framework, and thereby exercise the code, finding and fixing bugs and rough edges along the way.
+* Make use of the robotic tongue to explore theories of motor development, with an attempt to provide supporting evidence for one.
 
 ## Status
 
@@ -20,39 +16,59 @@ This is the first Artie research project. It seeks to:
 
 ## Outputs
 
+**TODO**: Further review of the literature to find more experimental findings related to the breathing/sucking/swallowing in newborns.
+
 **Findings Deliverables**: what Artie00 will be able to do that matches what a human can do, once this project is complete.
 
 | Finding | Explanation | Verification method |
 |---|---|---|
-| [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing): breathe, suck and swallow in combination | Artie00 coordinates sucking and swallowing (and, depending on scope - see open question 1 - breathing) the way a newborn does, and improves that coordination with practice, as preterm infants do. | Instrumented feeding trials: record intraoral pressure, swallow events and (if in scope) breathing, and compute the measures the infant studies report - suck rate, sucks per swallow, how breaths are interleaved with swallows, and the burst/pause pattern. Compare them against [Vice and Gewolb's preterm data](#literature-that-feeds-into-this-project) and [Bamford et al.'s term data](#literature-that-feeds-into-this-project). Repeat across training sessions to show the coordination maturing, rather than only its end state. |
-| Further newborn oral findings (TBD) | No other finding in the [research requirements](../../requirements/research/README.md) covers feeding yet. The literature review (below) should add findings for the newborn oral behaviours this project can reproduce - for example the rhythm and pressure of non-nutritive and nutritive sucking, and how they change over the first weeks - so that this table grows to match what the oral cavity can actually do. | The same instrumentation, against each new finding's paradigm and measures. |
+| [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing): breathe, suck, and swallow in combination | Artie00 coordinates sucking and swallowing (and, depending on scope - see open question 1 - breathing) the way a newborn does, and improves that coordination with practice, as preterm infants do. | [P1-BP1](#p1-bp1-plausibility-protocol-for-f-m2): instrumented feeding trials, run through the experiments of the newborn-feeding benchmark, recording the measures the infant studies report (swallow and breath timing, pharyngeal pressure and airflow). F-M2 is met when at least one controller is [admissible](../research-outcomes.md#claim-0-admissible) and [reproduces](../research-outcomes.md#claim-1-reproduces) it, and the target is that it is [equivalent](../research-outcomes.md#claim-2-equivalent) to the infants at every age band, which shows the coordination maturing rather than only its end state. |
+| Further newborn oral findings (TBD) | No other finding in the [research requirements](../../requirements/research/README.md) covers feeding yet. The literature review (below) should add findings for the newborn oral behaviors this project can reproduce - for example the rhythm and pressure of non-nutritive and nutritive sucking, and how they change over the first weeks - so that this table grows to match what the oral cavity can actually do. | The same instrumentation, against each new finding's paradigm and measures. |
 
 **Engineering Deliverables**: what the Artie Framework and Artie00 will be capable of after this project is complete.
 
 | Deliverable | Explanation | Verification method |
 |---|---|---|
 | **Artie Framework release** | This is the first project to exercise Artie Framework, so it requires the first Artie Framework release: a known-good combination of every component, pinned to a GitHub release and git tag. | A release manifest generated from components whose CI (including the nightly whole-workspace run) is green; the oral cavity built, deployed and tested using only the released versions; and the getting-started steps followed on a clean machine. |
-| **A biomimetic oral cavity** | A newborn-scale oral cavity and soft tongue, reproducing BabyBot's, and capable of being extended to include lips (P2) and a vocal tract (P3). | Reproduces BabyBot's published behaviours, on the measures BabyBot reports. Dimensions within the newborn anatomy ranges from the literature review. The extension points for lips and vocal tract reviewed against P2's and P3's needs before the design is frozen. |
+| **A biomimetic oral cavity** | A newborn-scale oral cavity and soft tongue, reproducing BabyBot's, and capable of being extended to include lips (P2) and a vocal tract (P3). | Reproduces BabyBot's published behaviors, on the measures BabyBot reports. Dimensions within the newborn anatomy ranges from the literature review. The extension points for lips and vocal tract reviewed against P2's and P3's needs before the design is frozen. |
 | **A mechanism to manufacture soft robotics components** | A cost-efficient, reliable process for making soft robotics components in low volumes, with commodity tools. | A documented process that someone other than its author follows to make a working tongue. Cost and build time per part recorded, and the fraction of parts that pass inspection. Reliability measured by cycling parts to failure, and reported as cycles to failure. |
 | **A control mechanism for a soft robotic tongue** | Firmware, a driver, an interface, its API client and a CLI module, through which any controller can drive the tongue and read its sensors - and which could be expanded upon to include control of other soft robotics components. | Unit, integration and hardware tests run through Artie Tool. The control and sensing rates keep up with the sucking rhythm. Teleoperated from Workbench. Each research controller runs on it without changes to it. |
 
 **Research Deliverables**: what this project contributes to research, and how it reaches publication.
 
-The publication is a white paper-style publication in a conference, showing a sort of "Hey look, we made a robotics framework,
-here's how it works, and we also did something kind of interesting with it". Each deliverable below advances one of its topics.
-
 | Deliverable | Explanation | Publication |
 |---|---|---|
-| **An analysis of control schemes for motor development** | Each theory of motor development suggests a different way for the tongue to learn to suck, and so a different controller to build and compare (to be checked against the papers before anything is designed around them):<br>- [T-M2: Dynamic Systems Theory](../theories.md#t-m2-dynamic-systems-theory): no central motor program; a coordinated suck emerges from the interaction of the tongue's mechanics, the task, and the environment (such as fluid flow). A controller in this style is a set of coupled dynamics - dynamic field theory gives one way to build it.<br>- [T-M3: Neuronal Group Selection Theory](../theories.md#t-m3-neuronal-group-selection-theory): a varied repertoire of movements at first, from which the ones that work are selected using sensory feedback, leading to adaptable variation. A controller in this style starts from wide variability and narrows it by selection.<br>- [T-M4: Reinforcement from Sensorimotor Predictability](../theories.md#t-m4-reinforcement-from-sensorimotor-predictability): movements are reinforced as their sensory consequences become predictable. A controller in this style is rewarded by its own prediction accuracy.<br>The comparison: which controllers reproduce F-M2's developmental course (including its early immaturity), and how closely. | Understanding of the biological plausibility of various motor development theories: the "something kind of interesting" half of the paper. |
-| **Artie Framework, as a developmental robotics framework** | The framework's first real use, end to end: a new subsystem designed, built, deployed and experimented on through it, with the bugs and rough edges that turned up fixed along the way. | Developmental Robotics framework: the "here's how it works" half of the paper, with this project as the worked example. |
-| **A low-volume soft robotics manufacturing process** | The manufacturing process from the engineering deliverables, documented well enough for another lab to follow. | Soft robotics manufacturing/low-volume development processes. |
-| **Soft robotics reliability data** | How the soft parts wear and fail over many cycles, from the reliability testing in the engineering deliverables. | Understanding of soft robotics component reliability. |
+| **An analysis of control schemes for motor development** | Each theory of motor development suggests a different way for the tongue to learn to suck, and so a different controller (a *mechanism*) to build and compare (to be checked against the papers before anything is designed around them):<br>- [T-M2: Dynamic Systems Theory](../theories.md#t-m2-dynamic-systems-theory): no central motor program; a coordinated suck emerges from the interaction of the tongue's mechanics, the task, and the environment (such as fluid flow). A controller in this style is a set of coupled dynamics - dynamic field theory gives one way to build it.<br>- [T-M3: Neuronal Group Selection Theory](../theories.md#t-m3-neuronal-group-selection-theory): a varied repertoire of movements at first, from which the ones that work are selected using sensory feedback, leading to adaptable variation. A controller in this style starts from wide variability and narrows it by selection.<br>- [T-M4: Reinforcement from Sensorimotor Predictability](../theories.md#t-m4-reinforcement-from-sensorimotor-predictability): movements are reinforced as their sensory consequences become predictable. A controller in this style is rewarded by its own prediction accuracy.<br>The comparison runs under [P1-BP1](#p1-bp1-plausibility-protocol-for-f-m2): Claims 0-3 for each controller on F-M2's developmental course (including its early immaturity), then Claim 4 between the admissible ones. | Academic publication providing support for a particular theory of motor development. |
+| **Artie Framework, as a developmental robotics framework** | The framework's first real use, end to end: a new subsystem designed, built, deployed and experimented on through it, with the bugs and rough edges that turned up fixed along the way. | GitHub release: a tagged release of the Developmental Robotics Framework |
+| **A low-volume soft robotics manufacturing process** | The manufacturing process from the engineering deliverables, documented well enough for another lab to follow. | Academic publication if possible, otherwise dcumentation for other Artie researchers to follow. Soft robotics manufacturing/low-volume development processes. |
+| **Soft robotics reliability data** | How the soft parts wear and fail over many cycles, from the reliability testing in the engineering deliverables. | Part of the publication above. Understanding of soft robotics component reliability. |
+
+**Target research outcomes**: in the terms of [Research Outcomes](../research-outcomes.md), P1 aims for all three kinds of result.
+
+1. **Engineering results**: the oral cavity, its manufacturing process, the reliability data, and the Artie
+   Framework itself (the last three research deliverables above).
+2. **A finding result** for F-M2, from the control schemes analysis. The target is equivalence across development,
+   and ideally generalization to the held-out experiments. Worded as Research Outcomes prescribes, with the numbers
+   still to be filled in:
+
+   > Under protocol P1-BP1 (newborn-feeding v1), the *\<name\>* controller (implementing theory *T-M…*) is
+   > admissible, and is statistically equivalent to preterm infants on O1-O3 of F-M2 at every age band of
+   > E-M2-3, within margins *Δ* (two one-sided tests, α = 0.05, *n* robot individuals, 34 infants), at the
+   > behavioral and physiological levels, on the held-out test experiments E-M2-3 and E-M?-1. Its *k* free
+   > parameters were tuned on E-M2-1 and E-M2-2 only.
+
+   The fallbacks, in order: equivalence on some outcomes or bands (with Holm's correction), reproduction without
+   equivalence, and, with too few robot individuals, "within the infant range". Each is still a result, and is
+   reported as such.
+3. **An increase in biological plausibility**: Claim 4 between the admissible controllers. No mechanism for F-M2
+   exists yet, so P1's controllers are compared with each other and with the nulls. With only two test experiments
+   the comparison is weak unless the difference is large, and it is reported as such.
 
 
-## Literature that feeds into this project
+## Background Literature
 
 - [R1: Soft robotic tongue](../robotics.md#r1-soft-robotic-tongue).
-- [R2: BabyBot](../robotics.md#r2-babybot) - the oral cavity and feeding behaviours to reproduce.
+- [R2: BabyBot](../robotics.md#r2-babybot) - the oral cavity and feeding behaviors to reproduce.
 - [R6: A soft robotic tongue](../robotics.md#r6-a-soft-robotic-tongue-mechatronic-design-and-surface-reconstruction) - a separate,
   pneumatically actuated soft tongue made from 3D-printed molds: a candidate for how to actuate and manufacture ours.
 - Physiology overviews in [Robotics references](../robotics.md#physiology-overviews): *Suckling, Feeding, and Swallowing*, and the biomechanics of the temporomandibular joint.
@@ -91,7 +107,7 @@ and it replaces the LCD mouth (open question 5).
     - Room in the head for the oral cavity's actuators, sensors and electronics, and for P2's lips and face later.
 - [Electrical](https://github.com/ArtieBots/Artie00/blob/main/docs/requirements/electronic-design-requirements.md)
     - Actuation for the tongue (and jaw), with whatever drive electronics it needs (TODO: pneumatic, cable-driven or motor,
-      following BabyBot's design).
+      potentially following BabyBot's design).
     - Sensing to measure what the infant studies measure: intraoral pressure at least, and timing of sucks and swallows.
     - An MCU for the oral cavity on the CAN bus, or the mouth MCU extended to do it.
     - The oral cavity's power budget, and power supply changes if needed.
@@ -119,22 +135,39 @@ and it replaces the LCD mouth (open question 5).
 
 ## Implementation plan
 
-A first outline, in roughly the order it can happen. Phases 2 and 3 can overlap, and the Artie Framework release can happen
-alongside phases 2 to 4.
-
-1. **Review.** The literature review above; a close read of BabyBot's design, and of R6's pneumatic tongue; BabyBot's license. Settle the
-   open questions, and turn the requirement changes above into actual requirements in each file.
-2. **Mechanical prototype.** Reproduce BabyBot's tongue and oral cavity on the bench, then adapt it for Artie00:
-   manufacturability, cost, reliability, newborn scale, replaceable soft parts. Develop the low-volume manufacturing process
-   alongside, and start measuring how the soft parts wear.
-3. **Electronics, firmware and driver.** Actuation and sensing electronics, the oral cavity MCU's firmware, its driver,
-   interface, API client and CLI module, built and tested through Artie Tool.
-4. **Integration and validation.** Fit the oral cavity into Artie00's head, and reproduce BabyBot's published results with it.
-   This is the engineering milestone: a working, documented oral cavity, and the first Artie Framework release.
-5. **Research.** Build the controllers the theories suggest (see the research deliverables), run them through experiments
-   designed after the infant studies, and compare them against F-M2's developmental data.
-6. **Write-up.** The publication.
-
+1. **Review.**
+    - Review the literature as alluded to above.
+1. **Design.**
+    - Design the oral cavity's organic structure (no interfaces for mechanical or electrical components - just the cavity based on newborn infant dimensions).
+    - Design the pneumatic tongue
+    - Design the whole contraption together including interfaces
+1. **Mechanical prototype.**
+    - Implement the designed mechanical stackup, using BabyBot's process
+    - Adapt the prototype for manufacturability, cost, reliability, and replaceability.
+1. **Electronics, firmware, and driver.**
+    - Actuation and sensing electronics.
+    - The MCU selection and firmware
+    - Driver
+    - Interface
+    - API client
+    - CLI module, all built and with tests in Artie Tool
+1. **Engineering validation.**
+    - Reproduce BabyBot's published results satisfactorily
+    - Release Artie Framework: Artie Aardvark
+1. **Mechanisms.**
+    - Design and build the controllers according to the three motor development theories, listing every free parameter along with the choices made
+1. **Freeze the protocol and try to register a report.**
+    - Resolve every *TODO* in [P1-BP1](#p1-bp1-plausibility-protocol-for-f-m2)
+    - Add its experiments, the newborn-feeding v1 benchmark, and `protocols/P1-BP1.yaml` to [ArtieExperiments](https://github.com/ArtieBots/ArtieExperiments)
+1. **Run the experiments.**
+    - Tune each controller's free parameters on the calibration experimental data, freeze them, then run every individual through the test experiments once.
+1. **Claims.**
+    - Test *Claims 0* through *Claims 3* for each controller.
+    - Compare them using *Claim 4*'s method.
+    - Write up each controller's [plausibility profile](../research-process.md#reporting-the-plausibility-profile) and the result bundle.
+1. **Write-up.**
+    - Write up the publication.
+1. **Submit for publication.**
 
 ## Projects this one unlocks
 
@@ -153,7 +186,11 @@ See the [roadmap](./README.md#roadmap).
 3. The license on BabyBot's design, and on anything we reuse from it. So far (see [R2's notes](../robotics.md#r2-babybot)):
    the paper is CC BY 4.0, no patent turned up, and no design files are published, so rebuilding it from the paper looks
    free to do; files would have to be asked for.
-4. What counts as success: matching BabyBot's results, or matching F-M2's infant data directly?
+4. What counts as success: matching BabyBot's results, or matching F-M2's infant data directly? (proposed by AI;
+   confirm) Both, for different deliverables: matching BabyBot's published behaviors verifies the oral cavity (an
+   engineering deliverable), and F-M2's infant data is what the research is judged against, through the claims in
+   [Target outcomes](#outputs). Success for the research is a controller that is admissible and equivalent to the
+   infants across development (Claims 0-2), and it is reported whatever the result.
 5. ~~Does the oral cavity replace Artie00's LCD mouth, or sit behind it until P2 adds a face?~~ Decided: it replaces the
    LCD mouth. The LCD dates from a less ambitious plan.
 6. Non-nutritive sucking only (dry), or nutritive sucking with liquid? Liquid makes the findings more faithful, and the
@@ -172,14 +209,32 @@ TODO: the verification methods for the engineering deliverables, in full detail.
 
 ### P1-BP1: Plausibility protocol for F-M2
 
-**Status: Draft, not yet committed to.** This is the
-[plausibility protocol](../biological-plausibility.md#the-protocol) for the research deliverable
-*an analysis of control schemes for motor development*. It is committed to (frozen, and changed only
-by recorded amendments) before any test experiment is run on a controller. Values marked
-*TODO* need the full text of the source papers, which have not been read yet. Only their abstracts
-have. The protocol assumes open questions 1 and 6 are answered "sucking, swallowing and breathing
-together" and "nutritive". With dry sucking alone, F-M2 cannot be tested, and this protocol would
-shrink to the suck-rhythm findings the literature review adds.
+**Status: Draft, not yet frozen.** This is the
+[plausibility protocol](../research-process.md#the-process) for the research deliverable
+*an analysis of control schemes for motor development*. It follows the research process's protocol
+checklist, one section per item. It is frozen (tagged `protocol/P1-BP1` in ArtieExperiments) before
+any data is collected for it. After that, controllers are tuned on the calibration experiments only,
+and the test experiments are run once. Any later change is recorded as described in
+[Amendments](#amendments).
+
+Values marked *TODO* need the full text of the source papers, which have not been read yet. Only
+their abstracts have. The protocol assumes open questions 1 and 6 are answered "sucking, swallowing
+and breathing together" and "nutritive". With dry sucking alone, F-M2 cannot be tested, and this
+protocol would shrink to the suck-rhythm findings the literature review adds.
+
+| Checklist item | Section | State |
+|---|---|---|
+| System under study, boundary, substrate | [System, boundary, and substrate](#system-boundary-and-substrate) | Drafted. Substrate depends on open question 8 |
+| Benchmark version and the calibration/test split | [Benchmark](#benchmark-newborn-feeding-v1) | Drafted. E-M?-1 needs its finding |
+| Per experiment: primary outcomes, levels, measurement mapping, exclusion rules, deviations from the human paradigm | [Primary outcomes](#primary-outcomes), [Measurement mapping](#measurement-mapping), [Exclusion rules](#exclusion-rules), [Deviations from the infant paradigm](#deviations-from-the-infant-paradigm) | Drafted. Statistics and detection criteria are *TODO* |
+| Δ per primary outcome, how it was chosen, raw or standardized | [Margins](#margins) | *TODO*: needs Gewolb and Vice (2006) |
+| α and multiplicity corrections | [α and multiplicity](#α-and-multiplicity) | Drafted |
+| Individuals: what counts, how many, and why | [Individuals and sample size](#individuals-and-sample-size) | Drafted. Number is *TODO* |
+| Time mapping | [Time mapping](#time-mapping) | Drafted |
+| Constraint ledger | [Constraint ledger](#constraint-ledger) | Drafted. Two sources are *TODO* |
+| Mechanisms: theory, free choices, free parameters with ranges | [Mechanisms compared](#mechanisms-compared) | *TODO*: controllers not yet designed |
+| Null and ceiling per experiment | [Null and ceiling](#null-and-ceiling) | Drafted |
+| Runs that fail for engineering reasons | [Failed runs](#failed-runs) | Drafted. Threshold is *TODO* |
 
 #### System, boundary, and substrate
 
@@ -188,35 +243,40 @@ shrink to the suck-rhythm findings the literature review adds.
 - **Inside the boundary** (what the controllers are responsible for): the timing and force of
   tongue and jaw movements, when to swallow, and how breathing is fitted around sucking and
   swallowing.
-- **Outside the boundary** (held as close to the infant studies as practical, and listed as
-  differences where they aren't): the bottle and nipple, the fluid and its flow rate, the
-  respiratory mechanics themselves (the robot's airway is a pump driven at the rate the controller
-  asks for), and the swallow mechanics after the swallow is triggered.
+- **Outside the boundary** (held as close to the infant studies as practical, and listed in
+  [Deviations from the infant paradigm](#deviations-from-the-infant-paradigm) where they aren't):
+  the bottle and nipple, the fluid and its flow rate, the respiratory mechanics themselves (the
+  robot's airway is a pump driven at the rate the controller asks for), and the swallow mechanics
+  after the swallow is triggered.
 - **Substrate:** the Artie00 oral cavity (*in robo*). Whether some individuals can be run in
-  simulation is open question 8, below. If they are, they are reported separately.
+  simulation (*in silico*) is open question 8, above. If they are, they are reported separately.
 
-#### Benchmark (v0)
+#### Benchmark (newborn-feeding v1)
 
-| Experiment | Source | Primary outcomes | Role |
+Experiment IDs follow [ArtieExperiments](https://github.com/ArtieBots/ArtieExperiments/blob/main/docs/specifications/Experiments.md):
+`E-M2-1` is the first experiment testing F-M2.
+
+| Experiment | Source | Primary outcomes | Split |
 |---|---|---|---|
-| **E1** - earliest feeding | [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing): Vice and Gewolb, 32-33.9 weeks postmenstrual age (PMA) | O1, O2, O3 | Calibration |
-| **E2** - mature term feeding | Bamford et al. (1992), term neonates | O2, O3 | Calibration |
-| **E3** - maturation | F-M2: Vice and Gewolb, 34-35.9 and ≥36 weeks PMA | O1, O2, O3, as a trajectory across the bands | Test |
-| **E4** - fluid (candidate) | Mizuno et al. (2002): breast milk, formula and water in term neonates | O3 under each fluid, and breathing rate | Test, if added as a finding |
+| **E-M2-1** - earliest feeding | [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing): Vice and Gewolb, 32-33.9 weeks postmenstrual age (PMA) | O1, O2, O3 | Calibration |
+| **E-M2-2** - mature term feeding | Bamford et al. (1992), term neonates | O2, O3 | Calibration |
+| **E-M2-3** - maturation | F-M2: Vice and Gewolb, 34-35.9 and ≥36 weeks PMA | O1, O2, O3, as a trajectory across the bands | Test |
+| **E-M?-1** - fluid (candidate) | Mizuno et al. (2002): breast milk, formula and water in term neonates | O3 under each fluid, and breathing rate | Test, once it is added as a finding (which gives it its ID) |
 
 The split puts the two ends of development in calibration, and the course between them in test.
-A controller may be tuned so that it starts immature (E1) and ends mature (E2), and the time
-mapping may be fitted to those two points. It must then produce the course in between (E3), and the
-way coordination responds to a change of fluid it was never trained on (E4), without further tuning.
-E1 and E3 come from the same infants, so E3 tests generalisation across development, not across
-studies. E4 is the independent test, and adding it as a finding is part of the literature review.
+A controller may be tuned so that it starts immature (E-M2-1) and ends mature (E-M2-2), and the time
+mapping may be fitted to those two points. It must then produce the course in between (E-M2-3), and
+the way coordination responds to a change of fluid it was never trained on (E-M?-1), without further
+tuning. E-M2-1 and E-M2-3 come from the same infants, so E-M2-3 tests generalization across
+development, not across studies. E-M?-1 is the independent test, and adding it as a finding is part
+of the literature review.
 
-**The infants behind E1 and E3** (from Vice and Gewolb's full text): 34 preterm infants (18 boys)
-born at 26-33 weeks' gestation (mean 28.4) weighing 718-1590 g (mean 1065 g), each studied weekly on
-two or more occasions from 1-5 days after oral feeding began (usually at 32-34 weeks PMA) until
-discharge, between 32.1 and 39.6 weeks PMA. Every feed was a normally scheduled bottle feed of the
-infant's usual breast milk or preterm formula - nutritive sucking, which is why the protocol assumes
-"nutritive" for open question 6.
+**The infants behind E-M2-1 and E-M2-3** (from Vice and Gewolb's full text): 34 preterm infants (18
+boys) born at 26-33 weeks' gestation (mean 28.4) weighing 718-1590 g (mean 1065 g), each studied
+weekly on two or more occasions from 1-5 days after oral feeding began (usually at 32-34 weeks PMA)
+until discharge, between 32.1 and 39.6 weeks PMA. Every feed was a normally scheduled bottle feed of
+the infant's usual breast milk or preterm formula - nutritive sucking, which is why the protocol
+assumes "nutritive" for open question 6.
 
 #### Primary outcomes
 
@@ -238,48 +298,83 @@ standard deviations for O2 or O3. Those come from the same group's quantitative 
 Gewolb and Vice (2006), which this protocol should take its O1-O3 statistics from (*TODO*: get and
 read it).
 
-| ID | Outcome | Level | Measured from | Developmental claim it tests |
+| ID | Outcome | [Level](../research-glossary.md#observables-and-level-of-abstraction) | Measured from | Developmental claim it tests |
 |---|---|---|---|---|
 | **O1** | Proportion of feeds showing *alternating blocks* of suck-swallow and breathing | B | Swallow and breath event timing | Seen only in the earliest studies (32-33 weeks PMA), then disappears |
-| **O2** | Stability of the phase of swallows within the breathing cycle (for example, the circular variance of swallow phase within each feed) | P | Pharyngeal pressure and airflow | Stabilises with age |
-| **O3** | The distribution of swallow:breath ratios, and of where in the breathing cycle swallows fall (for example, the proportion of swallows followed by inspiration) | P | Pharyngeal pressure and airflow | Matures with age; depends on the fluid (E4) |
+| **O2** | Stability of the phase of swallows within the breathing cycle (for example, the circular variance of swallow phase within each feed) | P | Pharyngeal pressure and airflow | Stabilizes with age |
+| **O3** | The distribution of swallow:breath ratios, and of where in the breathing cycle swallows fall (for example, the proportion of swallows followed by inspiration) | P | Pharyngeal pressure and airflow | Matures with age; depends on the fluid (E-M?-1) |
 
-Vice and Gewolb also report narial–thoracic synchronisation (the proportion of breaths in which
-nasal airflow and chest movement coincide), which rises with age. That is a property of
-respiratory mechanics, which is outside the boundary. It is listed in the profile as *not runnable*,
-not as a failure.
+Because these are about change over time, each is analyzed as a
+[developmental trajectory](../research-outcomes.md#developmental-trajectories): its value at each
+age band, and the parameters of a mixed-effects model across the bands (see [Analysis](#analysis)).
 
-**Measurement mapping.** Pharyngeal pressure → the robot's pharyngeal pressure sensor; nasal
-airflow → airflow at the robot's airway; thoraco-abdominal movement → the airway pump's
-displacement. Swallows and breaths are detected from the robot's signals with the papers'
-criteria. The infant recordings used a transnasal pharyngeal pressure catheter, a nasal thermistor and a
-thoracic strain gauge; the criteria for detecting swallows and breaths from them are in Gewolb et al.
-(2001), which Vice and Gewolb's methods cite rather than restate (*TODO*: get and read it). No mapping
-parameter is fitted to the infant data.
+#### Measurement mapping
+
+Pharyngeal pressure → the robot's pharyngeal pressure sensor; nasal airflow → airflow at the robot's
+airway; thoraco-abdominal movement → the airway pump's displacement. Swallows and breaths are
+detected from the robot's signals with the papers' criteria. The infant recordings used a transnasal
+pharyngeal pressure catheter, a nasal thermistor and a thoracic strain gauge; the criteria for
+detecting swallows and breaths from them are in Gewolb et al. (2001), which Vice and Gewolb's methods
+cite rather than restate (*TODO*: get and read it). No mapping parameter is fitted to the infant
+data, so the mapping adds no free parameters.
+
+#### Exclusion rules
+
+Feeds are excluded only by the infant papers' own exclusion rules. Vice and Gewolb state none for
+feeds, only eligibility criteria for infants: older than 32 weeks PMA when studied and 24 weeks
+gestational age at birth, bottle-fed for about half their oral feeds, and no intraventricular
+hemorrhage above grade 2, concurrent sepsis, craniofacial anomalies or maternal drug abuse. These have
+no robot equivalent beyond "a healthy, working individual" (see [Failed runs](#failed-runs)).
+(*TODO*: check Gewolb and Vice (2006) and Bamford et al. (1992) for feed-level exclusion rules.)
+
+#### Deviations from the infant paradigm
+
+- **Breathing** is a pump driven at the rate the controller asks for, not lungs, so respiratory
+  mechanics are outside the boundary. Vice and Gewolb also report narial–thoracic synchronization
+  (the proportion of breaths in which nasal airflow and chest movement coincide), which rises with
+  age. That is a property of respiratory mechanics, so it is listed in the plausibility profile as
+  *not runnable*, not as a failure.
+- **Swallowing** after the trigger is mechanical, not modeled.
+- **Sensors** stand in for the infant instruments, as in the [measurement mapping](#measurement-mapping).
+- *TODO*: the bottle, nipple and fluid used, once open question 6 and the mechanical design settle
+  them, against the infant studies'.
 
 #### Margins
 
 *TODO*, once the statistics are extracted from Gewolb and Vice (2006) and Bamford et al. (1992):
 Vice and Gewolb (2008) reports O1-O3 only qualitatively, so it cannot supply margins on its own. Δ for
-each outcome comes from the
-[usual order](../biological-plausibility.md#choosing-the-margin-δ). Between-study variation is
-possible for O2 and O3 at term, since Bamford et al., Mizuno et al. and Qureshi et al. (1999) all
-measure term swallow–breath coordination. Otherwise Δ is the small-telescopes margin, from Vice and
-Gewolb's 34 infants. O1 is a proportion, and its margin is on the difference in proportions.
+each outcome comes from the [usual order](../research-outcomes.md#choosing-the-margin-δ).
+Between-study variation is possible for O2 and O3 at term, since Bamford et al., Mizuno et al. and
+Qureshi et al. (1999) all measure term swallow–breath coordination. Otherwise Δ is the
+small-telescopes margin, from Vice and Gewolb's 34 infants.
+
+All three margins are raw (proposed by AI; confirm), since the robot's measures are computed the
+same way as the infants' and share their units: O1 is a difference in proportions, O2 a difference
+in circular variance (unitless), and O3 a difference in proportions (for example, of swallows
+followed by inspiration).
+
+#### α and multiplicity
+
+- **α = 0.05** for every equivalence test (two one-sided Welch *t*-tests; for O1, the equivalent
+  test on a difference in proportions).
+- **"Equivalent across development"** means equivalent on every primary outcome at every E-M2-3
+  band. It is an [intersection–union claim](../research-outcomes.md#many-outcomes-and-many-experiments),
+  so it needs no multiplicity correction.
+- **Reports of which outcomes or bands passed** use Holm's correction across everything reported.
 
 #### Individuals and sample size
 
 - **Individual:** one complete developmental run of one controller, from its declared immature
-  initial state through to the end of E3, with its own seed and its own draw of the parameters that
-  stand for individual differences. The learned state is reset between individuals. Repeated
-  feeds within a run are repeated measures of that individual, analysed the way Vice and Gewolb
-  analyse weekly recordings of the same infant.
+  initial state through to the end of E-M2-3, with its own seed and its own draw of the parameters
+  that stand for individual differences. The learned state is reset between individuals. Repeated
+  feeds within a run are repeated measures of that individual, analyzed the way Vice and Gewolb
+  analyze weekly recordings of the same infant.
 - **Hardware:** every run records the tongue part used, and each part's cycle count, so that
   wear and part-to-part differences can be checked as covariates.
 - **How many:** an equivalence power analysis for each primary outcome, from the infants'
   standard deviations and Δ, aiming at 80% power (*TODO*: needs the standard deviations from Gewolb and
   Vice, 2006). With only a few robot individuals, the
-  [single-case fallback](../biological-plausibility.md#when-there-are-only-a-few-robot-individuals)
+  [single-case fallback](../research-outcomes.md#when-there-are-only-a-few-robot-individuals)
   supports "within the infant range" and nothing more.
 - **Fixed sample.** The number of individuals is set here. Results are not looked at until every
   individual has run, so the decision to stop can't depend on how the results look.
@@ -287,9 +382,9 @@ Gewolb's 34 infants. O1 is a proportion, and its margin is on the difference in 
 #### Time mapping
 
 Robot development is indexed by cumulative feeding experience (feeds completed). It is mapped to
-PMA by a monotonic function with two parameters, fitted so that the robot's start matches E1's age
-band and its end matches term (E2). Those two parameters are free parameters, fitted on calibration
-experiments only. E3's age bands are then read off the mapping.
+PMA by a monotonic function with two parameters, fitted so that the robot's start matches E-M2-1's
+age band and its end matches term (E-M2-2). Those two parameters are free parameters, fitted on
+calibration experiments only. E-M2-3's age bands are then read off the mapping.
 
 #### Constraint ledger
 
@@ -303,45 +398,67 @@ experiments only. E3's age bands are then read off the mapping.
 
 #### Mechanisms compared
 
-| Mechanism | Theory | Free choices and free parameters |
-|---|---|---|
-| **DST controller** | [T-M2](../theories.md#t-m2-dynamic-systems-theory) | *TODO*, when designed (for example, the dynamic field's parameters and its coupling to the tongue's mechanics) |
-| **NGST controller** | [T-M3](../theories.md#t-m3-neuronal-group-selection-theory) | *TODO* (for example, the initial repertoire, its variability, and the selection rule) |
-| **RSP controller** | [T-M4](../theories.md#t-m4-reinforcement-from-sensorimotor-predictability) | *TODO* (for example, the predictor, and how prediction accuracy becomes reward) |
-| **Null: no development** | - | The controller frozen at its E1 state. It sets the floor for E3. |
-| **Null: fixed mature** | - | A hand-tuned mature pattern from the start, with no immaturity. It shows what fitting E2 without development looks like. |
+| Mechanism | Theory | Free choices | Free parameters (with ranges) |
+|---|---|---|---|
+| **DST controller** | [T-M2](../theories.md#t-m2-dynamic-systems-theory) | *TODO*, when designed (for example, the form of the dynamic field and its coupling to the tongue's mechanics) | *TODO* (for example, the field's time constants and coupling strengths), plus the two time-mapping parameters |
+| **NGST controller** | [T-M3](../theories.md#t-m3-neuronal-group-selection-theory) | *TODO* (for example, how the initial repertoire is represented, and the selection rule) | *TODO* (for example, the repertoire's initial variability and the selection rate), plus the two time-mapping parameters |
+| **RSP controller** | [T-M4](../theories.md#t-m4-reinforcement-from-sensorimotor-predictability) | *TODO* (for example, the predictor, and how prediction accuracy becomes reward) | *TODO* (for example, the predictor's learning rate), plus the two time-mapping parameters |
 
-Each controller's free parameters get a declared range, and robustness (the fraction of that range
-for which Claims 1 and 2 still hold on E1 and E2) is reported. The **ceiling** for E3 is the
-sampling distribution of Vice and Gewolb's own statistics (an optimistic ceiling, since there is no
-replication of their preterm data). For E4 it is the same for Mizuno et al.'s.
+Every free parameter is tuned on calibration experiments only, and its range is declared here
+before tuning. [Robustness](../research-outcomes.md#robustness-to-tuning) (the fraction of that range
+for which Claims 1 and 2 still hold on E-M2-1 and E-M2-2) is reported for each controller.
+
+#### Null and ceiling
+
+These are the two reference points of the
+[normalized score](../research-outcomes.md#a-normalized-score-per-experiment) for each test
+experiment.
+
+- **Null: no development.** The controller frozen at its E-M2-1 state. It is the null for E-M2-3:
+  no maturation at all.
+- **Null: fixed mature.** A hand-tuned mature pattern from the start, with no immaturity. It is not a
+  score reference point, but it is reported alongside the controllers, to show what fitting E-M2-2
+  without development looks like.
+- **Ceiling:** for E-M2-3, the sampling distribution of Vice and Gewolb's own statistics (an
+  optimistic ceiling, since there is no replication of their preterm data). For E-M?-1, the same for
+  Mizuno et al.'s.
+
+#### Failed runs
+
+A run interrupted by a hardware failure (a torn tongue, a crashed driver) resumes from its saved
+learned state on a replacement part, and the replacement is recorded. A run that loses more than
+*TODO* feeds to failures is excluded and re-run from scratch. Every exclusion is reported.
 
 #### Analysis
 
-- **Claims 1 and 2,** per controller, for each primary outcome and age band of E3 (and each fluid of
-  E4), with Welch TOST at α = 0.05. O1, O2 and O3 at each band are trajectory points, so they are also
-  fitted with a mixed-effects model across bands, as the infants' data is, and its parameters get
-  equivalence tests.
-- **"Equivalent across development"** means equivalent on every primary outcome at every E3 band.
-  It is an intersection–union claim, so it needs no multiplicity correction. Reports of which
-  outcomes passed use Holm's correction.
-- **Claim 4:** Δelpd and SE between each pair of controllers on E3 and E4. With so few test
-  experiments, the comparison is reported but treated as weak unless the difference is large. The
-  per-experiment normalised score *s<sub>e</sub>* is reported for each controller.
+Per controller, the claims in [Research Outcomes](../research-outcomes.md#findings-results-and-biological-plausibility):
 
-#### Exclusions and amendments
+- **[Claim 0](../research-outcomes.md#claim-0-admissible):** each controller's design checked
+  against the [constraint ledger](#constraint-ledger) before it runs. An inadmissible controller is
+  still run and reported, but not compared.
+- **[Claim 1](../research-outcomes.md#claim-1-reproduces):** each primary outcome changes across the
+  E-M2-3 bands in the direction the infants' does, by the infant papers' test.
+- **[Claim 2](../research-outcomes.md#claim-2-equivalent):** Welch TOST for each primary outcome at
+  each age band of E-M2-3 (and each fluid of E-M?-1). O1-O3 are also fitted with a mixed-effects model
+  across bands, as the infants' data is, and its parameters get equivalence tests.
+- **[Claim 3](../research-outcomes.md#claim-3-generalizes):** Claims 1 and 2 hold on E-M2-3 and
+  E-M?-1, which no free parameter was tuned on.
+- **[Claim 4](../research-outcomes.md#claim-4-more-plausible-than):** Δelpd and SE between each pair
+  of admissible controllers on E-M2-3 and E-M?-1, and the normalized score *s<sub>e</sub>* for each.
+  With so few test experiments, the comparison is reported but treated as weak unless the difference
+  is large.
 
-- A run interrupted by a hardware failure (a torn tongue, a crashed driver) resumes from its saved
-  learned state on a replacement part, and the replacement is recorded. A run that loses more than
-  *TODO* feeds to failures is excluded and re-run from scratch. Every exclusion is reported.
-- Feeds are excluded only by the infant papers' own exclusion rules. Vice and Gewolb state none for
-  feeds, only eligibility criteria for infants: older than 32 weeks PMA when studied and 24 weeks
-  gestational age at birth, bottle-fed for about half their oral feeds, and no intraventricular
-  hemorrhage above grade 2, concurrent sepsis, craniofacial anomalies or maternal drug abuse. These have
-  no robot equivalent beyond "a healthy, working individual". (*TODO*: check Gewolb and Vice (2006) and
-  Bamford et al. (1992) for feed-level exclusion rules.)
-- Any change to this protocol after the first test experiment is run is committed as an amendment,
-  with the reason, and reported with the results.
+Results are reported as each controller's
+[plausibility profile](../research-process.md#reporting-the-plausibility-profile), with its claims
+worded as in [Research Outcomes](../research-outcomes.md), and published as a result bundle from
+ArtieExperiments.
+
+#### Amendments
+
+Once the protocol is frozen, any change is committed with the reason and reported with the results,
+as the [research process](../research-process.md#the-process) requires. In ArtieExperiments a frozen
+protocol is never edited, so a change there is a new protocol, `P1-BP2`, which says what changed
+from P1-BP1 and why.
 
 #### References for this protocol
 
@@ -355,3 +472,5 @@ replication of their preterm data). For E4 it is the same for Mizuno et al.'s.
 ## Appendix 2: Implementation details
 
 TODO: this section serves as a scratch space for proposing implementation details and narrowing them down until we are left with a solid plan for accomplishing the project.
+
+[Projects](./README.md) | [Research plan](../README.md)

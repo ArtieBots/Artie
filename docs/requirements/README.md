@@ -46,3 +46,5 @@ The Artie Framework must be documented thoroughly in order to enable its use and
 | ID | Name | Description | Milestone |
 | :---: | :---: | ----- | :---: |
 | D1 |  |  |  |
+
+[Back to Contributing](../../CONTRIBUTING.md)
