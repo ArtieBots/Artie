@@ -37,15 +37,21 @@ Your own code stays in your own repository. You depend on Artie's libraries, bui
 
 Most people will want Artie Workbench, which installs Artie Tool along with it. This is a graphical application that should make using an Artie Framework robot easy (for a human):
 
+Artie isn't on PyPI yet, so for now Artie Tool and Artie Workbench are installed from source. Artie Tool goes first, since Workbench uses it:
+
 ```bash
-pip install artieworkbench
+git clone https://github.com/ArtieBots/ArtieTool.git
+cd ArtieTool
+pip install -r requirements.txt     # Artie Tool, plus the ArDK libraries it needs
+pip install git+https://github.com/ArtieBots/ArtieWorkbench.git
 artie-workbench
 ```
 
-If you would rather work from a terminal, or you are automating something:
+Keep the ArtieTool clone: Artie Tool is installed from it in editable mode, so `git pull` in it updates Artie Tool.
+
+If you would rather work from a terminal, or you are automating something, install Artie Tool the same way (the first three lines above) and skip Workbench:
 
 ```bash
-pip install artietool
 artie-tool workspace status    # Displays where each component resolves to
 artie-tool workspace sync      # Clone the components you want to build from source
 artie-tool build all           # By default, builds the latest stable framework components
