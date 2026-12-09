@@ -15,10 +15,11 @@ environment by following these additional steps.
 ## Get the Component Repositories
 
 The Artie Project's components live in separate repositories. Artie Tool locates each of them through
-a workspace, so you do not clone them by hand or arrange them in any particular way:
+a workspace, so you do not clone them by hand or arrange them in any particular way. With Artie Tool
+installed (it isn't on PyPI yet, so install it from source as the
+[Building Artie Guide](../building/building-artie-main.md#setting-up-your-development-computer) describes):
 
 ```bash
-pip install artietool
 artie-tool workspace sync      # clones every component into ~/artie-workspace
 artie-tool workspace status    # shows where each one resolved to, and its state
 ```

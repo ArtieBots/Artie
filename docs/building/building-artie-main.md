@@ -22,7 +22,13 @@ Ensure that your development computer has the following software installed. **Ca
 - [Kubectl](https://kubernetes.io/docs/tasks/tools/) - v1.32
 - [Helm](https://helm.sh/docs/intro/quickstart/) - 4.0 (don't install Kubernetes separately - we install K3S for you
   as part of setting up the Artie system later on)
-- If you haven't already, install Artie Tool: `pip install artietool`.
+- If you haven't already, install Artie Tool. It isn't on PyPI yet, so install it from source,
+  and keep the clone (Artie Tool is installed from it in editable mode):
+  ```bash
+  git clone https://github.com/ArtieBots/ArtieTool.git
+  cd ArtieTool
+  pip install -r requirements.txt     # Artie Tool, plus the ArDK libraries it needs
+  ```
   **See the [Note on Python Installation](#note-on-python-installation)**
   if you are running Linux.
 
@@ -54,10 +60,13 @@ If you are running Linux, I personally do the following:
 
 ### Install Artie Workbench on Your Development Machine
 
-Run `pip install artieworkbench`, or clone https://github.com/ArtieBots/ArtieWorkbench and run `pip install .` in it.
+Artie Workbench isn't on PyPI yet either. With Artie Tool installed as above, install Workbench from source:
+
+```bash
+pip install git+https://github.com/ArtieBots/ArtieWorkbench.git
+```
+
 You should now be able to run Artie Workbench from anywhere by running `artie-workbench`.
-(TODO: Artie Workbench is not published to PyPI yet, so for now clone the repository and
-install from it.)
 
 ## Get the circuit boards
 
