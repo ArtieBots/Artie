@@ -67,46 +67,108 @@ This is the first Artie research project. It seeks to:
    the comparison is weak unless the difference is large, and it is reported as such.
 
 
-## Background Literature
+## Background Literature (in reading order)
 
-- [R1: Soft robotic tongue](../robotics.md#r1-soft-robotic-tongue).
-- [R2: BabyBot](../robotics.md#r2-babybot) - the oral cavity and feeding behaviors to reproduce.
-- [R6: A soft robotic tongue](../robotics.md#r6-a-soft-robotic-tongue-mechatronic-design-and-surface-reconstruction) - a separate,
-  pneumatically actuated soft tongue made from 3D-printed molds: a candidate for how to actuate and manufacture ours.
-- Physiology overviews in [Robotics references](../robotics.md#physiology-overviews): *Suckling, Feeding, and Swallowing*, and the biomechanics of the temporomandibular joint.
-- [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing) (Vice and Gewolb), and the term-neonate
-  study its notes mention (Bamford et al., *The Relationship between rhythmic swallowing and breathing during suckle feeding in
-  term neonates*): the infant data the robot is compared against.
-- The theories of motor development the research deliverables compare: [T-M2 - DST](../theories.md#t-m2-dynamic-systems-theory),
-  [T-M3 - NGST](../theories.md#t-m3-neuronal-group-selection-theory), [T-M4 RSP](../theories.md#t-m4-reinforcement-from-sensorimotor-predictability),
-  and the dynamic field theory papers listed with T-M2.
-- [Soft Robot Toolkit](../robotics.md#soft-robots), for low-volume soft robotics manufacturing.
-- **Read this first:** Tamilia et al. (2014), *Technological Solutions and Main Indices for the Assessment of Newborns' Nutritive
-  Sucking: A Review*. DOI [10.3390/s140100634](https://doi.org/10.3390/s140100634) (`tamilia-sucking`). An overview of how newborn suck, swallow and breathe
-  experiments are done, and what they measure. Open access.
-- The newborn feeding findings, [F-M15](../../requirements/research/motor.md#f-m15-suck-and-swallow-rhythm-in-the-first-month) to [F-M24](../../requirements/research/motor.md#f-m24-non-nutritive-sucking-at-birth). If you only read one, make it [F-M15](../../requirements/research/motor.md#f-m15-suck-and-swallow-rhythm-in-the-first-month) (Qureshi et al.), the candidate
-  gold standard.
-- [Physiological constraints](../../requirements/research/motor.md#physiological-constraints): how big a newborn's tongue and palate are, and so
-  how big ours have to be to be admissible.
-- Goldfield (2007), *A Dynamical Systems Approach to Infant Oral Feeding and Dysphagia: From Model System to Therapeutic Medical
-  Device*. DOI [10.1080/10407410709336949](https://doi.org/10.1080/10407410709336949) (`goldfield-dysphagia`). Background for the time course of sucking, swallowing and
-  breathing. Not yet read.
-- Barlow (2009), *Central pattern generation involved in oral and respiratory control for feeding in the term infant*.
-  DOI [10.1097/MOO.0b013e32832b312a](https://doi.org/10.1097/MOO.0b013e32832b312a) (`barlow-cpg`). Background for building mechanisms that reproduce the feeding findings. Free
-  to read on PubMed Central.
-- Hadders-Algra (2018), *Early human motor development: From variation to the ability to vary and adapt*.
-  DOI [10.1016/j.neubiorev.2018.05.009](https://doi.org/10.1016/j.neubiorev.2018.05.009) (`haddersalgra-early`). Background for the movement findings and theories.
-- Spencer et al. (2012), *Contributions of dynamic systems theory to cognitive development*.
-  DOI [10.1016/j.cogdev.2012.07.006](https://doi.org/10.1016/j.cogdev.2012.07.006) (`spencer-contributions`). Background for DST.
-- TODO: background literature review. Still to find and read:
-    - The full text of Gewolb and Vice (2006), the quantitative companion to F-M2's paper. The plausibility protocol's statistics
-      depend on it (see [P1-BP1's references](#references-for-this-protocol)).
-    - The full texts of the findings and dimensions marked *from the abstract* or *not yet read* in the
-      [motor findings](../../requirements/research/motor.md).
-    - The volume of a newborn's oral cavity, and the size of the jaw: no source found yet.
-    - The newborn oral reflexes (rooting, sucking), for new findings.
-    - Soft actuator fabrication and fatigue (molding and casting, silicone choice, failure modes), for the manufacturing and
-      reliability deliverables.
+### Read this first
+
+1. Tamilia et al. (2014), *Technological Solutions and Main Indices for the Assessment of Newborns' Nutritive Sucking: A Review*. DOI [10.3390/s140100634](https://doi.org/10.3390/s140100634) (`tamilia-sucking`). An overview of how newborn suck, swallow and breathe experiments are done, and what they measure. Open access.
+
+### Theoretical background
+
+The theories of motor development that the research deliverables compare, and what drives newborn feeding.
+
+**General:**
+
+2. Hadders-Algra (2018), *Early human motor development: From variation to the ability to vary and adapt*. DOI [10.1016/j.neubiorev.2018.05.009](https://doi.org/10.1016/j.neubiorev.2018.05.009) (`haddersalgra-early`). Background for the movement findings and the theories.
+3. Barlow (2009), *Central pattern generation involved in oral and respiratory control for feeding in the term infant*. DOI [10.1097/MOO.0b013e32832b312a](https://doi.org/10.1097/MOO.0b013e32832b312a) (`barlow-cpg`). Background for building mechanisms that reproduce the feeding findings. Free to read on PubMed Central.
+4. *Suckling, Feeding, and Swallowing: Behaviors, Circuits, and Targets for Neurodevelopmental Pathology*, Annual Review of Neuroscience. [annualreviews.org](https://www.annualreviews.org/doi/10.1146/annurev-neuro-100419-100636). The neural circuits behind feeding.
+
+**Dynamic Systems Theory ([T-M2](../theories.md#t-m2-dynamic-systems-theory)):**
+
+5. Smith and Thelen (2003), *Development as a dynamic system*. DOI [10.1016/S1364-6613(03)00156-6](https://doi.org/10.1016/S1364-6613(03)00156-6) (`dst-tics-2003`).
+6. Spencer et al. (2011), *Twenty Years and Going Strong: A Dynamic Systems Revolution in Motor and Cognitive Development*. DOI [10.1111/j.1750-8606.2011.00194.x](https://doi.org/10.1111/j.1750-8606.2011.00194.x) (`spencer-dynamic`). T-M2's source.
+7. Spencer et al. (2012), *Contributions of dynamic systems theory to cognitive development*. DOI [10.1016/j.cogdev.2012.07.006](https://doi.org/10.1016/j.cogdev.2012.07.006) (`spencer-contributions`). Background for DST.
+8. Samuelson et al. (2015), *Grounding Cognitive-Level Processes in Behavior: The View From Dynamic Systems Theory*. DOI [10.1111/tops.12129](https://doi.org/10.1111/tops.12129) (`samuelson-grounding`).
+9. Goldfield (2007), *A Dynamical Systems Approach to Infant Oral Feeding and Dysphagia: From Model System to Therapeutic Medical Device*. DOI [10.1080/10407410709336949](https://doi.org/10.1080/10407410709336949) (`goldfield-dysphagia`). Background for the time course of sucking, swallowing and breathing.
+10. Goldfield et al. (2017), *Neonatal Feeding Behavior as a Complex Dynamical System*. DOI [10.1055/s-0037-1599105](https://doi.org/10.1055/s-0037-1599105) (`goldfield-neonatal`). How newborn feeding can be seen in terms of DST.
+11. Erlhagen and Schöner (2002), *Dynamic field theory of movement preparation*. DOI [10.1037/0033-295X.109.3.545](https://doi.org/10.1037/0033-295X.109.3.545) (`erlhagen-dft`). Dynamic field theory (DFT) is one way to build a DST controller.
+12. *Using dynamic field theory to rethink infant habituation*. [PubMed](https://pubmed.ncbi.nlm.nih.gov/16637762/) (`dft-habituation`). A worked example of a DFT model of infant behavior.
+13. Lomp et al. (2016), *Developing Dynamic Field Theory Architectures for Embodied Cognitive Systems with cedar*. DOI [10.3389/fnbot.2016.00014](https://doi.org/10.3389/fnbot.2016.00014) (`lomp-architectures`). Software for building DFT controllers. Open access.
+
+**Neuronal Group Selection Theory ([T-M3](../theories.md#t-m3-neuronal-group-selection-theory)):**
+
+14. Edelman (1993), *Neural Darwinism: Selection and reentrant signaling in higher brain function*. DOI [10.1016/0896-6273(93)90304-a](https://doi.org/10.1016/0896-6273(93)90304-a) (`edelman-darwinism`). The theory NGST grew from.
+15. Hadders-Algra (2000), *The Neuronal Group Selection Theory: a framework to explain variation in normal motor development*. DOI [10.1111/j.1469-8749.2000.tb00714.x](https://doi.org/10.1111/j.1469-8749.2000.tb00714.x) (`haddersalgra-ngst`). T-M3's source.
+16. Hadders-Algra (2010), *Variation and Variability: Key Words in Human Motor Development*. DOI [10.2522/ptj.20100006](https://doi.org/10.2522/ptj.20100006) (`haddersalgra-variation`).
+
+**Reinforcement from Sensorimotor Predictability ([T-M4](../theories.md#t-m4-reinforcement-from-sensorimotor-predictability)):**
+
+17. Ravid-Roth et al. (2025), *Learning to move, moving to learn: A quarter century of insights into infant motor development*. DOI [10.1016/j.infbeh.2025.102131](https://doi.org/10.1016/j.infbeh.2025.102131) (`ravidroth-learning`). T-M4's source, and the paper that proposes RSP for infants. Open access.
+18. Hemed et al. (2022), *Motivation(s) from control: response-effect contingency and confirmation of sensorimotor predictions reinforce different levels of selection*. DOI [10.1007/s00221-022-06345-3](https://doi.org/10.1007/s00221-022-06345-3) (`hemed-motivation`). The work with adults that RSP comes from.
+19. Karsh (2026), *How agency shapes behavior and performance: the triple impact of control-feedback on stimulus-response learning, motor reinforcement, and motivated action selection*. DOI [10.3389/fpsyg.2026.1730025](https://doi.org/10.3389/fpsyg.2026.1730025) (`karsh-agency`). The same. Open access.
+20. Spisak et al. (2026), *A Computational Model of Infant Sensorimotor Exploration in the Mobile Paradigm*. DOI [10.1109/tcds.2025.3635281](https://doi.org/10.1109/tcds.2025.3635281) (`spisak-mobile`). The nearest thing here to a ready-made RSP controller. Open access.
+21. Kuniyoshi (2019), *Fusing autonomy and sociality via embodied emergence and development of behaviour and cognition from fetal period*. DOI [10.1098/rstb.2018.0031](https://doi.org/10.1098/rstb.2018.0031) (`kuniyoshi-fetal`). A simulated fetus that develops organized movement with no built-in goals or rewards. Open access.
+
+### BabyBot and supporting references
+
+The robot we start from, and the newborn feeding it has to reproduce.
+
+22. [R2](../robotics.md#r2-babybot): Dai et al. (2025), *BabyBot: Robot with infant-like feeding behaviours and developmental oral skills*. DOI [10.1038/s44182-025-00026-3](https://doi.org/10.1038/s44182-025-00026-3) (`dai-babybot`). The oral cavity and feeding behaviors to reproduce. Open access.
+
+**Sucking and swallowing.** If you only read one, make it Qureshi et al. (2002), the candidate gold standard.
+
+23. [F-M15](../../requirements/research/motor.md#f-m15-suck-and-swallow-rhythm-in-the-first-month): Qureshi et al. (2002), *Changes in rhythmic suckle feeding patterns in term infants in the first month of life*. DOI [10.1111/j.1469-8749.2002.tb00256.x](https://doi.org/10.1111/j.1469-8749.2002.tb00256.x) (`qureshi-suckle`). Suck and swallow rhythm over the first month.
+24. [F-M16](../../requirements/research/motor.md#f-m16-preterm-suck-rhythm-matures-with-age): Gewolb et al. (2001), *Developmental patterns of rhythmic suck and swallow in preterm infants*. DOI [10.1111/j.1469-8749.2001.tb00381.x](https://doi.org/10.1111/j.1469-8749.2001.tb00381.x) (`gewolb-rhythmic`). The same, in preterm infants.
+25. [F-M18](../../requirements/research/motor.md#f-m18-milk-transfer-in-preterm-infants): Lau et al. (2003), *Coordination of suck-swallow and swallow respiration in preterm infants*. DOI [10.1111/j.1651-2227.2003.tb00607.x](https://doi.org/10.1111/j.1651-2227.2003.tb00607.x) (`lau-coordination`). How preterm infants come to take milk faster.
+26. Amaizu et al. (2008), *Maturation of oral feeding skills in preterm infants*. DOI [10.1111/j.1651-2227.2007.00548.x](https://doi.org/10.1111/j.1651-2227.2007.00548.x) (`amaizu-maturation`). The parts of feeding mature at different rates. Supports [F-M18](../../requirements/research/motor.md#f-m18-milk-transfer-in-preterm-infants).
+27. [F-M23](../../requirements/research/motor.md#f-m23-vacuum-and-tongue-movement-in-breastfeeding): Geddes et al. (2008), *Tongue movement and intra-oral vacuum in breastfeeding infants*. DOI [10.1016/j.earlhumdev.2007.12.008](https://doi.org/10.1016/j.earlhumdev.2007.12.008) (`geddes-tongue`). How the tongue makes the suction.
+28. [F-M23](../../requirements/research/motor.md#f-m23-vacuum-and-tongue-movement-in-breastfeeding): Elad et al. (2014), *Biomechanics of milk extraction during breast-feeding*. DOI [10.1073/pnas.1319798111](https://doi.org/10.1073/pnas.1319798111) (`elad-biomechanics`). How a baby feeds on a nipple.
+29. [F-M24](../../requirements/research/motor.md#f-m24-non-nutritive-sucking-at-birth): Vijay et al. (2023), *Profiling non-nutritive sucking skills in full-term and preterm neonates*. DOI [10.1186/s43163-023-00550-9](https://doi.org/10.1186/s43163-023-00550-9) (`vijay-nonnutritive`). Sucking without liquid. Open access.
+
+**Sucking, swallowing and breathing together:**
+
+30. [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing): Vice and Gewolb (2008), *Respiratory patterns and strategies during feeding in preterm infants*. DOI [10.1111/j.1469-8749.2008.02065.x](https://doi.org/10.1111/j.1469-8749.2008.02065.x) (`vice-respiratory`). The finding that P1-BP1 tests.
+31. Gewolb and Vice (2006), *Maturational changes in the rhythms, patterning, and coordination of respiration and swallow during feeding in preterm and term infants*. DOI [10.1017/S001216220600123X](https://doi.org/10.1017/S001216220600123X) (`gewolb-maturational`). [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing)'s quantitative companion. P1-BP1's statistics depend on its full text, which we still need.
+32. Bamford et al. (1992), *The Relationship between Rhythmic Swallowing and Breathing during Suckle Feeding in Term Neonates*. DOI [10.1203/00006450-199206000-00016](https://doi.org/10.1203/00006450-199206000-00016) (`bamford-swallowing`). The term counterpart to [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing).
+33. Qureshi et al. (1999), *Changes in Rhythmic Swallow Patterns and Swallow-Breath Interactions during Suckle Feeding in Term Infants during the First Month of Life*. DOI [10.1203/00006450-199904020-01304](https://doi.org/10.1203/00006450-199904020-01304) (`qureshi-swallow`). Conference abstract. Cited by P1-BP1 for its margins.
+34. [F-M17](../../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration): Mizuno and Ueda (2003), *The maturation and coordination of sucking, swallowing, and respiration in preterm infants*. DOI [10.1067/mpd.2003.mpd0312](https://doi.org/10.1067/mpd.2003.mpd0312) (`mizuno-maturation`). Where swallows fall in the breathing cycle as preterm infants mature.
+35. Bu'Lock et al. (1990), *Development of co-ordination of sucking, swallowing and breathing: ultrasound study of term and preterm infants*. DOI [10.1111/j.1469-8749.1990.tb08427.x](https://doi.org/10.1111/j.1469-8749.1990.tb08427.x) (`bulock-coordination`). Tongue movement by gestational age. Supports [F-M17](../../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration).
+36. [F-M20](../../requirements/research/motor.md#f-m20-swallowing-and-breathing-over-the-first-year): Kelly et al. (2007), *The first year of human life: coordinating respiration and nutritive swallowing*. DOI [10.1007/s00455-006-9038-3](https://doi.org/10.1007/s00455-006-9038-3) (`kelly-firstyear`). Where swallows fall over the first year, in term infants.
+37. [F-M19](../../requirements/research/motor.md#f-m19-breathing-is-reduced-during-bottle-feeding): Koenig et al. (1990), *Coordination of breathing, sucking, and swallowing during bottle feedings in human infants*. DOI [10.1152/jappl.1990.69.5.1623](https://doi.org/10.1152/jappl.1990.69.5.1623) (`koenig-coordination`). What feeding does to breathing.
+38. Craig et al. (1999), *Modulations in breathing patterns during intermittent feeding in term infants and preterm infants with bronchopulmonary dysplasia*. DOI [10.1111/j.1469-8749.1999.tb00665.x](https://doi.org/10.1111/j.1469-8749.1999.tb00665.x) (`craig-modulations`). Breathing in the pauses between sucking bursts. Supports [F-M19](../../requirements/research/motor.md#f-m19-breathing-is-reduced-during-bottle-feeding).
+39. [F-M21](../../requirements/research/motor.md#f-m21-breastfeeding-compared-with-bottle-feeding): Goldfield et al. (2006), *Coordination of sucking, swallowing, and breathing and oxygen saturation during early infant breast-feeding and bottle-feeding*. DOI [10.1203/01.pdr.0000238378.24238.9d](https://doi.org/10.1203/01.pdr.0000238378.24238.9d) (`goldfield-coordination`). The effect of the bottle.
+40. [F-M22](../../requirements/research/motor.md#f-m22-nutritive-and-non-nutritive-sucking): Sakalidis et al. (2012), *Oxygen saturation and suck-swallow-breathe coordination of term infants during breastfeeding and feeding from a teat releasing milk only with vacuum*. DOI [10.1155/2012/130769](https://doi.org/10.1155/2012/130769) (`sakalidis-teat`). The effect of milk flow. Open access.
+41. Mizuno et al. (2002), *Effects of Different Fluids on the Relationship between Swallowing and Breathing during Nutritive Sucking in Neonates*. DOI [10.1159/000047183](https://doi.org/10.1159/000047183) (`mizuno-fluids`). The effect of the fluid. P1-BP1's E-M?-1.
+
+### Robotics papers
+
+42. [R6](../robotics.md#r6-a-soft-robotic-tongue-mechatronic-design-and-surface-reconstruction): Lu et al. (2017), *A Soft Robotic Tongue—Mechatronic Design and Surface Reconstruction*. DOI [10.1109/TMECH.2017.2748606](https://doi.org/10.1109/TMECH.2017.2748606) (`lu-tongue`). A pneumatic soft tongue made from 3D-printed molds: a candidate for how to actuate and manufacture ours.
+43. [R1](../robotics.md#r1-soft-robotic-tongue): Krisdityawan et al., *Soft Robotic Tongue Mimicking English Pronunciation Movements 2 Report: Fabrication and Experimental Evaluation*. DOI [10.5220/0012207800003543](https://doi.org/10.5220/0012207800003543) (`krisdityawan-tongue`). Another soft tongue, for speech.
+44. [Soft Robotics Toolkit](https://softroboticstoolkit.com/). For low-volume soft robotics manufacturing.
+45. [R4](../robotics.md#r4-musculoskeletal-robots): Richter et al., *Musculoskeletal Robots: Scalability in Neural Control*. DOI [10.1109/MRA.2016.2535081](https://doi.org/10.1109/MRA.2016.2535081) (`richter-musculoskeletal`). Motors that mimic muscles: an alternative to pneumatics (open question 7).
+46. [R5](../robotics.md#r5-series-elastic-cable-actuator-based-on-the-hill-muscle-model): Su et al., *Design and Control of a Nonlinear Series Elastic Cable Actuator Based on the Hill Muscle Model*. DOI [10.3390/act11030068](https://doi.org/10.3390/act11030068) (`su-cable`). The same.
+47. [Hill model of muscle contraction](https://en.wikipedia.org/wiki/Hill%27s_muscle_model). Background for the two above.
+48. [R3](../robotics.md#r3-human-robot-facial-coexpression): Hu et al., *Human-robot facial coexpression*. DOI [10.1126/scirobotics.adi4724](https://doi.org/10.1126/scirobotics.adi4724) (`hu-coexpression`). A soft robotic face: for P2, so for how the oral cavity is extended to lips.
+
+### Physiological dimensions papers
+
+How big a newborn's oral cavity is, and so how big ours has to be to be admissible. The numbers are in
+[Physiological constraints](../../requirements/research/motor.md#physiological-constraints).
+
+49. Koren et al. (2023), *Fetal Micro and Macroglossia: Defining Normal Fetal Tongue Size*. DOI [10.1002/jum.15983](https://doi.org/10.1002/jum.15983) (`koren-tongue`). Tongue, up to 40 weeks. Open access.
+50. Siebert (1985), *A morphometric study of normal and abnormal fetal to childhood tongue size*. DOI [10.1016/0003-9969(85)90072-x](https://doi.org/10.1016/0003-9969(85)90072-x) (`siebert-tongue`). Tongue, from fetus to childhood.
+51. Willershausen et al. (2024), *Evaluation of hard palate and cleft morphology in neonates with Pierre Robin sequence and cleft palate only*. DOI [10.1111/ocr.12818](https://doi.org/10.1111/ocr.12818) (`willershausen-palate`). Hard palate. Use only the control group.
+52. Hohoff et al. (2005), *Palatal development of preterm and low birthweight infants compared to term infants - What do we know? Part 1: The palate of the term newborn*. DOI [10.1186/1746-160X-1-8](https://doi.org/10.1186/1746-160X-1-8) (`hohoff-palate`). Palate. Open access.
+53. Sistenich et al. (2022), *Conformity between Pacifier Design and Palate Shape in Preterm and Term Infants Considering Age-Specific Palate Size, Facial Profile and Lip Thickness*. DOI [10.3390/children9060773](https://doi.org/10.3390/children9060773) (`sistenich-pacifier`). Palate and lips. Open access.
+54. Vorperian et al. (2009), *Anatomic development of the oral and pharyngeal portions of the vocal tract: An imaging study*. DOI [10.1121/1.3075589](https://doi.org/10.1121/1.3075589) (`vorperian-vocaltract`). Oral cavity and throat, for this project and the vocal tract (P3).
+55. Ingawalé and Goswami (2012), *Biomechanics of the Temporomandibular Joint*. DOI [10.5772/33702](https://doi.org/10.5772/33702) (`ingawale-tmj`). How the jaw moves.
+56. [*Mechanics of human voice production and control*](https://pubs.aip.org/jasa/article/140/4/2614/920673/Mechanics-of-human-voice-production-and-control), Journal of the Acoustical Society of America. For extending the oral cavity to a vocal tract (P3).
+
+### TODO: still to find
+
+- The volume of a newborn's oral cavity, and the size of the jaw: no source found yet.
+- The newborn rooting reflex, for a new finding.
+- How soft actuators wear and fail (fatigue, failure modes), for the reliability deliverable.
 
 ## Changes to engineering requirements
 
