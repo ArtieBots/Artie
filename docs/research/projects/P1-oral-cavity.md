@@ -16,14 +16,16 @@ This is the first Artie research project. It seeks to:
 
 ## Outputs
 
-**TODO**: Further review of the literature to find more experimental findings related to the breathing/sucking/swallowing in newborns.
+**TODO**: Choose which of the candidate findings below this project takes on (open question 9).
 
 **Findings Deliverables**: what Artie00 will be able to do that matches what a human can do, once this project is complete.
 
 | Finding | Explanation | Verification method |
 |---|---|---|
 | [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing): breathe, suck, and swallow in combination | Artie00 coordinates sucking and swallowing (and, depending on scope - see open question 1 - breathing) the way a newborn does, and improves that coordination with practice, as preterm infants do. | [P1-BP1](#p1-bp1-plausibility-protocol-for-f-m2): instrumented feeding trials, run through the experiments of the newborn-feeding benchmark, recording the measures the infant studies report (swallow and breath timing, pharyngeal pressure and airflow). F-M2 is met when at least one controller is [admissible](../research-outcomes.md#claim-0-admissible) and [reproduces](../research-outcomes.md#claim-1-reproduces) it, and the target is that it is [equivalent](../research-outcomes.md#claim-2-equivalent) to the infants at every age band, which shows the coordination maturing rather than only its end state. |
-| Further newborn oral findings (TBD) | No other finding in the [research requirements](../../requirements/research/README.md) covers feeding yet. The literature review (below) should add findings for the newborn oral behaviors this project can reproduce - for example the rhythm and pressure of non-nutritive and nutritive sucking, and how they change over the first weeks - so that this table grows to match what the oral cavity can actually do. | The same instrumentation, against each new finding's paradigm and measures. |
+| Candidate, for sucking alone (no liquid): [F-M24](../../requirements/research/motor.md#f-m24-non-nutritive-sucking-at-birth) | Non-nutritive sucking: bursts and pauses, at term and preterm. | The same instrumentation, against the finding's paradigm and measures. |
+| Candidates, for sucking and swallowing: [F-M15](../../requirements/research/motor.md#f-m15-suck-and-swallow-rhythm-in-the-first-month), [F-M16](../../requirements/research/motor.md#f-m16-preterm-suck-rhythm-matures-with-age), [F-M18](../../requirements/research/motor.md#f-m18-milk-transfer-in-preterm-infants), [F-M23](../../requirements/research/motor.md#f-m23-vacuum-and-tongue-movement-in-breastfeeding) | The rhythm of sucking and swallowing, how it changes over the first weeks, the milk it moves, and how the tongue and suction do it. | As above, plus liquid. |
+| Candidates, for sucking, swallowing and breathing: [F-M17](../../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration), [F-M19](../../requirements/research/motor.md#f-m19-breathing-is-reduced-during-bottle-feeding), [F-M20](../../requirements/research/motor.md#f-m20-swallowing-and-breathing-over-the-first-year), [F-M21](../../requirements/research/motor.md#f-m21-breastfeeding-compared-with-bottle-feeding), [F-M22](../../requirements/research/motor.md#f-m22-nutritive-and-non-nutritive-sucking) | Where swallows fall in the breathing cycle, what feeding does to breathing, and how the bottle (or breast) and the flow of milk change both. | As above, plus a controllable airway. |
 
 **Engineering Deliverables**: what the Artie Framework and Artie00 will be capable of after this project is complete.
 
@@ -79,14 +81,30 @@ This is the first Artie research project. It seeks to:
   [T-M3 - NGST](../theories.md#t-m3-neuronal-group-selection-theory), [T-M4 RSP](../theories.md#t-m4-reinforcement-from-sensorimotor-predictability),
   and the dynamic field theory papers listed with T-M2.
 - [Soft Robot Toolkit](../robotics.md#soft-robots), for low-volume soft robotics manufacturing.
+- **Read this first:** Tamilia et al. (2014), *Technological Solutions and Main Indices for the Assessment of Newborns' Nutritive
+  Sucking: A Review*. DOI [10.3390/s140100634](https://doi.org/10.3390/s140100634) (`tamilia-sucking`). An overview of how newborn suck, swallow and breathe
+  experiments are done, and what they measure. Open access.
+- The newborn feeding findings, [F-M15](../../requirements/research/motor.md#f-m15-suck-and-swallow-rhythm-in-the-first-month) to [F-M24](../../requirements/research/motor.md#f-m24-non-nutritive-sucking-at-birth). If you only read one, make it [F-M15](../../requirements/research/motor.md#f-m15-suck-and-swallow-rhythm-in-the-first-month) (Qureshi et al.), the candidate
+  gold standard.
+- [Physiological constraints](../../requirements/research/motor.md#physiological-constraints): how big a newborn's tongue and palate are, and so
+  how big ours have to be to be admissible.
+- Goldfield (2007), *A Dynamical Systems Approach to Infant Oral Feeding and Dysphagia: From Model System to Therapeutic Medical
+  Device*. DOI [10.1080/10407410709336949](https://doi.org/10.1080/10407410709336949) (`goldfield-dysphagia`). Background for the time course of sucking, swallowing and
+  breathing. Not yet read.
+- Barlow (2009), *Central pattern generation involved in oral and respiratory control for feeding in the term infant*.
+  DOI [10.1097/MOO.0b013e32832b312a](https://doi.org/10.1097/MOO.0b013e32832b312a) (`barlow-cpg`). Background for building mechanisms that reproduce the feeding findings. Free
+  to read on PubMed Central.
+- Hadders-Algra (2018), *Early human motor development: From variation to the ability to vary and adapt*.
+  DOI [10.1016/j.neubiorev.2018.05.009](https://doi.org/10.1016/j.neubiorev.2018.05.009) (`haddersalgra-early`). Background for the movement findings and theories.
+- Spencer et al. (2012), *Contributions of dynamic systems theory to cognitive development*.
+  DOI [10.1016/j.cogdev.2012.07.006](https://doi.org/10.1016/j.cogdev.2012.07.006) (`spencer-contributions`). Background for DST.
 - TODO: background literature review. Still to find and read:
-    - Gewolb and Vice (2006) and Gewolb et al. (2001), the quantitative companion to F-M2's paper and its recording and
-      detection methods. The plausibility protocol's statistics and detection criteria depend on them (see
-      [P1-BP1's references](#references-for-this-protocol)).
-    - Newborn oral anatomy and dimensions (tongue, palate, jaw), to size the oral cavity.
-    - How infant sucking is measured (intraoral suction and expression pressure, suck-swallow-breathe rhythm), so the robot can be
-      measured the same way.
-    - The newborn oral reflexes (rooting, sucking) and how feeding develops over the first weeks, for new findings.
+    - The full text of Gewolb and Vice (2006), the quantitative companion to F-M2's paper. The plausibility protocol's statistics
+      depend on it (see [P1-BP1's references](#references-for-this-protocol)).
+    - The full texts of the findings and dimensions marked *from the abstract* or *not yet read* in the
+      [motor findings](../../requirements/research/motor.md).
+    - The volume of a newborn's oral cavity, and the size of the jaw: no source found yet.
+    - The newborn oral reflexes (rooting, sucking), for new findings.
     - Soft actuator fabrication and fatigue (molding and casting, silicone choice, failure modes), for the manufacturing and
       reliability deliverables.
 
@@ -202,6 +220,17 @@ See the [roadmap](./README.md#roadmap).
 8. Can the [plausibility protocol](#p1-bp1-plausibility-protocol-for-f-m2) run all its individuals on the robot? Each
    individual is a complete developmental run, and soft parts wear. If not, which individuals run in simulation, and how is
    the simulation checked against the robot?
+9. Which of the [candidate findings](#outputs) does this project take on? Questions 1 and 6 decide which are possible:
+   dry sucking alone leaves only [F-M24](../../requirements/research/motor.md#f-m24-non-nutritive-sucking-at-birth).
+10. Is newborn feeding learned, or does it mature on its own? [F-M16](../../requirements/research/motor.md#f-m16-preterm-suck-rhythm-matures-with-age) and Bu'Lock et al. ([F-M17](../../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration)) say that preterm feeding
+    follows postmenstrual age rather than experience. P1 plans controllers that improve with practice, and maps feeding
+    experience to age ([time mapping](#time-mapping)), so this challenges the design. Reproducing the preterm course may need a
+    mechanism of maturation as well. The shift after a term infant's first week of feeding ([F-M20](../../requirements/research/motor.md#f-m20-swallowing-and-breathing-over-the-first-year)) may fit practice better.
+11. Where in the breathing cycle does a mature swallow fall? The papers don't obviously agree: the end of inspiration
+    ([F-M17](../../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration); Gewolb and Vice, 2006), expiration-swallow-expiration or inspiration-swallow-expiration (F-M2), or
+    mid-expiration in the first 48 hours ([F-M20](../../requirements/research/motor.md#f-m20-swallowing-and-breathing-over-the-first-year)). They may be classifying phases differently. P1-BP1's O3 has to pick one scheme.
+12. How closely must the tongue and oral cavity match the [newborn dimensions](../../requirements/research/motor.md#physiological-constraints) to be admissible?
+    BabyBot's tongue (40 × 28 mm) is about average in width for a term fetus, but between the 90th and 95th centiles in length.
 
 ## Appendix 1: Verification methodologies
 
@@ -217,8 +246,8 @@ any data is collected for it. After that, controllers are tuned on the calibrati
 and the test experiments are run once. Any later change is recorded as described in
 [Amendments](#amendments).
 
-Values marked *TODO* need the full text of the source papers, which have not been read yet. Only
-their abstracts have. The protocol assumes open questions 1 and 6 are answered "sucking, swallowing
+Several values marked *TODO* need the full text of Gewolb and Vice (2006), of which only the
+abstract has been read. The protocol assumes open questions 1 and 6 are answered "sucking, swallowing
 and breathing together" and "nutritive". With dry sucking alone, F-M2 cannot be tested, and this
 protocol would shrink to the suck-rhythm findings the literature review adds.
 
@@ -231,7 +260,7 @@ protocol would shrink to the suck-rhythm findings the literature review adds.
 | α and multiplicity corrections | [α and multiplicity](#α-and-multiplicity) | Drafted |
 | Individuals: what counts, how many, and why | [Individuals and sample size](#individuals-and-sample-size) | Drafted. Number is *TODO* |
 | Time mapping | [Time mapping](#time-mapping) | Drafted |
-| Constraint ledger | [Constraint ledger](#constraint-ledger) | Drafted. Two sources are *TODO* |
+| Constraint ledger | [Constraint ledger](#constraint-ledger) | Drafted. Two sources and a tolerance are *TODO* |
 | Mechanisms: theory, free choices, free parameters with ranges | [Mechanisms compared](#mechanisms-compared) | *TODO*: controllers not yet designed |
 | Null and ceiling per experiment | [Null and ceiling](#null-and-ceiling) | Drafted |
 | Runs that fail for engineering reasons | [Failed runs](#failed-runs) | Drafted. Threshold is *TODO* |
@@ -271,6 +300,14 @@ tuning. E-M2-1 and E-M2-3 come from the same infants, so E-M2-3 tests generaliza
 development, not across studies. E-M?-1 is the independent test, and adding it as a finding is part
 of the literature review.
 
+**Other experiments this benchmark could use** (proposed by AI; confirm), now that they are findings:
+
+- [F-M15](../../requirements/research/motor.md#f-m15-suck-and-swallow-rhythm-in-the-first-month) (Qureshi et al.) could replace or join E-M2-2 as the term end of the course: it reports standard
+  deviations, and follows the same infants for a month.
+- [F-M17](../../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration) (Mizuno and Ueda) covers almost the same ages as E-M2-3 in different infants, so it would test
+  generalization across *studies*, which E-M2-3 can't.
+- [F-M21](../../requirements/research/motor.md#f-m21-breastfeeding-compared-with-bottle-feeding) (Goldfield et al.) varies the bottle, as E-M?-1 varies the fluid.
+
 **The infants behind E-M2-1 and E-M2-3** (from Vice and Gewolb's full text): 34 preterm infants (18
 boys) born at 26-33 weeks' gestation (mean 28.4) weighing 718-1590 g (mean 1065 g), each studied
 weekly on two or more occasions from 1-5 days after oral feeding began (usually at 32-34 weeks PMA)
@@ -296,7 +333,15 @@ From Vice and Gewolb's full text, which describes these patterns qualitatively:
 The paper gives no numbers for O1-O3: no counts of infants or feeds showing O1, and no means or
 standard deviations for O2 or O3. Those come from the same group's quantitative companion,
 Gewolb and Vice (2006), which this protocol should take its O1-O3 statistics from (*TODO*: get and
-read it).
+read it). From its abstract, its measures are close to these but not the same:
+
+- For **O1**, it reports the percentage of *swallows* that are apneic (16.6%, 6.6% and 1.5%, falling with age), not of
+  feeds that show the pattern. O1 could be redefined to match.
+- For **O2**, it reports the variability of breath-breath and swallow-breath intervals, rather than a circular variance.
+- Its age bands are 35 weeks PMA or less, over 35 weeks, and term, where E-M2-1 and E-M2-3 use 32-33.9, 34-35.9 and
+  36 or more.
+- Its 20 preterm infants may overlap with Vice and Gewolb's 34: same group, same range of gestational ages.
+
 
 | ID | Outcome | [Level](../research-glossary.md#observables-and-level-of-abstraction) | Measured from | Developmental claim it tests |
 |---|---|---|---|---|
@@ -313,9 +358,14 @@ age band, and the parameters of a mixed-effects model across the bands (see [Ana
 Pharyngeal pressure → the robot's pharyngeal pressure sensor; nasal airflow → airflow at the robot's
 airway; thoraco-abdominal movement → the airway pump's displacement. Swallows and breaths are
 detected from the robot's signals with the papers' criteria. The infant recordings used a transnasal
-pharyngeal pressure catheter, a nasal thermistor and a thoracic strain gauge; the criteria for
-detecting swallows and breaths from them are in Gewolb et al. (2001), which Vice and Gewolb's methods
-cite rather than restate (*TODO*: get and read it). No mapping parameter is fitted to the infant
+pharyngeal pressure catheter, a nasal thermistor and a thoracic strain gauge. The group's published criteria are:
+
+- **Run:** three or more sucks or swallows, no more than 2 s apart (Gewolb et al., 2001; Qureshi et al., 2002).
+- **Breath:** a movement at least 20% of the amplitude of the latest uninterrupted breaths, with peaks marked by hand
+  (Bamford et al., 1992).
+- **Swallow:** a peak in pharyngeal pressure. No threshold found in these papers (*TODO*: choose one).
+
+No mapping parameter is fitted to the infant
 data, so the mapping adds no free parameters.
 
 #### Exclusion rules
@@ -325,7 +375,8 @@ feeds, only eligibility criteria for infants: older than 32 weeks PMA when studi
 gestational age at birth, bottle-fed for about half their oral feeds, and no intraventricular
 hemorrhage above grade 2, concurrent sepsis, craniofacial anomalies or maternal drug abuse. These have
 no robot equivalent beyond "a healthy, working individual" (see [Failed runs](#failed-runs)).
-(*TODO*: check Gewolb and Vice (2006) and Bamford et al. (1992) for feed-level exclusion rules.)
+Bamford et al. (1992) never used an infant's first feed, and left breath intervals over 2 s out of the
+breathing rate. (*TODO*: check Gewolb and Vice (2006) for feed-level exclusion rules.)
 
 #### Deviations from the infant paradigm
 
@@ -394,7 +445,8 @@ calibration experiments only. E-M2-3's age bands are then read off the mapping.
 | The learning signal is one an infant could have: for example, fluid intake, satiation, and sensory consequences such as coughing or choking. Not an error computed by the experimenter. | Hard | Boundary statement |
 | The total feeding experience a controller gets to reach maturity is no more than infants get over the same span of PMA (feeds per day × days). | Hard | *TODO*: feeding frequency from the literature review |
 | Sensorimotor delays are no shorter than the infant's. | Hard | *TODO*: from the literature review |
-| Brainstem pattern generators for sucking, swallowing and breathing exist. A controller with nothing playing that role is reported as a soft violation. This bears on T-M2, which denies a central motor program, so it is discussed before the protocol is frozen. | Soft | Robotics references, physiology overview 2 (*Suckling, Feeding, and Swallowing*): *TODO*, check |
+| The tongue and oral cavity are within the dimensions of a newborn's. | Hard | [Physiological constraints](../../requirements/research/motor.md#physiological-constraints). *TODO*: how close is close enough (open question 12) |
+| Brainstem pattern generators for sucking, swallowing and breathing exist. A controller with nothing playing that role is reported as a soft violation. This bears on T-M2, which denies a central motor program, so it is discussed before the protocol is frozen. | Soft | Barlow (2009) (`barlow-cpg`), and Robotics references, physiology overview 2 (*Suckling, Feeding, and Swallowing*): *TODO*, check |
 
 #### Mechanisms compared
 
@@ -463,10 +515,12 @@ from P1-BP1 and why.
 #### References for this protocol
 
 - Bamford, O., Taciak, V., & Gewolb, I. H. (1992). The relationship between rhythmic swallowing and breathing during suckle feeding in term neonates. *Pediatric Research*. DOI [10.1203/00006450-199206000-00016](https://doi.org/10.1203/00006450-199206000-00016) (`bamford-swallowing`)
-- Gewolb, I. H., Vice, F. L., Schweitzer-Kenney, E. L., Taciak, V. L., & Bosma, J. F. (2001). Developmental patterns of rhythmic suck and swallow in preterm infants. *Developmental Medicine & Child Neurology*, 43, 22-27. DOI [10.1111/j.1469-8749.2001.tb00381.x](https://doi.org/10.1111/j.1469-8749.2001.tb00381.x) - the recording and detection methods Vice and Gewolb cite. Not yet read.
-- Gewolb, I. H., & Vice, F. L. (2006). Maturational changes in the rhythms, patterning, and coordination of respiration and swallow during feeding in preterm and term infants. *Developmental Medicine & Child Neurology*, 48, 589-594. DOI [10.1017/S001216220600123X](https://doi.org/10.1017/S001216220600123X) - the quantitative source for O1-O3. Not yet read.
+- Barlow, S. M. (2009). Central pattern generation involved in oral and respiratory control for feeding in the term infant. *Current Opinion in Otolaryngology & Head and Neck Surgery*, 17, 187-193. DOI [10.1097/MOO.0b013e32832b312a](https://doi.org/10.1097/MOO.0b013e32832b312a) (`barlow-cpg`)
+- Gewolb, I. H., Vice, F. L., Schweitzer-Kenney, E. L., Taciak, V. L., & Bosma, J. F. (2001). Developmental patterns of rhythmic suck and swallow in preterm infants. *Developmental Medicine & Child Neurology*, 43, 22-27. DOI [10.1111/j.1469-8749.2001.tb00381.x](https://doi.org/10.1111/j.1469-8749.2001.tb00381.x) - the recording methods Vice and Gewolb cite (`gewolb-rhythmic`)
+- Gewolb, I. H., & Vice, F. L. (2006). Maturational changes in the rhythms, patterning, and coordination of respiration and swallow during feeding in preterm and term infants. *Developmental Medicine & Child Neurology*, 48, 589-594. DOI [10.1017/S001216220600123X](https://doi.org/10.1017/S001216220600123X) - the quantitative source for O1-O3. Only the abstract has been read (`gewolb-maturational`)
 - Mizuno, K., Ueda, A., & Takeuchi, T. (2002). Effects of different fluids on the relationship between swallowing and breathing during nutritive sucking in neonates. *Biology of the Neonate*. DOI [10.1159/000047183](https://doi.org/10.1159/000047183) (`mizuno-fluids`)
 - Qureshi, M., et al. (1999). Changes in rhythmic swallow patterns and swallow-breath interactions during suckle feeding in term infants during the first month of life. *Pediatric Research* (abstract). DOI [10.1203/00006450-199904020-01304](https://doi.org/10.1203/00006450-199904020-01304) (`qureshi-swallow`)
+- Qureshi, M. A., Vice, F. L., Taciak, V. L., Bosma, J. F., & Gewolb, I. H. (2002). Changes in rhythmic suckle feeding patterns in term infants in the first month of life. *Developmental Medicine & Child Neurology*, 44, 34-39. DOI [10.1111/j.1469-8749.2002.tb00256.x](https://doi.org/10.1111/j.1469-8749.2002.tb00256.x) (`qureshi-suckle`)
 - Vice, F. L., & Gewolb, I. H. (2008). Respiratory patterns and strategies during feeding in preterm infants. *Developmental Medicine & Child Neurology*. DOI [10.1111/j.1469-8749.2008.02065.x](https://doi.org/10.1111/j.1469-8749.2008.02065.x) (`vice-respiratory`)
 
 ## Appendix 2: Implementation details

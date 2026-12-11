@@ -35,6 +35,7 @@ OVERRIDES = {
     "F-M3": (24.0, 35.0, "two fetuses scanned between 24 and 35 weeks' gestation (Reissland et al.)"),
     "F-M8": (14.0, BIRTH + 4 * WEEKS_PER_MONTH, "planning seen in fetuses from 14 weeks, absent at birth, reemerging at about 4 months"),
     "F-M10": (BIRTH, BIRTH + 2 * WEEKS_PER_MONTH, "stepping reflex in newborns, fading by about 2 months"),
+    "F-M19": (BIRTH, BIRTH + 4.0, "term and preterm infants; exact ages not in the abstract, so placed in the first four weeks (Koenig et al.)"),
 }
 
 
