@@ -19,6 +19,7 @@ Each entry lists the findings it bears on (**Explains**) once that has been work
 | [T-M2](#t-m2-dynamic-systems-theory) | Dynamic Systems Theory | Motor (and cognitive) |
 | [T-M3](#t-m3-neuronal-group-selection-theory) | Neuronal Group Selection Theory | Motor |
 | [T-M4](#t-m4-reinforcement-from-sensorimotor-predictability) | Reinforcement from Sensorimotor Predictability | Motor |
+| [Comparison](#comparing-dst-ngst-and-rsp) | DST, NGST and RSP side by side | Motor |
 | [T-I](#intrinsic-motivation) | Intrinsic motivation | Cross-cutting |
 
 ## Auditory
@@ -81,6 +82,37 @@ Each entry lists the findings it bears on (**Explains**) once that has been work
 - **Notes:** Open access. This is the paper that proposes RSP as a theory of *infant* motor development: it reviews the field, then extends to infants a mechanism first proposed for adults. *(From the full text.)* Further papers, by what they are for:
     - *The adult work it comes from:* Hemed et al., *Motivation(s) from control: response-effect contingency and confirmation of sensorimotor predictions reinforce different levels of selection*, Experimental Brain Research (2022), DOI [10.1007/s00221-022-06345-3](https://doi.org/10.1007/s00221-022-06345-3) (`hemed-motivation`), and Karsh, *How agency shapes behavior and performance: the triple impact of control-feedback on stimulus-response learning, motor reinforcement, and motivated action selection*, Frontiers in Psychology (2026), DOI [10.3389/fpsyg.2026.1730025](https://doi.org/10.3389/fpsyg.2026.1730025) (`karsh-agency`, open access), in which adults press keys.
     - *A model of it:* Spisak et al., *A Computational Model of Infant Sensorimotor Exploration in the Mobile Paradigm*, IEEE Transactions on Cognitive and Developmental Systems (2026), DOI [10.1109/tcds.2025.3635281](https://doi.org/10.1109/tcds.2025.3635281) (`spisak-mobile`, open access). It reproduces infants' behavior when a limb is tied to a mobile. Ravid-Roth et al. cite it in support of RSP, but it doesn't use the term itself. Its infant data comes from other studies, so those would be the [findings](../requirements/research/README.md) rather than this. The nearest thing here to a ready-made RSP controller.
+
+### Comparing DST, NGST and RSP
+
+*(Proposed by AI; confirm against the papers.)* A side-by-side reading of the three theories P1 compares, from the
+sources above. It is a starting point for discussion, not a settled account.
+
+| | **DST** ([T-M2](#t-m2-dynamic-systems-theory)) | **NGST** ([T-M3](#t-m3-neuronal-group-selection-theory)) | **RSP** ([T-M4](#t-m4-reinforcement-from-sensorimotor-predictability)) |
+|---|---|---|---|
+| **Key sources** | Thelen and Smith; Spencer et al. (2011) | Edelman (1993); Hadders-Algra (2000, 2018) | Ravid-Roth et al. (2025), from Eitam, Karsh and Hemed's adult work |
+| **Core claim** | Movement self-organizes from the interaction of body, nervous system, task and environment. No part, including the brain, holds the plan. | The brain starts with a large inborn repertoire of neural circuits. Experience selects the ones that work. | Actions are reinforced when their sensory consequences are predictable. No external reward is needed. |
+| **Where new behavior comes from** | Stable patterns (*attractors*) of the whole body-environment system. Change happens when a *control parameter* (such as body weight or flow rate) pushes the system to a new stable state. | Two phases. First, *primary variability*: varied but not yet adapted to the environment. Then selection, based on sensory feedback, gives *secondary variability*: adapted, flexible variation. | Spontaneous movement, made more likely when what the infant predicted matches what it then senses. |
+| **Role of variability** | A sign of instability before a transition, and the raw material for exploration | The core of the theory. Too little variability (stereotyped movement) is a sign of brain damage. | Needed for exploration (motor noise), but not central |
+| **Role of the brain** | One component among many, with no privileged program | Central. Development is change in which neural circuits are used. | It predicts sensory outcomes (forward models) and compares them with what happens |
+| **Learning signal** | None as such: the system settles into stable states | Sensory feedback, judged by "value systems" (left vague) | How well predicted and actual sensory feedback match |
+| **Maturation versus experience** | Both: the body changing is itself a control parameter | Both: the repertoire matures with age, and selection needs experience | Mostly experience |
+| **Usual formalism** | Coupled oscillators, dynamic field theory (Erlhagen and Schöner; Lomp et al.'s software) | No standard one (Edelman's "Darwin" robots are the nearest) | A predictor plus reinforcement learning (Spisak et al.'s model) |
+| **Evidence base** | Large: decades of infant work (stepping, reaching, the A-not-B error) | Large in motor assessment, especially general movements | Small: mostly adults pressing keys. The infant version dates from 2025. |
+| **Main weakness** | Hard to falsify, since almost any pattern can be called an attractor | The selection mechanism is underspecified | Doesn't say where the first movements come from, and has little infant evidence so far |
+
+For [P1: Oral cavity](./projects/P1-oral-cavity.md), whose controllers the comparison is for:
+
+| | **DST** | **NGST** | **RSP** |
+|---|---|---|---|
+| **How it describes feeding** | Sucking, swallowing and breathing as coupled rhythms that lock into stable phase relations. Vice and Gewolb's "islands of stability" ([F-M2](../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing)) are this theory's language; Goldfield applies it directly. | An inborn repertoire of suck and swallow patterns, narrowed by feedback from milk flow, choking or coughing | Sucks are reinforced when they reliably produce milk flow and pressure that can be predicted |
+| **Fits best** | [F-M21](../requirements/research/motor.md#f-m21-breastfeeding-compared-with-bottle-feeding) and [F-M22](../requirements/research/motor.md#f-m22-nutritive-and-non-nutritive-sucking): the bottle or the milk flow changes the coordination, so the environment is part of the system | [F-M16](../requirements/research/motor.md#f-m16-preterm-suck-rhythm-matures-with-age) and Bu'Lock et al.: maturation follows age, not practice, which fits an inborn repertoire maturing | [F-A3](../requirements/research/auditory.md#f-a3-mothers-voice): infants learn to suck in the pattern that plays their mother's voice |
+| **Trouble with** | [P1-BP1](./projects/P1-oral-cavity.md#constraint-ledger)'s constraint that brainstem pattern generators exist, since DST denies a central motor program | Turning "selection" into a controller without inventing the details | [F-M16](../requirements/research/motor.md#f-m16-preterm-suck-rhythm-matures-with-age): if feeding matures without practice, a learning-only controller can't reproduce the preterm course |
+| **Controller sketch** | Coupled oscillators or a dynamic field coupled to the tongue's mechanics | Start with widely varied suck patterns and keep the ones that work | A model that predicts the next pressure and flow, rewarded by its own accuracy |
+
+The theories aren't mutually exclusive. RSP is a learning mechanism, and it could be the selection criterion that NGST
+leaves vague. Ravid-Roth et al. present it as building on DST rather than replacing it. So P1's comparison may show which
+mix fits, rather than a single winner.
 
 ## Intrinsic Motivation
 
