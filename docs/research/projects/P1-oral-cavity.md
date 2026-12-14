@@ -66,6 +66,33 @@ This is the first Artie research project. It seeks to:
    exists yet, so P1's controllers are compared with each other and with the nulls. With only two test experiments
    the comparison is weak unless the difference is large, and it is reported as such.
 
+### Publication venues
+
+**Target: [IEEE ICDL](https://attend.ieee.org/icdl-2026/) 2028**, entered for the BabyBot Challenge. ICDL 2028 has
+not been announced yet, so its dates below are estimated from ICDL 2026. (Researched by AI on 2026-12-14; confirm
+against each venue's call for papers.)
+
+ICDL 2026, for reference ([call for papers](https://attend.ieee.org/icdl-2026/contribute/call-for-papers)):
+
+* Held 15-18 September 2026 in Kyoto. ICDL 2027 is in Campinas, Brazil, 21-24 September 2027.
+* Full papers were due 13 March 2026, extended to 3 April. Late-breaking results were due 12 June.
+* Full papers are 6 pages including references, in IEEE format, and are published in IEEE Xplore. Late-breaking
+  results are 1-2 page posters, not in Xplore. Published journal articles can also be presented as posters.
+* Its topics include motor development and embodied learning in biological systems and robots.
+* Its [BabyBot Challenge](https://attend.ieee.org/icdl-2026/program/awards-competition) is an award for computational
+  models that account for specific findings from developmental research. (It shares a name with
+  [R2](../robotics.md#r2-babybot) but is unrelated to it.)
+* It has no registered-report track, so step 7 of the implementation plan becomes a public preregistration of the
+  frozen protocol (for example on OSF).
+
+| Venue | Deadline | What it suits | Fit with the schedule |
+|---|---|---|---|
+| **ICDL 2028** (target) | About March 2028 (estimated) | The full P1 paper: the controllers against the infant findings, entered for the BabyBot Challenge | The placeholder schedule finishes in mid-January 2028, about two months early |
+| CogSci 2028 | About early February 2028 (estimated; CogSci 2026's was [2 February](https://cognitivesciencesociety.org/?p=216392)) | The same paper, for developmental psychologists | Tight: about two weeks of buffer |
+| RoboSoft 2028 | 15 October 2027 ([IEEE-RAS](https://www.ieee-ras.org/events/category/important-dates/)) | A separate hardware paper: the tongue's design, manufacturing and reliability | Needs the build and reliability tests done by early October 2027 |
+| ICDL 2027 (Campinas) | About June 2027 for late-breaking results (estimated) | A 1-2 page poster on the platform and the planned study, for early feedback | Feasible; full results are not |
+| IEEE TCDS (journal) | Rolling | A longer version of the full paper | No deadline; ICDL lets published journal articles be presented as posters |
+
 
 ## Background Literature (in reading order)
 
@@ -248,6 +275,7 @@ and it replaces the LCD mouth (open question 5).
 1. **Write-up.**
     - Write up the publication.
 1. **Submit for publication.**
+    - To ICDL 2028 (see [Publication venues](#publication-venues)).
 
 ## Projects this one unlocks
 
