@@ -69,7 +69,9 @@ Zotero's own BibTeX export is all you need; the
    ```
 
    Zotero's BibTeX export, and Better BibTeX, use this as the entry's key, so the item exports with the
-   same key every time. Without it, Zotero makes one up (`qureshi_changes_2002`).
+   same key every time. Without it, Zotero makes one up (`qureshi_changes_2002`). Recent versions of
+   Zotero move the line out of *Extra* into the item's own citation key field when the item is saved,
+   so don't be surprised when it disappears from *Extra*: the export still uses it.
 
 2. **Export it as BibTeX** to a file outside the repository, with Zotero's *Export Item...* (or
    *Export Collection...*, for several at once), format *BibTeX*.
