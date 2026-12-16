@@ -21,8 +21,19 @@ jobs:
           # Fix it locally with: python docs/requirements/research/make_timeline.py
           command: python docs/requirements/research/make_timeline.py --check
 
+  check-citations:
+    executor: python-executor
+    steps:
+      - checkout
+      - run:
+          name: Check the Citations Match references.bib
+          # Fails if a references.bib entry is incomplete or duplicated, or if a citation in docs/
+          # names a missing key or doesn't read as citations.py writes it. See docs/research/citations.md.
+          command: python docs/research/citations.py --check
+
 workflows:
   # Runs on every branch and pull request, including ones from forks: it needs no secrets.
   docs-check:
     jobs:
       - check-research-timeline
+      - check-citations

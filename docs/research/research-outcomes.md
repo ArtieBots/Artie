@@ -297,15 +297,15 @@ The method also asks how hard the mechanism had to be tuned. The [protocol](./re
 
 Entries are in [references.bib](./references.bib).
 
-- Cranmer, K., Brehmer, J., & Louppe, G. (2020). The frontier of simulation-based inference. *PNAS*. DOI [10.1073/pnas.1912789117](https://doi.org/10.1073/pnas.1912789117) (`cranmer-frontier`)
-- Gerstner, W., & Naud, R. (2009). How good are neuron models? *Science*. DOI [10.1126/science.1181936](https://doi.org/10.1126/science.1181936) (`gerstner-neuronmodels`)
-- Izhikevich, E. M. (2004). Which model to use for cortical spiking neurons? *IEEE Transactions on Neural Networks*. DOI [10.1109/TNN.2004.832719](https://doi.org/10.1109/TNN.2004.832719) (`izhikevich-whichmodel`)
-- Jolivet, R., et al. (2008). A benchmark test for a quantitative assessment of simple neuron models. *Journal of Neuroscience Methods*. DOI [10.1016/j.jneumeth.2007.11.006](https://doi.org/10.1016/j.jneumeth.2007.11.006) (`jolivet-benchmark`)
-- Kass, R. E., & Raftery, A. E. (1995). Bayes factors. *Journal of the American Statistical Association*. DOI [10.1080/01621459.1995.10476572](https://doi.org/10.1080/01621459.1995.10476572) (`kass-bayesfactors`)
-- Rigoux, L., et al. (2014). Bayesian model selection for group studies - revisited. *NeuroImage*. DOI [10.1016/j.neuroimage.2013.08.065](https://doi.org/10.1016/j.neuroimage.2013.08.065) (`rigoux-bms`)
-- Robert, C. P., et al. (2011). Lack of confidence in approximate Bayesian computation model choice. *PNAS*. DOI [10.1073/pnas.1102900108](https://doi.org/10.1073/pnas.1102900108) (`robert-abc`)
-- Stephan, K. E., et al. (2009). Bayesian model selection for group studies. *NeuroImage*. DOI [10.1016/j.neuroimage.2009.03.025](https://doi.org/10.1016/j.neuroimage.2009.03.025) (`stephan-bms`)
-- Teeter, C., et al. (2018). Generalized leaky integrate-and-fire models classify multiple neuron types. *Nature Communications*. DOI [10.1038/s41467-017-02717-4](https://doi.org/10.1038/s41467-017-02717-4) (`teeter-glif`)
-- Vehtari, A., Gelman, A., & Gabry, J. (2017). Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC. *Statistics and Computing*. DOI [10.1007/s11222-016-9696-4](https://doi.org/10.1007/s11222-016-9696-4) (`vehtari-loo`)
+- Cranmer et al. (2020), *The frontier of simulation-based inference*. DOI [10.1073/pnas.1912789117](https://doi.org/10.1073/pnas.1912789117) (`cranmer-frontier`)
+- Gerstner and Naud (2009), *How Good Are Neuron Models?* DOI [10.1126/science.1181936](https://doi.org/10.1126/science.1181936) (`gerstner-neuronmodels`)
+- Izhikevich (2004), *Which Model to Use for Cortical Spiking Neurons?* DOI [10.1109/TNN.2004.832719](https://doi.org/10.1109/TNN.2004.832719) (`izhikevich-whichmodel`)
+- Jolivet et al. (2008), *A benchmark test for a quantitative assessment of simple neuron models*. DOI [10.1016/j.jneumeth.2007.11.006](https://doi.org/10.1016/j.jneumeth.2007.11.006) (`jolivet-benchmark`)
+- Kass and Raftery (1995), *Bayes Factors*. DOI [10.1080/01621459.1995.10476572](https://doi.org/10.1080/01621459.1995.10476572) (`kass-bayesfactors`)
+- Rigoux et al. (2014), *Bayesian model selection for group studies - Revisited*. DOI [10.1016/j.neuroimage.2013.08.065](https://doi.org/10.1016/j.neuroimage.2013.08.065) (`rigoux-bms`)
+- Robert et al. (2011), *Lack of confidence in approximate Bayesian computation model choice*. DOI [10.1073/pnas.1102900108](https://doi.org/10.1073/pnas.1102900108) (`robert-abc`)
+- Stephan et al. (2009), *Bayesian model selection for group studies*. DOI [10.1016/j.neuroimage.2009.03.025](https://doi.org/10.1016/j.neuroimage.2009.03.025) (`stephan-bms`)
+- Teeter et al. (2018), *Generalized leaky integrate-and-fire models classify multiple neuron types*. DOI [10.1038/s41467-017-02717-4](https://doi.org/10.1038/s41467-017-02717-4) (`teeter-glif`)
+- Vehtari et al. (2017), *Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC*. DOI [10.1007/s11222-016-9696-4](https://doi.org/10.1007/s11222-016-9696-4) (`vehtari-loo`)
 
 [Back to Research Glossary](./research-glossary.md) | [Forward to Research Projects](./projects/README.md) | [Research plan](./README.md)
