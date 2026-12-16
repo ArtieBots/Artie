@@ -287,6 +287,57 @@ See the [roadmap](./README.md#roadmap).
 | P3: Vocal tract | The oral cavity and tongue are the vocal tract's articulators, so P3 extends P1's hardware rather than starting over, and builds on its motor control findings. |
 | P4: Neck and shoulders | Takes the motor control approach P1 settles on (and its framework support: driver, interface, experiments) to larger muscle groups. The head's final layout - P1's oral cavity and P2's face - sets what the neck has to carry. |
 
+## Apparatus by finding
+
+What each [candidate finding](#outputs) needs the robot and its test rig to have, from each finding's paradigm in
+[motor.md](../../requirements/research/motor.md). The papers for F-M17, F-M18, F-M19, F-M20 and F-M23 are described there
+from their abstracts only, so their exact instruments (Lau et al.'s measure of expression, for example) should be checked
+against the full texts before a build is committed to.
+
+| Finding | Pressure-sensing nipple | Milk flow and volume | Swallow (pharynx) | Airway (breathing, closed by the swallow) | Other nipples | Tongue-shape sensing | Oxygen saturation |
+|---|---|---|---|---|---|---|---|
+| [F-M24](../../requirements/research/motor.md#f-m24-non-nutritive-sucking-at-birth) (Vijay et al., no liquid) | ✓ (a finger) | | | | | | |
+| [F-M15](../../requirements/research/motor.md#f-m15-suck-and-swallow-rhythm-in-the-first-month) (Qureshi et al.) | ✓ | ✓ (ml per suck) | ✓ | | | | |
+| [F-M16](../../requirements/research/motor.md#f-m16-preterm-suck-rhythm-matures-with-age) (Gewolb et al.) | ✓ | ✓ | ✓ | | | | |
+| [F-M18](../../requirements/research/motor.md#f-m18-milk-transfer-in-preterm-infants) (Lau et al.) | ✓ (plus expression) | ✓ (ml/min) | ✓ | ✓ | | | |
+| [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing) (Vice and Gewolb) | ✓ | ✓ | ✓ | ✓ | | | |
+| [F-M17](../../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration) (Mizuno and Ueda) | ✓ | ✓ (only while sucking) | ✓ | ✓ | | | |
+| [F-M19](../../requirements/research/motor.md#f-m19-breathing-is-reduced-during-bottle-feeding) (Koenig et al.) | ✓ | ✓ (and dry) | ✓ | ✓ | | | |
+| [F-M20](../../requirements/research/motor.md#f-m20-swallowing-and-breathing-over-the-first-year) (Kelly et al.) | ✓ | ✓ | ✓ | ✓ | | | |
+| [F-M21](../../requirements/research/motor.md#f-m21-breastfeeding-compared-with-bottle-feeding) (Goldfield et al.) | ✓ | ✓ | ✓ (swallow sounds) | ✓ | Breast; soft- and hard-walled bottles | | ✓ |
+| [F-M22](../../requirements/research/motor.md#f-m22-nutritive-and-non-nutritive-sucking) (Sakalidis et al.) | ✓ | ✓ (only while sucking) | ✓ | ✓ | Breast; vacuum-only teat | (to tell whether milk flows) | ✓ |
+| [F-M23](../../requirements/research/motor.md#f-m23-vacuum-and-tongue-movement-in-breastfeeding) (Geddes et al.; Elad et al.) | ✓ (size of the vacuum) | ✓ | | | Breast | ✓ | |
+
+### Build-outs
+
+Each build-out adds to the one before it.
+
+- **A. Dry suck rig**: the tongue, the oral cavity, and a pressure-sensing nipple or finger. Covers F-M24 only. Vijay
+  et al. scored sucking by eye with a clinical checklist, so the robot's pressure trace has to be mapped onto the
+  checklist's bursts, sucks per burst and pauses.
+- **B. Wet rig**: A, plus a milk reservoir with flow measurement and a swallow (a pharynx with a pressure sensor, as the
+  infant studies use). Covers F-M15 and F-M16, and the milk-transfer half of F-M18. F-M2 cannot be tested on it.
+- **C. Wet rig with an airway**: B, plus a breathing pump, an airflow sensor at the nose, and an airway that the swallow
+  closes. Covers F-M2, F-M15, F-M16, F-M17, F-M18, F-M19 and F-M20. All seven are bottle-feeding paradigms, so one
+  standard nipple serves; Mizuno and Ueda's milk-only-while-sucking condition needs a valve that opens under suction.
+  F-M24 also runs on this rig, dry, with a finger in place of the nipple, so C covers 8 of the 11.
+- **D. Nipple variants**: C, plus a breast analog, soft- and hard-walled bottles, and a vacuum-only teat. Adds F-M21 and
+  F-M22, but not their oxygen saturation, which a robot has only if it is modeled from ventilation. F-M21 was funded by
+  Playtex and F-M22 by Medela.
+- **E. Tongue kinematics**: a breast analog, a jaw, and a way to sense the tongue's shape (a clear palate and a camera,
+  embedded sensors, or an ultrasound phantom). Adds F-M23. The most expensive build, and the one that overlaps least with
+  the others.
+
+What this means for choosing findings:
+
+- **C is the build-out to aim for.** It covers F-M2 and six other findings with one bottle setup.
+- **The airway is the cost that decides the scope** (open questions 1, 6 and 9). Without it (B) three findings remain,
+  and F-M2 is not among them.
+- **F-M20 can be tested only in part.** Its first shift, after a week of feeding, fits P1; its second, between 6 and 12
+  months, is put down to growth, which a fixed-size robot does not do.
+- **F-M16 needs no new equipment, but its conclusion is a problem for the controllers rather than the rig**
+  (open question 10).
+
 ## Open questions
 
 1. Scope: sucking alone, or sucking, swallowing and breathing together (as in F-M2)?
@@ -312,6 +363,7 @@ See the [roadmap](./README.md#roadmap).
    the simulation checked against the robot?
 9. Which of the [candidate findings](#outputs) does this project take on? Questions 1 and 6 decide which are possible:
    dry sucking alone leaves only [F-M24](../../requirements/research/motor.md#f-m24-non-nutritive-sucking-at-birth).
+   See [Apparatus by finding](#apparatus-by-finding) for what each one needs built.
 10. Is newborn feeding learned, or does it mature on its own? [F-M16](../../requirements/research/motor.md#f-m16-preterm-suck-rhythm-matures-with-age) and Bu'Lock et al. ([F-M17](../../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration)) say that preterm feeding
     follows postmenstrual age rather than experience. P1 plans controllers that improve with practice, and maps feeding
     experience to age ([time mapping](#time-mapping)), so this challenges the design. Reproducing the preterm course may need a
