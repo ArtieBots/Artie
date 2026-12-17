@@ -88,56 +88,29 @@ This is the part of developmental biology that matters most for this primer. The
 
 **Overproduction and death.** Many populations of neurons are made in excess, and about half of them die (Oppenheim, 1991). Which ones survive depends on competition for **neurotrophic factors**, such as nerve growth factor (Levi-Montalcini, 1987), released in limited amounts by their targets (what is a target in this context? Another neuron for interneurons? A muscle? TODO). Neurons that connect well get enough and survive; the rest do not.
 
-**Synapse formation and elimination.** Connections are also overproduced. In human visual cortex, synapse density
-peaks within the first year after birth, and in the prefrontal cortex it peaks later, then falls during childhood and
-adolescence *(check timing against Huttenlocher & Dabholkar, 1997)*. In muscle, each fiber starts out innervated by
-several motor neurons and ends up with one (Lichtman & Colman, 2000). Changeux and Danchin (1976) proposed that
-synapses are **selectively stabilized**: they are made in excess, and the ones that are used are kept.
+**Synapse formation and elimination.** Connections are also overproduced. In human visual cortex for example, synapse density peaks within the first year after birth, and in the prefrontal cortex it peaks later, then falls during childhood and adolescence *(check timing against Huttenlocher & Dabholkar, 1997)*. In muscle, each fiber starts out innervated by several motor neurons and ends up with one (Lichtman & Colman, 2000). Changeux and Danchin (1976) proposed that synapses are **selectively stabilized**: they are made in excess, and the ones that are used are kept.
 
-**Activity before function.** The developing nervous system is active before it has anything to sense. Long before
-the eyes open, waves of spontaneous activity sweep across the retina, and these waves are used to sort out the
-connections from the two eyes (Katz & Shatz, 1996; Blankenship & Feller, 2009). The rule is roughly Hebb's: **cells
-that fire together wire together**. In the motor system, the spontaneous movements of the fetus produce sensory
-feedback that does the same job (see 2.3). This is the crucial step that ties the "hard-wired" first stage of
-development to the "learned" stage after it: from very early on, *the wiring is shaped by the activity it produces*.
+**Activity before function.** The developing nervous system is active before it has anything to sense. Long before the eyes open, waves of spontaneous activity sweep across the retina, and these waves are used to sort out the connections from the two eyes (Katz & Shatz, 1996; Blankenship & Feller, 2009). The rule is roughly Hebb's: **cells that fire together wire together**. In the motor system, the spontaneous movements of the fetus produce sensory feedback that does the same job (see 2.3). This is the crucial step that ties the "hard-wired" first stage of development to the "learned" stage after it: from very early on, *the wiring is shaped by the activity it produces*.
 
-**Critical periods.** Some of this activity-dependent wiring can happen only in a window. Wiesel and Hubel (1963)
-showed that closing one eye of a kitten during a window early in life permanently takes over that eye's share of the
-visual cortex, while doing it in an adult cat has little effect. The opening and closing of these windows is itself
-regulated, partly by the maturation of inhibitory neurons (Hensch, 2005).
+**Critical periods.** Some of this activity-dependent wiring can happen only in a specific time window. Wiesel and Hubel (1963) showed that closing one eye of a kitten during a window early in life permanently takes over that eye's share of the visual cortex, while doing it in an adult cat has little effect. The opening and closing of these windows is itself regulated, partly by the maturation of inhibitory neurons (Hensch, 2005).
 
-**Myelination.** Axons are wrapped in myelin, which makes them conduct faster. It begins before birth in the
-brainstem and spinal cord and continues into the 20s in the frontal lobes. Speed of conduction is one of the bodily
-"parameters" that changes with age, and it is the kind of thing DST would treat as a control parameter (Part 3.1).
+**Myelination.** Axons are wrapped in myelin, which makes them conduct faster. The wrapping process begins before birth in the brainstem and spinal cord and continues all the way into the 20s in the frontal lobes. Speed of conduction is one of the bodily "parameters" that changes with age.
 
 #### A rough timeline
 
-Ages are in weeks after the first day of the last menstrual period (postmenstrual age, PMA), which is how both
-obstetric and preterm infant studies usually count. Weeks after fertilization are about two fewer. All values are
-approximate and need checking *(check)*.
+Ages are in weeks after the first day of the last menstrual period (postmenstrual age, PMA), which is how both obstetric and preterm infant studies usually count. Weeks after fertilization are about two fewer. All values are approximate and need checking *(check)*.
 
 | PMA (weeks) | Nervous system | First behavior |
 |---|---|---|
-| 5-6 | Neural tube closes; brain vesicles form | - |
+| 5-6 | Neural tube closes; brain vesicles form (TODO did we mention brain vesicles above?) | - |
 | 7-8 | Motor neurons connect to muscles | First movements, "just discernible" (de Vries et al., 1982) |
 | 9-10 | Cortical neurogenesis under way | **General movements** begin ([F-M1](../requirements/research/motor.md#f-m1-fetal-general-movements)) |
 | 10-15 | Brainstem circuits mature | Swallowing, hand-to-face contact, then sucking movements *(check order and ages)* |
 | 12-20 | Peak migration of cortical neurons | - |
-| 20-40 | Synapse formation speeds up; thalamic input reaches cortex | Responses to sound (from about 25 weeks) *(check)* |
+| 20-40 | Synapse formation speeds up; thalamic input reaches cortex (TODO: what does this mean? You mean the thalamus inervates the cortex or that there is some signaling that happens or something else?) | Responses to sound (from about 25 weeks) *(check)* |
 | 32-36 | - | Sucking, swallowing and breathing become coordinated enough to feed ([F-M2](../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing)) |
 | 40 (term) | Synapse density still rising; myelination in progress | Newborn repertoire |
-| 46-60 (about 6-20 weeks after term) | - | "Fidgety" general movements replace "writhing" ones |
-
-### 1.6 What Part 1 means for Artie
-
-- **No program, only rules.** Form comes from local interactions. A mechanism for Artie can (and perhaps should) work
-  the same way.
-- **Overproduce, then select.** Neurons and synapses are made in excess and pruned according to use. This is the
-  starting point of NGST.
-- **Activity shapes wiring before there is behavior.** Spontaneous activity and spontaneous movement are not noise; they
-  are how the system tunes itself.
-- **The body is part of the system.** Mechanics shape tissues, and later they shape behavior.
-- **Attractors and lateral inhibition** have already appeared. They will appear again.
+| 46-60 (about 6-20 weeks after term) | - | "Fidgety" general movements replace "writhing" ones (TODO: Source for these terms?) |
 
 ---
 
