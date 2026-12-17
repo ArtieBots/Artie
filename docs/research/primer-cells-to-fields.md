@@ -2,38 +2,24 @@
 
 [Research plan](./README.md) | [Theories](./theories.md) | [Research glossary](./research-glossary.md)
 
-**Status:** first draft, written by AI for heavy editing. Claims marked *(check)* still need checking against the
-sources. Every DOI in the [references](#references) has been checked against Crossref, but whether each source says
-what it is cited for has not.
+**Status:** first draft, written by AI, and then edited by hand. Claims marked *(check)* still need checking against the sources. Every DOI in the [references](#references) has been checked against Crossref, but whether each source says what it is cited for has not.
 
 ## Why this document exists
 
-Artie's motor projects compare theories of development, starting in [P1](./projects/P1-oral-cavity.md) with
-[Dynamic Systems Theory](./theories.md#t-m2-dynamic-systems-theory) (DST),
-[Neuronal Group Selection Theory](./theories.md#t-m3-neuronal-group-selection-theory) (NGST), and
-[Reinforcement from Sensorimotor Predictability](./theories.md#t-m4-reinforcement-from-sensorimotor-predictability)
-(RSP). These theories are usually presented as rivals, each starting from a blank page. This primer tells one story
-instead, from the bottom up:
+In case you have an engineering background instead of a biology one, or if you just need a refresher, this document serves as a succinct (but hopefully still approachable) primer on the biology needed to understand current theories of human motor skill development.
 
-1. **[Cells and tissues](#part-1-building-a-body-and-a-nervous-system).** How one fertilized cell becomes a body, and
-   in particular a nervous system. This is the *M* (molecular) and *C* (cellular) end of the
-   [levels of abstraction](./research-glossary.md#observables-and-level-of-abstraction).
-2. **[Selection](#part-2-neuronal-group-selection).** The nervous system that Part 1 builds is overgrown, varied and
-   partly random. NGST says that development from there on is mostly a matter of *selecting* from that variety. This
-   is the *C* to *N* (neural systems) range.
-3. **[Dynamics](#part-3-from-dynamic-systems-to-dynamic-fields).** Once there is a working nervous system, DST
-   describes how behavior unfolds in time, and Dynamic Field Theory (DFT) is the form DST takes when it is written in
-   terms of populations of neurons. This is the *N* to *B* (behavior) range.
+## Overview
 
-The aim is for a reader with an engineering background to come away knowing enough biology to read the theory papers,
-and to see why the three parts are not as separate as they look. Two ideas recur throughout and are worth watching
-for:
+This document attempts to synthesize the following three levels of abstraction into one coherent story for background reading:
 
-- **Attractors.** Stable states that a system returns to when disturbed. They show up as cell fates in Part 1, as
-  stable movement patterns in Part 3, and as peaks of neural activation in DFT.
-- **Local excitation, lateral inhibition.** "Help your neighbors, suppress those farther away." It makes stripes and
-  spots in embryos (Part 1), sharpens neural maps (Part 1 again), and it is the interaction that makes a dynamic
-  field work (Part 3).
+1. **[Cells and tissues](#part-1-building-a-body-and-a-nervous-system).** How one fertilized cell becomes a body, and in particular a nervous system. This is the *M* (molecular) and *C* (cellular) end of the [levels of abstraction](./research-glossary.md#observables-and-level-of-abstraction).
+2. **[Selection](#part-2-neuronal-group-selection).** The nervous system that Part 1 builds is overgrown, varied and partly random. NGST (Neuronal Group Selection Theory - TODO: Link or cite me) says that development from there on is mostly a matter of *selecting* from that variety. This is the *C* to *N* (neural systems) range.
+3. **[Dynamics](#part-3-from-dynamic-systems-to-dynamic-fields).** Once there is a working nervous system, DST (Dynamic Systems Theory - TODO: Link or cite me) describes how behavior unfolds in time, with Dynamic Field Theory (DFT) being the concrete mechanism behind it, framed in terms of populations of neurons. This is the *N* to *B* (behavior) range.
+
+Two ideas recur throughout and are worth noticing:
+
+- **Attractors.** Stable states that a system returns to when disturbed.
+- **Local excitation, lateral inhibition.** "Help your neighbors, suppress those farther away."
 
 ---
 
@@ -41,118 +27,66 @@ for:
 
 ### 1.1 The problem: no blueprint
 
-A human starts as one cell, and about 38 weeks later is a newborn with some 10<sup>12</sup> cells *(check)* and around
-86 billion neurons *(check)*. The genome holds roughly 20,000 protein-coding genes. That is nowhere near enough
-information to say where each cell goes, let alone each of the 10<sup>14</sup> or so synapses of an adult brain
-*(check)*.
+A human starts as one cell, and about 38 weeks later is a newborn with some 10<sup>12</sup> cells *(check)* and around 86 billion neurons *(check)*. The genome holds roughly 20,000 protein-coding genes. Even if somehow one gene corresponded to one synapse, that is nowhere near enough information to say outright where each cell goes, let alone each of the 10<sup>14</sup> or so synapses of an adult brain *(check)*.
 
-So the genome is not a blueprint. It is closer to a set of **local rules** that every cell carries: *if you sense
-this, become that; if your neighbor does this, do that*. The shape of the body comes out of many cells following
-these rules at once, in contact with each other and with the physical forces around them. Biologists call this
-**epigenesis**: form is constructed during development rather than unpacked from something already present.
-
-This matters for Artie because it is the first appearance of the theme of the whole primer: **the outcome is not
-specified anywhere; it emerges from interactions**. DST makes the same claim about behavior.
+So the genome is not a literal blueprint. It is closer to a set of *local rules* that every cell carries: *if you sense this, become that; if your neighbor does this, do that*. The shape of the body comes out of many cells following these rules at once, in contact with each other and with the physical forces around them. Biologists call this process **epigenesis**.
 
 ### 1.2 What a cell can do
 
 Almost everything in development comes from a short list of things cells do:
 
-| Process | What it is | Example in the nervous system |
+| Term | Explanation | Example in the nervous system |
 |---|---|---|
-| **Division** (proliferation) | One cell becomes two. | Neural stem cells dividing to make neurons. |
-| **Differentiation** | A cell commits to a type, by switching on one set of genes and off another. | A precursor becoming a motor neuron rather than an interneuron. |
-| **Migration** | A cell moves to a new place. | Young cortical neurons climbing radial glia to their layer. |
+| **Cell Division** | One cell becomes two. | Neural stem cells dividing to make neurons. |
+| **Differentiation** | A generic (stem) cell commits to a type, by switching on one set of genes and off another. | A precursor becoming a motor neuron rather than an interneuron. |
+| **Migration** | A cell moves to a new place. Cells that are able to move are said to be **motile**. | Young cortical neurons climbing radial glia to their layer. |
 | **Adhesion and shape change** | Cells stick to particular neighbors, and squeeze or stretch. | A flat sheet of cells rolling up into the neural tube. |
-| **Signaling** | A cell releases molecules that other cells detect. | Sonic hedgehog from the floor of the neural tube. |
-| **Death** (apoptosis) | A cell kills itself in a tidy, programmed way. | About half of many populations of neurons dying before birth. |
+| **Signaling** | A cell releases molecules that other cells detect. | Sonic hedgehog (yes, that's actually the molecule's accepted name) from the floor of the neural tube. |
+| **Apoptosis** | A cell kills itself in a tidy, programmed way. | About half of many populations of neurons dying before birth. |
 
-**Cell fate as an attractor.** Which type a cell becomes is decided by a **gene regulatory network**: genes whose
-products switch other genes on and off. A network like that has stable patterns of gene expression that it settles
-into and returns to when disturbed. Kauffman (1969) proposed that cell types *are* these stable patterns, and Huang
-et al. (2005) found evidence for it in blood cells: cells pushed toward one fate by different routes ended up in the
-same expression state. In the language of Part 3, cell types are **attractors** of the network's dynamics.
+**Cell fate as an attractor.** Which type a cell becomes is decided by a **gene regulatory network**: genes whose products switch other genes on and off. A network like that has stable patterns of gene expression that it settles into and returns to when disturbed. Kauffman (1969) proposed that cell types *are* these stable patterns, and Huang et al. (2005) found evidence for it in blood cells: cells pushed toward one fate by different routes ended up in the same expression state. In the language of dynamic systems, cell types are **attractors** of the network's dynamics.
 
-Waddington's famous picture, the **epigenetic landscape**, makes the same point: a ball (the cell) rolls down a
-landscape of branching valleys (the fates). Early on it can go either way; once it is in a valley it is hard to push
-out. The picture appears again in Part 3, almost unchanged, as a picture of behavior.
+Waddington's famous metaphor, the **epigenetic landscape**, makes the same point: a ball (the cell) rolls down a landscape of branching valleys (the fates). Early on it can go any direction; once it is in a valley it is hard to push out. If this sounds eerily familiar, perhaps you are thinking of gradient descent - and that mindpicture is a useful one to hold onto.
 
 ### 1.3 Signals and patterns
 
-Cells need to know *where* they are in order to know what to become. Two mechanisms do much of this work.
+Cells differentiate with each other into **tissues** - whole contiguous blocks of the same type of cell, interspersed with other (often supporting) types of cells into one homogenous landscape, e.g., skin. (TODO: Help me understand - do cells typically migrate to the right place and then differentiate? Or do they typically differentiate and then migrate? It seems like neurons do the latter, but most cells would have difficulty doing that I should think) The first step (again, is that true?) for this process is *differentiation*, and there are three main mechanisms that are involved:
 
-**Positional information and morphogens.** A **morphogen** is a signaling molecule released from a source, which
-spreads out so that its concentration falls with distance. Cells read the local concentration and respond with
-different genes at different thresholds: high concentration, fate A; medium, fate B; low, fate C. Wolpert (1969)
-called this **positional information** and illustrated it with the "French flag": a line of cells becomes blue,
-white and red from one gradient and two thresholds. In the neural tube, Sonic hedgehog from the floor and BMP and Wnt
-proteins from the roof set up opposing gradients, and the cells between them become different kinds of neurons in
-stripes: motor neurons near the floor, sensory relay neurons near the roof.
+**Positional information and morphogens.** A **morphogen** is a signaling molecule released from a source, which spreads out so that its concentration falls with distance. Cells read the local concentration and respond with different genes at different thresholds: high concentration, fate A; medium, fate B; low, fate C. TODO: Draw a figure showing this. Wolpert (1969) called this **positional information** and illustrated it with the "French flag": a line of cells becomes blue, white, and red from one gradient and two thresholds. In the neural tube, Sonic hedgehog from the floor and BMP and Wnt proteins from the roof set up opposing gradients, and the cells between them become different kinds of neurons in stripes: motor neurons near the floor, sensory relay neurons near the roof.
 
-**Self-organized patterns.** Gradients need a source to be put somewhere first. Turing (1952) showed that patterns can
-also arise from nothing but a uniform start. Take two chemicals that diffuse: an **activator** that makes more of
-itself and of the second chemical, and an **inhibitor** that suppresses the activator and diffuses faster. A small
-random bump of activator grows, but the inhibitor it makes spreads further and stops other bumps forming nearby. The
-result is regularly spaced spots or stripes. Gierer and Meinhardt (1972) put this in its general form: **local
-self-enhancement plus long-range inhibition** makes patterns. This is the interaction DFT uses (Part 3.3), in
-neural tissue instead of chemicals.
+**Self-organized patterns.** Gradients need a source to already be in the right spot first. Turing (1952) showed that patterns can also arise from nothing but a uniform start. Take two chemicals that diffuse: an **activator** that makes more of itself and of the second chemical, and an **inhibitor** that suppresses the activator and diffuses faster. A small random bump of activator grows, but the inhibitor it makes spreads further and stops other bumps forming nearby. The result is regularly spaced spots or stripes. TODO: GIF please (not sure if Markdown renderers handle GIFs...) Gierer and Meinhardt (1972) put this in its general form: **local self-enhancement plus long-range inhibition** makes patterns.
 
-**Induction and competence.** Much of development is one tissue telling another what to become (**induction**),
-which only works if the receiving tissue is in a state to respond (**competence**). Competence is often open only for
-a limited window. That is an early version of the **critical periods** of brain development (1.5).
+**Induction and competence.** Much of development is one tissue telling another what to become (**induction**), which only works if the receiving tissue is in a state to respond (**competence**). Competence is often open only for a limited window of time.
 
 ### 1.4 From cells to tissues
 
-In the first weeks after fertilization, the embryo goes from a ball of cells to a layered structure through
-**gastrulation**, which sets up three **germ layers**:
+In the first weeks after fertilization, the embryo goes from a ball of cells to a layered structure through **gastrulation**, which sets up three **germ layers**:
 
 - **Ectoderm** (outer): skin and the whole nervous system.
 - **Mesoderm** (middle): muscle, bone, heart, blood.
 - **Endoderm** (inner): gut lining, lungs, and the glands that come from them.
 
-Gastrulation also fixes the body's axes: head to tail, back to belly, left to right. Along the head-to-tail axis, the
-**Hox genes** give each segment of the body (and of the hindbrain and spinal cord) an identity.
+TODO: Diagram
 
-Tissues are shaped by mechanics as well as by genes. Sheets of cells fold because cells on one side contract;
-tissues buckle and stretch because of the forces between them. The body's physical properties are part of what
-decides its form. This is the developmental-biology version of a point DST makes about behavior: **the body is
-part of the system**, not just the thing being controlled.
+Gastrulation also fixes the body's axes: head to tail (TODO technical terms - one of them is caudal... I think... It's been a while since A&P), back to belly, left to right. Along the head-to-tail axis, the **Hox genes** give each segment of the body (and of the hindbrain and spinal cord) an identity.
+
+Tissues are shaped by physical mechanics as well as by genes. Sheets of cells fold because cells on one side contract; tissues buckle and stretch because of the forces between them. The body's physical properties are part of what decides its form.
 
 ### 1.5 Building the nervous system
 
-This is the part of developmental biology that matters most for NGST. The headline is that **the nervous system is
-built by overproduction followed by elimination, and the elimination depends on activity**.
+This is the part of developmental biology that matters most for this primer. The headline is that the nervous system is built by overproduction followed by elimination, and the elimination depends on activity, which is a core tenet of NGST.
 
-**Neural induction (weeks 3-4 after fertilization).** Part of the ectoderm becomes the **neural plate**. It does this
-because signals from the underlying mesoderm *block* BMP, a protein that would otherwise make it into skin: being
-neural is, in a sense, the default *(check the "default model" framing against a current textbook)*.
+**Neural induction (weeks 3-4 after fertilization).** Part of the ectoderm becomes the **neural plate**. It does this because signals from the underlying mesoderm *block* BMP, a protein that would otherwise make it into skin: being neural is therefore, in a sense, the default *(check the "default model" framing against a current textbook)* - if an ectoderm cell does not receive BMP, it simply becomes a part of the neural plate. TODO: Figure please
 
-**Neurulation.** The neural plate folds into the **neural tube**, which closes at about day 28 after fertilization.
-The front end swells into the brain's main divisions (forebrain, midbrain, hindbrain); the rest becomes the spinal
-cord. Cells at the edges of the folds, the **neural crest**, migrate away and become the peripheral nervous system,
-among other things. A failure of the tube to close is the cause of spina bifida.
+**Neurulation.** The neural plate folds into the **neural tube**, which closes at about day 28 after fertilization. The front end swells into the brain's main divisions (forebrain, midbrain, hindbrain) while the rest becomes the spinal cord. Cells at the edges of the folds, the **neural crest**, migrate away and become the peripheral nervous system, among other things. A failure of the tube to close is the cause of spina bifida. TODO: Figure please (not the spina bifida part)
 
-**Patterning.** The gradients described in 1.3 divide the tube into regions along both axes. The hindbrain, which is
-divided into segments called rhombomeres, will hold the circuits for breathing, sucking and swallowing that
-[P1](./projects/P1-oral-cavity.md) is concerned with.
+**Patterning.** The gradients described in 1.3 divide the tube into regions along both axes. The hindbrain, which is divided into segments called rhombomeres, will hold the circuits for breathing, sucking and swallowing that Artie project [P1](./projects/P1-oral-cavity.md) is concerned with. TODO: Figure please
 
-**Neurogenesis and migration (roughly weeks 5-20 for the cortex) *(check timing)*.** Stem cells lining the tube
-divide to make neurons. In the cortex, new neurons climb along **radial glia** (long support cells that span the
-wall of the tube) to their final position. The cortex is built **inside-out**: the earliest-born neurons form the
-deepest layer, and later ones pass them to form the layers above. Rakic's (1988) "protomap" idea is that the stem
-cells already carry some information about which cortical area their neurons will belong to; input from the thalamus
-then refines it.
+**Neurogenesis and migration (roughly weeks 5-20 for the cortex) *(check timing)*.** Stem cells lining the tube divide to make neurons. In the cortex, new neurons climb along **radial glia** (long support cells that span the wall of the tube) to their final position. And yes, they literally climb. They start out being motile cells with TODO structures that allow for their motility. The cortex is built inside-out: the earliest-born neurons form the deepest layer, and later ones pass them to form the layers above. Rakic's (1988) "protomap" idea is that the stem cells already carry some information about which cortical area their neurons will belong to; input from the thalamus then refines it. TODO: Is there more recent evidence of this? This seems important, especially for something like NGST, which would benefit from having a genetic input into the initial clusters of connectivity.
 
-**Axon guidance.** Each neuron sends out an axon, led by a **growth cone** that senses molecular cues and steers
-toward attractive ones (such as netrin) and away from repulsive ones (such as Slit and ephrins). Sperry's (1963)
-**chemoaffinity** hypothesis was that molecular labels set up connections precisely. It is partly right: molecular
-cues get axons to the right region and roughly the right place, but the fine detail is not specified this way.
+**Axon guidance.** Each neuron sends out an axon (again using the same motility mechanism from above?), led by a **growth cone** that senses molecular cues and steers toward attractive ones (such as netrin) and away from repulsive ones (such as Slit and ephrins). Sperry's (1963) **chemoaffinity** hypothesis was that molecular labels set up connections precisely. It is partly right: molecular cues get axons to the right region and roughly the right place, but the fine detail is not specified this way.
 
-**Overproduction and death.** Many populations of neurons are made in excess, and about half of them die
-(Oppenheim, 1991). Which ones survive depends on competition for **neurotrophic factors**, such as nerve growth
-factor (Levi-Montalcini, 1987), released in limited amounts by their targets. Neurons that connect well get enough
-and survive; the rest do not. This is selection in a literal sense, and Edelman used it as one of the foundations of
-NGST.
+**Overproduction and death.** Many populations of neurons are made in excess, and about half of them die (Oppenheim, 1991). Which ones survive depends on competition for **neurotrophic factors**, such as nerve growth factor (Levi-Montalcini, 1987), released in limited amounts by their targets (what is a target in this context? Another neuron for interneurons? A muscle? TODO). Neurons that connect well get enough and survive; the rest do not.
 
 **Synapse formation and elimination.** Connections are also overproduced. In human visual cortex, synapse density
 peaks within the first year after birth, and in the prefrontal cortex it peaks later, then falls during childhood and
