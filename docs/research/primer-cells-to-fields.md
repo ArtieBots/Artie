@@ -264,73 +264,56 @@ TODO: What is lambda? A decay constant? I understand the sigma term is the kerne
 
 The trace is fed back into the field as extra input, so that places where peaks formed before are easier to activate again. This is a form of Hebbian learning, and it is where a field's history (and so development) lives: the fast dynamics make decisions; the slow trace accumulates them.
 
-**Building architectures.** Real tasks use many fields coupled together: fields of two or more dimensions (such as
-location by color), fields that project into each other, and zero-dimensional fields, called **nodes**, that act as
-switches for behaviors and their completion. These have been used to control robots (Schöner et al., 1995), and there
-is software for building them, *cedar* (Lomp et al., 2016). Sandamirskaya (2014) shows how the same architectures
-could run on neuromorphic hardware.
+**Building architectures.** Real tasks use many fields coupled together: fields of two or more dimensions (such as location by color), fields that project into each other, and zero-dimensional fields, called **nodes**, that act as switches for behaviors and their completion. These have been used to control robots (Schöner et al., 1995), and there is software for building them, *cedar* (Lomp et al., 2016). Sandamirskaya (2014) shows how the same architectures could run on neuromorphic hardware.
 
-My own personal reservation with DFT is that it is not emergent. It doesn't arise naturally from populations of neurons. Or rather, it kind of does - the activations of populations of neurons can be modeled by the field equation - it is a valid equation in that sense. It's just that the activation is entirely made up: x is something you *a priori* *decide* exists in the brain. In some cases, there is evidence to suppose that it literally does exist (TODO: The reach direction evidence I think). But there doesn't have to be. You are free to choose any parameter (or set of parameters) and then model behavior as if a population of neurons exists somewhere in the brain that is activating or inhibiting along the dimensions of that feature space, even if there is no evidence to suppose that such a population of neurons exists at all.
+My own personal reservation with DFT is that it is not emergent. It doesn't arise naturally from populations of neurons. Or rather, it kind of does - the activations of populations of neurons can be modeled by the field equation - it is a valid equation in that sense. It's just that the activation is entirely made up: x is something you *decide* exists in the brain. In some cases, there is evidence to suppose that it literally does exist (TODO: The reach direction evidence I think). But there doesn't have to be. You are free to choose any parameter (or set of parameters) and then model behavior as if a population of neurons exists somewhere in the brain that is activating or inhibiting along the dimensions of that feature space, even if there is no evidence to suppose that such a population of neurons exists at all. It is nicer if we could somehow determine what feature spaces exist in the central nervous system, and then build up DFT from that. In some cases, such as parts of the visual cortex, this is somewhat tractable, but I think in general, it is analagous to the "black box" problem of artifical neural networks, where understanding the internal representation of the network is as yet, an unsolved problem (at least, to anyone's satisfaction - we literally do know the internal representations, since they exist in their entirety on harddrives; the problem is just that a human mind has trouble understanding them). See this very cool paper on doing exactly this in the mammalian head direction circuit TODO: Chaudhuri, R., Gerçek, B., Pandey, B., Peyrache, A., & Fiete, I. (2019). The population dynamics of a canonical cognitive circuit. Neuroscience. https://doi.org/10.1101/516021.
 
 ### 3.4 How DST concepts map onto DFT
 
 | DST concept | Its form in DFT |
 |---|---|
-| State | The activation pattern over all the fields |
+| State | The activation pattern over all the fields. Summing all the terms of the field equation gives the activation value over the feature space of interest. That spread of value is the state the system is currently in. E.g., if there is no peak above threshold, the state is in its resting state. |
 | Attractor | A self-stabilized peak, or the flat sub-threshold state |
-| Stability | How strongly the field's interactions restore a peak after a disturbance |
-| Bifurcation | Detection, selection and memory instabilities |
-| Control parameter | Resting level $h$, input strength, interaction strength, noise |
+| Stability | How strongly the field's interactions restore a peak after a disturbance TODO: Which parameters |
 | Collective variable | The location and strength of a peak: one number standing for a whole population |
 | Multiple timescales | The field's $\tau$ (decisions), the memory trace's $\tau_l$ (learning), and slow change in parameters (development) |
 | Variability near a transition | Noise has more effect when the field is close to an instability |
 | Developmental change | A slow, continuous change in a parameter, which moves the field across an instability |
 
-The last row is DFT's account of development. The usual version is the **spatial precision hypothesis**: as children
-get older, excitation in their fields gets stronger and more focused, so peaks become narrower and more stable
-(Schutte et al., 2003). Nothing new is added; one parameter changes, and qualitatively new behavior appears when it
-crosses an instability.
+The last row is DFT's account of development. The usual version is the **spatial precision hypothesis**: as children get older, excitation in their fields gets stronger and more focused, so peaks become narrower and more stable (Schutte et al., 2003). Nothing new is added; one parameter changes, and qualitatively new behavior appears when it crosses an instability.
 
 ### 3.5 Worked example: the A-not-B error
 
-Piaget found that infants of about 8-10 months who have watched a toy hidden at location A, and found it there
-several times, will search at A again even after watching it being hidden at B. Piaget explained it as an immature
-concept of object permanence. DFT explains it with a single field (Thelen et al., 2001):
+Piaget found that infants of about 8-10 months who have watched a toy hidden at location A, and found it there several times, will search at A again even after watching it being hidden at B. Piaget explained it as an immature concept of object permanence. DFT explains it like this (Thelen et al., 2001):
 
-- The field represents **where to reach**: its dimension is reach direction.
-- It gets three kinds of input: a **task input** from the two identical covers, which is weak and the same at A and at
-  B; a **specific input** from watching the toy hidden at B, which is strong but brief; and the **memory trace**
-  built up by the earlier reaches to A.
+- The field represents **where to reach**: its dimension $x$ is *reach direction*.
+- The field gets three kinds of input: a **task input** from the two identical covers, which is weak and the same at A and at B; a **specific input** from watching the toy hidden at B, which is strong but brief; and the **memory trace** built up by the earlier reaches to A.
 - During the delay before the infant is allowed to reach, the field has to hold a peak at B on its own.
-- In **younger infants**, the field's interactions are too weak to sustain a peak without input (no memory
-  instability), so the peak at B fades during the delay, and the memory trace at A wins.
+- In **younger infants**, the field's interactions are too weak to sustain a peak without input, so the peak at B fades during the delay, and the memory trace at A wins.
 - In **older infants**, stronger interactions sustain the peak at B through the delay, and they reach correctly.
 
-So the error is not a missing concept. It is what this field does with these inputs and this interaction strength.
-This makes predictions that the concept account does not: longer delays should make the error more likely; more
-distinctive covers should reduce it; and changing the infant's posture between the A and B trials should reduce it,
-because the memory trace was built in a different body configuration. Smith et al. (1999) found that standing the
-infant up for the B trials did reduce the error. Schöner and Thelen (2006) used the same approach to explain
-infant **habituation**, the drop in looking at something seen repeatedly, which underlies many of the
-[findings](../requirements/research/README.md).
+Interestingly, this nails DST down enough to makes predictions that the traditional Piaget concept account does not: longer delays should make the error more likely (because the specific input will decay towards zero); more distinctive covers should reduce the error (because the task input becomes differentiated instead of uniform for A and B); and changing the infant's posture between the A and B trials should reduce the error (because the memory trace was built in a different body configuration, and therefore will be close to zero in the new body posture). Smith et al. (1999) found that standing the infant up for the B trials did reduce the error. Schöner and Thelen (2006) used the same approach to explain infant **habituation**, the drop in looking at something seen repeatedly, which underlies many of the [findings](../requirements/research/README.md) of interest to the Artie Project.
 
 ### 3.6 Where NGST and DFT meet
 
-*(Proposed by AI; confirm. This section is a synthesis, not an established position. The theories' authors
-present them as alternatives.)*
+While NGST and DST are typically presented as alternatives, this need not be the case. In fact, Thelen and Smith actually recommended Edelman's original version of NGST as their preferred real-world mechanism for DST in the 90s:
 
-Parts 2 and 3 describe different timescales of the same system, which makes them easier to combine than they first
-appear:
+> [We] suggest a *neurologically plausible* mechanism of the ontogeny of cognition and action that is entirely harmoniuous with general dynamic principles. To do this we invoke the selectionist theory of Gerald M. Edelman (1987, 1988, 1992), an inclusive and elegant account that encompasses embryology, neuroembryology, and behavior. Edelman's *theory of neuronal group selection* fits our basic requirement for a plausible account of ontogeny: that there be no homunculus in the brain or in the genes directing the process.
+
+TODO: Citation (p.xx-xxi in *A Dynamic Systems Approach to the Development of Cognition and Action* Copyright 1994 MIT, Esther Thelen and Linda B. Smith)
+
+Since then, DFT has become the *de facto* implementation mechanism for DST, and the theories have thence diverged. TODO: Double check the history here
+
+Nevertheless, Parts 2 and 3 of this work describe different timescales of the same system, which makes them easier to combine than they first appear:
 
 | | NGST | DFT |
 |---|---|---|
 | Timescale | Slow: weeks to months | Fast: tens of milliseconds to seconds, plus the slower memory trace |
 | What changes | Which connections exist, and how strong they are | Activation, given the connections |
-| Variability | The raw material for selection | Noise, which matters most near instabilities |
+| Variability | The raw material for behavior selection | Noise |
 | Main concern | Where the repertoire comes from, and how it is narrowed | How a repertoire produces stable, flexible behavior |
 
-One way to put them together: **selection shapes the kernel, the inputs and the memory traces; dynamics run on what
-selection has shaped**. An early field with broad, weak interactions and a lot of noise would produce varied,
+One way to put them together: **selection shapes the kernel, the inputs and the memory traces; dynamics run on what selection has shaped**. An early field with broad, weak interactions and a lot of noise would produce varied,
 unstable activity that is not tuned to the situation: Hadders-Algra's primary variability. Value-gated changes to the
 memory traces and to the coupling between fields, accumulated over many episodes, would then make some peaks easier
 to form in some contexts than in others: secondary variability. In this picture, NGST's "transition" and DFT's
