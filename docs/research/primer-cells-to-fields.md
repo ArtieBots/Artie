@@ -165,7 +165,7 @@ NGST says a lot about **which** circuits survive, and why there is variety to ch
 
 - **What a "neuronal group" is**, precisely. The definition is functional and loose.
 - **What the value systems compute**, and what counts as success for a newborn. (RSP's answer, sensorimotor predictability, is one candidate: see [the comparison in theories.md](./theories.md#comparing-dst-ngst-and-rsp).)
-- **How behavior unfolds moment to moment.** A repertoire is a set of possibilities. Selection changes which ones are likely. Neither says how a selected circuit, coupled to a body and a world, produces a particular movement at a particular time, or why that movement is stable.
+- **How behavior unfolds moment to moment.** A repertoire is a set of possibilities. Selection changes which ones are likely. But the process of selecting a candidate circuit from the repertoire is not enough, when coupled to a body and a world, to explain a particular movement at a particular time, or why that movement is stable, in all its finer details.
 
 That last gap is the handover to Part 3. Selection operates on the **structure** of the system (which connections exist and how strong they are), on a slow timescale. Dynamics describe what that structure **does**, on a fast timescale. A complete account needs both, and the next part describes the dynamics.
 
@@ -175,74 +175,53 @@ That last gap is the handover to Part 3. Selection operates on the **structure**
 
 ### 3.1 Dynamic Systems Theory in brief
 
-DST is a set of ideas from mathematics and physics (the theory of dynamical systems, and Haken's synergetics), applied
-to development mainly by Esther Thelen, Linda Smith, Scott Kelso and Gregor Schöner (Thelen & Smith, 1994; Smith &
-Thelen, 2003; Spencer et al., 2011). The core vocabulary:
+DST is a set of ideas from mathematics and physics (the theory of dynamical systems, and Haken's synergetics TODO: Is it specifically Haken's synergetics? Or was it just chaos in general?), applied to development mainly by Esther Thelen, Linda Smith, Scott Kelso and Gregor Schöner (Thelen & Smith, 1994; Smith & Thelen, 2003; Spencer et al., 2011).
 
-- **State** and **dynamics.** The state is a set of numbers describing the system now. The dynamics are a rule for how
-  the state changes, written as a rate of change that depends on the current state:
-  $\dot{x} = f(x)$.
-- **Attractor.** A state the system moves toward and returns to after a small disturbance. A **fixed point** attractor
-  is a resting state; a **limit cycle** is a stable rhythm, such as a steady suck rhythm. **Stability** is how strongly
-  the system returns: a deep valley in Waddington's landscape, rather than a shallow one.
-- **Collective variable** (or **order parameter**). A single variable that captures the coordination of many parts.
-  The classic example is the relative phase between two rhythmically moving fingers.
-- **Control parameter.** Something that changes the dynamics without specifying the outcome, such as how fast the
-  fingers are moving, the weight of an infant's legs, or the flow rate of a nipple.
-- **Bifurcation** (or **phase transition**). A qualitative change in the attractors as a control parameter changes
-  smoothly: one attractor disappears, or splits into two. Near a bifurcation, stability falls, so the system becomes
-  **more variable** and slower to recover from disturbances. These are the measurable signs that a transition is
-  coming.
-- **Soft assembly.** A coordinated behavior is put together for the task at hand from whatever components are
-  available (nervous system, muscles, body mass, the environment), rather than read out from a stored program.
-- **Multiple timescales.** The same principles apply to fast change (a single reach), slower change (learning over a
-  session), and slowest change (development over months), and the timescales are linked: what happens in each reach
-  changes the landscape for the next.
+From that background, you'll need a few concepts:
 
-**The HKB model.** Kelso found that people who wiggle their index fingers in "anti-phase" (one left while the other
-goes right) switch spontaneously to "in-phase" (both left together) when they speed up, but not the other way round.
-Haken, Kelso and Bunz (1985) wrote down a dynamics for the relative phase $\phi$ that reproduces this:
-$\dot{\phi} = -a\sin\phi - 2b\sin 2\phi$. The ratio $b/a$ falls as movement frequency rises; below a critical value,
-the anti-phase attractor disappears, and the system has to move to the in-phase one. The model also predicted that
-variability in relative phase would rise just before the switch, and it does (Schöner & Kelso, 1988).
+- **State** and **dynamics.** The *state* is a set of numbers describing the system at a specific time. The *dynamics* are the rules for how the state changes, written as a rate of change that depends on the current state:
 
-**Newborn stepping.** Held upright with their feet on a surface, newborns make stepping movements, which disappear
-at about two months and return before walking. The traditional explanation was that the cortex matures and
-suppresses a reflex. Thelen and Fisher (1982) showed that the infants who stopped stepping soonest were those whose
-legs had gained the most fat, and Thelen et al. (1984) showed that putting the legs in water brings stepping back,
-while adding weights makes it disappear. Leg mass is a control parameter: the "lost" behavior was the body
-outgrowing its muscles, not the brain changing
-([F-M10](../requirements/research/motor.md#f-m10-newborn-stepping)).
+  $\dot{x} = f(x)$
+
+  with the Newtonian notation for time derivitives ($\dot{x}$) being the most common in dynamics texts (instead of the Leibniz notation you may have more familiarity with: TODO, also check my memory on the dot being a Newton thing).
+- **Attractor.** An *attractor* is a state the system moves toward and returns to after a small disturbance. A **fixed point** attractor is a resting state; a **limit cycle** is a stable rhythm, such as a steady suck rhythm or a stable walking gait. **Stability** is how strongly the system returns: a deep valley in Waddington's landscape, rather than a shallow one.
+- **Collective variable** (or **order parameter**). A single variable that captures the coordination of many parts. The classic example is the relative phase between two rhythmically moving fingers (see the HKB model below).
+- **Control parameter.** A *control parameter* is something that changes the dynamics of the system without specifying the outcome, such as how fast the fingers are moving, the weight of an infant's legs, or the flow rate of a nipple. TODO: What do you mean by outcome? You mean what state we fall back to?
+- **Bifurcation** (or **phase transition**). A qualitative change in which attractor states the system exhibits as a control parameter changes smoothly: one attractor disappears, or splits into two. Near a bifurcation, stability falls, so the system becomes **more variable** and slower to recover from disturbances. These are the measurable signs that a transition is coming (TODO: Is that true? From the mathematics of nonlinear systems?). TODO: The classic example of bifurcation is a laser, but is there something more everyday or easy to imagine that we can give as an example?
+
+
+TODO: We need a section right here that actually explains DST, as opposed to just expecting the reader to piece it together from a glossary. Keep the following definition somewhere in there though:
+- **Multiple timescales.** The same principles apply to fast change (a single reach), slower change (learning over a session), and slowest change (development over months), and the timescales are linked: what happens in each reach changes the landscape for the next.
+
+
+DST pioneers have had quite a successful run of experimental findings. Here we will discuss just two of them.
+
+**The HKB model.** Kelso found that people who wiggle their index fingers in "anti-phase" (one left while the other goes right) switch spontaneously to "in-phase" (both left together) when they speed up, but not the other way round. Haken, Kelso and Bunz (1985) wrote down a dynamics equation for the relative phase $\phi$ that reproduces this:
+
+$\dot{\phi} = -a\sin\phi - 2b\sin 2\phi$
+
+The ratio $b/a$ falls as movement frequency rises; below a critical value, the anti-phase attractor disappears, and the system has to move to the in-phase one. The model also predicted that variability in relative phase would rise just before the switch, and it does (Schöner & Kelso, 1988).
+
+TODO: Diagram (don't copy from the paper - just do a made up one and state that it's made up data since we don't want to have to get permission to reproduce the exact image if there is one).
+
+Perhaps the most famous example of framing development in DST terms comes from newborn stepping: held upright with their feet on a surface, newborn infants make stepping movements, which disappear at about two months and return just before walking emerges. The traditional explanation was that the newborns were simply walking using some sort of pre-programmed reflex (from a **central pattern generator** or **CPG**) and that as the cortex matures, it suppresses this reflex (and then later has to work out the proper way to do it from scratch). Thelen and Fisher (1982) showed that the infants who stopped stepping soonest were those whose legs had gained the most fat, and Thelen et al. (1984) showed that putting the legs in water *brings stepping back*, while adding weights makes it disappear. Therefore, in this framing, leg mass is a control parameter and the "lost" behavior was the body putting fat on faster than its muscle development could keep up with, not the brain changing ([F-M10](../requirements/research/motor.md#f-m10-newborn-stepping)).
 
 ### 3.2 What DST needs that it doesn't have
 
-DST's strength is also its weakness. It is a language for describing change, which can be applied to almost anything,
-which makes it hard to falsify, as [theories.md](./theories.md#comparing-dst-ngst-and-rsp) notes. And the early DST
-work mostly picked collective variables from behavior (relative phase, step rate) and left the nervous system out.
-That leaves two problems:
+DST's strength is also its weakness. It is a framework for describing change, which can be applied to almost anything. This makes it hard to pin down and falsify, as [theories.md](./theories.md#comparing-dst-ngst-and-rsp) notes. And the early DST work mostly picked collective variables from behavior (relative phase, step rate) and left the nervous system out. That leaves two problems:
 
-1. **Where are the dynamics?** If behavior has attractors, something physical must have them. For behavior that is
-   coupled tightly to the body (finger wagging, stepping) it can be the body and the reflex loops together. For
-   behavior that depends on *where* something is, *what* to do next, or what happened a few seconds ago, the
-   attractors have to be in the nervous system.
-2. **What about representation?** Infants remember where a toy was hidden, choose between two targets, and learn
-   preferences. Classic DST avoided talk of representation. But a theory of cognitive development needs something
-   that does the job of one: a state that stands for "the toy is on the left", is stable, and can persist after the
-   toy has gone.
+1. **Where are the dynamics?** If behavior has attractors, something physical must be their cause. Some behaviors can be replicated in model systems without even requiring a nervous system (for example, a slinky can "walk" down a stair case - and see TODO for a walking "robot" that relies entirely on mechanics to achieve a stable gait down a ramp). For behavior that is coupled tightly to the body (finger wagging, stepping), that means we may not even need to invoke neurons. But for more complicated behaviors that depend on sensory input, for example, the attractors have to be the result of populations of neurons.
+2. **What about representation?** Infants remember where a toy was hidden, choose between two targets, and learn preferences - that is, they *represent* the world in their mind. Classic DST avoided talk of representation. But a theory of cognitive development needs either this concept or something that does its job: a state that stands for "the toy is on the left", which is stable, and can persist after the toy has gone.
 
-DFT answers both by moving the dynamics into populations of neurons, while keeping every concept from DST.
+The answer is in something called Dynamic Field Theory, which answers both points by moving the dynamics into populations of neurons, while keeping every concept from DST. In this way, DFT is the mechanistic explanation for the DFT framework, when applied to a nervous system.
 
 ### 3.3 Dynamic Field Theory
 
-**From neurons to fields.** A single neuron is noisy and its firing ambiguous. What reliably predicts behavior is the
-activity of a *population*: for example, a population of motor cortex neurons, each tuned to a preferred direction,
-jointly predicts the direction of an upcoming reach (Georgopoulos et al., 1986). DFT takes this population view as
-its starting point. Instead of modeling individual neurons, it describes **activation** $u(x,t)$ over a
-**feature dimension** $x$: reach direction, location in the visual field, the frequency of a sound, the pressure in a
-tongue's cavity. Activation at each value of $x$ stands for how strongly the population is "voting" for that value
-right now. Such distributions can be estimated from recordings of real neurons (Jancke et al., 1999).
+**From neurons to fields.** A single neuron is noisy and its firing is somewhat ambiguous. In almost all cases, what reliably predicts behavior is the activity of a *population* of neurons: for example, a population of motor cortex neurons, each tuned to a preferred direction, jointly predicts the direction of an upcoming reach (Georgopoulos et al., 1986). DFT takes this population view as its starting point. Instead of modeling individual neurons, it describes: **activation** $u(x,t)$ over a **feature dimension** $x$: reach direction, location in the visual field, the frequency of a sound, the pressure in the oral cavity, etc. Activation at each value of $x$ stands for how strongly the population is "voting" for that value right now. Such distributions can be estimated from recordings of real neurons (Jancke et al., 1999).
 
-The equation for a field, from Amari (1977) and closely related to Wilson and Cowan (1973), is:
+TODO: Figure, showing this concept (the paragraph above)
+
+The equation for a field, from Amari (1977) and closely related to Wilson and Cowan (1973), is (TODO: Boxes with colors and arrows to explain each term of the equation):
 
 $$
 \tau \dot{u}(x,t) = -u(x,t) + h + s(x,t) + \int w(x - x')\,\sigma\big(u(x',t)\big)\,dx' + \text{noise}
@@ -250,29 +229,20 @@ $$
 
 Term by term:
 
-- $\tau$ is a **time constant**: how quickly the field responds (tens of milliseconds for neural populations).
-- $-u(x,t)$ makes activation **relax** toward a resting value. Without the other terms, the field would sit at rest.
-- $h$ is the **resting level**, a negative number, so that with no input the field is below threshold and inactive.
+- $\tau$ is a **time constant**: how quickly the field responds (tens of milliseconds for neural populations). $\tau$ gets the whole thing into units of activation, scaled by whatever value is appropriate - again, typically tens of milliseconds.
+- $-u(x,t)$ makes activation **relax** toward a resting value. Without the other terms, the field would sit at its resting level $h$. I.e., without the other terms, (and igoring the time constant), we have a differential equation of this form (TODO), which has a solution like this: TODO. E.g., TODO: Show the graph
+- $h$ is the **resting level**, a negative number, so that with no input the field is below threshold and inactive. (TODO: What threshold?)
 - $s(x,t)$ is **input**, from the senses or from other fields.
-- $\sigma(u)$ is a **sigmoid**: about 0 below threshold and about 1 above it. Only above-threshold activation affects
-  other parts of the field.
-- $w(x-x')$ is the **interaction kernel**, and it is the heart of DFT. It is **local excitation and lateral
-  inhibition**: positive for nearby values of $x$ (sites that encode similar values excite each other) and negative
-  for distant ones (sites that encode different values inhibit each other). A common form is a difference of two
-  Gaussians, wide inhibition subtracted from narrow excitation, sometimes plus inhibition across the whole field.
+- $\sigma(u)$ is a **sigmoid** function where about 0, it is below threshold, and about 1 it is above it. In other words, this causes the integral to go to zero when activation is below threshold.
+- $w(x-x')$ is the **interaction kernel**, and it is the heart of DFT. It is **local excitation and lateral inhibition**: positive for nearby values of $x$ (sites that encode similar values excite each other) and negative for distant ones (sites that encode different values inhibit each other). A common form is a difference of two Gaussians, wide inhibition subtracted from narrow excitation, sometimes plus inhibition across the whole field.
 
-This kernel is the same rule as the Turing and Gierer-Meinhardt mechanisms in Part 1.3, applied to a different
-substrate: there, chemicals spreading through tissue; here, neurons exciting and inhibiting each other across a
-map. In both cases, it turns a smooth input into a localized, self-stabilizing pattern.
+> Something that helps me understand this equation: x is NOT a physical dimension like in normal field equations. It is a feature space. In this case, we have shown a one dimensional space (so x is a real number from negative infinity to positive infinity). But in general, it is a vector of features. In this way, the field equation is not emerging as an integral equation over the membrane potentials of a neural network, or rather, not directly.
 
-**Peaks are the units of representation.** With a strong enough kernel, the field has two kinds of attractor: a flat
-state below threshold, and a localized **peak** of activation above threshold. A peak at $x = 30°$ *is* the
-representation "reach toward 30°". It is stable: noise and small changes in input don't destroy it, because the
-peak's own excitation holds it up and its inhibition suppresses rivals. This is how DFT gives DST's attractors a home
-in the nervous system, and gives representation a dynamic form.
+This kernel is the same rule as the Turing and Gierer-Meinhardt mechanisms in Part 1.3, applied to a different substrate: there, chemicals spreading through tissue; here, neurons exciting and inhibiting each other across a map. In both cases, it turns a smooth input into a localized, self-stabilizing pattern.
 
-**Instabilities are the decisions.** Changes in input or parameters move the field through bifurcations, and each one
-does a cognitive job (Schöner & Spencer, 2016):
+**Peaks are the units of representation.** With a strong enough kernel, the field has two kinds of attractor: a flat state below threshold, and a localized **peak** of activation above threshold. A peak at $x = 30°$ *is* the representation "reach toward 30°". It is stable: noise and small changes in input don't destroy it, because the peak's own excitation holds it up and its inhibition suppresses rivals. This is how DFT gives DST's attractors a home in the nervous system.
+
+**Instabilities are the decisions.** Changes in input or parameters move the field through bifurcations, and each one does a cognitive job (Schöner & Spencer, 2016):
 
 | Instability | What happens | What it does |
 |---|---|---|
@@ -282,27 +252,25 @@ does a cognitive job (Schöner & Spencer, 2016):
 | **Memory** | With strong enough excitation, a peak stays up after its input is removed | Holds information over a delay: working memory |
 | **Boost-driven detection** | A uniform rise in resting level $h$ pushes weak sub-threshold activation into a peak | Turns a prepared but inactive choice into action ("go") |
 
-Because the field's state changes continuously but these transitions are sudden, DFT can explain both graded
-effects (how long a decision takes, how accurate it is) and discrete ones (which target is chosen), from one
-mechanism.
+Because the field's state changes continuously but these transitions are sudden, DFT can explain both graded effects (how long a decision takes, how accurate it is) and discrete ones (which target is chosen), from one mechanism.
 
-**Memory traces: learning on a slower timescale.** Each field can have a **memory trace** $u_l(x,t)$ that slowly
-builds up wherever the field has had peaks, and slowly decays elsewhere. A simplified form (see Schöner & Spencer,
-2016, for the usual one):
+**Memory traces: learning on a slower timescale.** Each field can have a **memory trace** $u_l(x,t)$ that slowly builds up wherever the field has had peaks, and slowly decays elsewhere. A simplified form (see Schöner & Spencer, 2016, for the usual one):
 
 $$
 \tau_l \dot{u}_l(x,t) = \sigma\big(u(x,t)\big)\big(-u_l(x,t) + 1\big) - \lambda\,u_l(x,t), \qquad \tau_l \gg \tau
 $$
 
-The trace is fed back into the field as extra input, so that places where peaks formed before are easier to activate
-again. This is a form of Hebbian learning, and it is where a field's history (and so development) lives: the fast
-dynamics make decisions; the slow trace accumulates them.
+TODO: What is lambda? A decay constant? I understand the sigma term is the kernel, and the tau being much larger makes this equation's contribution to the field equation small at any given instant.
+
+The trace is fed back into the field as extra input, so that places where peaks formed before are easier to activate again. This is a form of Hebbian learning, and it is where a field's history (and so development) lives: the fast dynamics make decisions; the slow trace accumulates them.
 
 **Building architectures.** Real tasks use many fields coupled together: fields of two or more dimensions (such as
 location by color), fields that project into each other, and zero-dimensional fields, called **nodes**, that act as
 switches for behaviors and their completion. These have been used to control robots (Schöner et al., 1995), and there
 is software for building them, *cedar* (Lomp et al., 2016). Sandamirskaya (2014) shows how the same architectures
 could run on neuromorphic hardware.
+
+My own personal reservation with DFT is that it is not emergent. It doesn't arise naturally from populations of neurons. Or rather, it kind of does - the activations of populations of neurons can be modeled by the field equation - it is a valid equation in that sense. It's just that the activation is entirely made up: x is something you *a priori* *decide* exists in the brain. In some cases, there is evidence to suppose that it literally does exist (TODO: The reach direction evidence I think). But there doesn't have to be. You are free to choose any parameter (or set of parameters) and then model behavior as if a population of neurons exists somewhere in the brain that is activating or inhibiting along the dimensions of that feature space, even if there is no evidence to suppose that such a population of neurons exists at all.
 
 ### 3.4 How DST concepts map onto DFT
 
@@ -314,7 +282,6 @@ could run on neuromorphic hardware.
 | Bifurcation | Detection, selection and memory instabilities |
 | Control parameter | Resting level $h$, input strength, interaction strength, noise |
 | Collective variable | The location and strength of a peak: one number standing for a whole population |
-| Soft assembly | Coupled fields assembled for a task, with the body's sensors and motors as inputs and outputs |
 | Multiple timescales | The field's $\tau$ (decisions), the memory trace's $\tau_l$ (learning), and slow change in parameters (development) |
 | Variability near a transition | Noise has more effect when the field is close to an instability |
 | Developmental change | A slow, continuous change in a parameter, which moves the field across an instability |
