@@ -118,26 +118,15 @@ Ages are in weeks after the first day of the last menstrual period (postmenstrua
 
 ### 2.1 Edelman's theory
 
-Gerald Edelman (who won a Nobel Prize for work on antibodies) proposed that the brain works like the immune system:
-not by being *instructed* by the world, but by *selecting* from variety it already has. The immune system makes a
-vast range of antibodies in advance, and the ones that fit an invader are multiplied. Edelman's **Theory of
-Neuronal Group Selection** (TNGS, also called **Neural Darwinism**) applies the same logic to neurons (Edelman, 1993).
-It has three parts:
+Gerald Edelman (who won a Nobel Prize for work on antibodies) proposed that the brain works like the immune system: not by being *instructed* by the world, but by *selecting* from variety it already has. The immune system makes a vast range of antibodies in advance, and the ones that fit an invader are multiplied. Edelman's **Neuronal Group Selection Theory** (NGST, also called **Neural Darwinism**) applies the same logic to neurons (Edelman, 1993).
 
-1. **Developmental selection** builds the **primary repertoire**. The processes of Part 1.5 (migration, guidance,
-   cell death, synapse formation) are partly random, so every brain, even those of identical twins, is wired
-   differently. The result is a large, varied population of **neuronal groups**: sets of tens to thousands of
-   strongly connected neurons that tend to fire together.
-2. **Experiential selection** builds the **secondary repertoire**. As the animal behaves, synapses between groups
-   that contribute to useful behavior are strengthened and others weakened. What counts as useful is decided by
-   **value systems**: diffuse projections (such as the dopamine and noradrenaline systems) that signal, in effect,
-   "that was good" to large parts of the brain (Friston et al., 1994).
-3. **Reentry** links maps of the same world in different parts of the brain by ongoing, two-way signaling, so that
-   they stay coordinated without a central supervisor.
+NGST has three parts:
 
-Two consequences are central. First, **degeneracy**: many different groups can produce the same output, so there is
-no one correct wiring, and a brain can lose parts and still work. Second, development is **population thinking**: it
-is about how a population of variants changes under selection, not about one plan being carried out.
+1. **Developmental selection** builds the **primary repertoire** - TODO: What is the 'primary repertoire'?. The processes of Part 1.5 (migration, guidance, cell death, synapse formation) are partly random (due to genetic and environmental factors), so every brain, even those of identical twins, is wired differently. The result is a large, varied population of **neuronal groups**: sets of tens to thousands of strongly connected neurons that tend to fire together. (TODO: How do these 'neuronal groups' differ from 'ganglia'? I am guessing neither term is very well defined)
+2. **Experiential selection** builds the **secondary repertoire** - TODO: What is the 'secondary repertoire'?. As the animal behaves, synapses between groups that contribute to useful behavior are strengthened and others weakened. What counts as useful is decided by **value systems**: diffuse projections (such as the dopamine and noradrenaline systems) that signal, in effect, "that was good" to large parts of the brain (Friston et al., 1994). TODO: This can't be all there is to this. This is very coarse grained: dopamine in a large portion of the brain can't be the sole thing that determines if something is useful, can it? Is that really what NGST claims.
+3. **Reentry** links maps of the same world in different parts of the brain by ongoing, two-way signaling, so that they stay coordinated without a central supervisor. TODO: This makes absolutely no sense to me.
+
+Two consequences are central. First, **degeneracy**: many different groups can produce the same output, so there is no one correct wiring, and a brain can lose parts and still work. Second, development is **population thinking**: it is about how a population of variants changes under selection, not about one plan being carried out.
 
 ### 2.2 How NGST follows from Part 1
 
@@ -151,58 +140,34 @@ NGST is not an extra assumption on top of developmental biology. It is close to 
 | Activity-dependent stabilization of synapses (Changeux & Danchin) | Experiential selection |
 | Neuromodulator systems develop early and project diffusely | Value systems |
 
-The difference is one of timescale and level. Cell death and synapse elimination are selection of *cells and
-synapses* (level *C*); NGST extends the idea to *groups* and to the behavior they produce (levels *N* and *B*).
+The difference is one of timescale and level. Cell death and synapse elimination are selection of *cells and synapses* (level *C*); NGST extends the idea to *groups of cells* and further to the behavior they produce (levels *N* and *B*).
 
 ### 2.3 Hadders-Algra's NGST of motor development
 
-Mijna Hadders-Algra (2000, 2010, 2018) turned Edelman's general theory into a specific account of how movement
-develops, built largely on decades of studying **general movements** (GMs): the spontaneous, whole-body movements of
-the fetus and young infant, which Prechtl and colleagues made into a clinical tool (Einspieler & Prechtl, 2005).
+Mijna Hadders-Algra (2000, 2010, 2018) turned Edelman's general theory into a specific account of how *movement* develops, built largely on decades of studying **general movements** (GMs): the spontaneous, whole-body movements of the fetus and young infant, which Prechtl and colleagues made into a clinical tool (Einspieler & Prechtl, 2005).
 
 Her account has two phases, which happen at different ages for different functions:
 
-1. **Primary variability.** At first, the motor system explores. Movements are highly varied, but the variation is
-   not adapted to the situation: the infant tries everything, whatever the context. Fetal and early infant GMs are
-   the clearest example. The nervous system's own activity generates this variation (spinal and brainstem networks
-   are enough to produce it), and the sensory feedback from it is used, but not yet to adapt the movement.
-2. **Secondary (adaptive) variability.** After a transition, which happens at a different age for each function, the
-   infant starts using feedback to select the movements that work in the current situation. The repertoire stays
-   varied, but the variation is now *adaptive*: the infant can choose the best strategy for the task, and has
-   others to fall back on. For postural control, for example, the infant first produces all the direction-specific
-   postural adjustments at once, and only later picks the right one for a given perturbation
-   ([F-M9](../requirements/research/motor.md#f-m9-sitting-posture-under-perturbation)).
+1. **Primary variability.** At first, the motor system explores. Movements are highly varied, but the variation is not adapted to the situation: the infant tries everything, whatever the context. Fetal and early infant GMs are the clearest example. The nervous system's own activity generates this variation (spinal and brainstem networks are enough to produce it), and the sensory feedback from it is used, but not yet to adapt the movement. TODO: what is it used for then?
+2. **Secondary (adaptive) variability.** After a transition, which happens at a different age for each function (TODO: examples of what a 'function' is), the infant starts using feedback to select the movements that work in the current situation. The repertoire stays varied, but the variation is now *adaptive*: the infant can choose the best strategy for the task, and has others to fall back on. For postural control, for example, the infant first produces all the direction-specific postural adjustments at once, and only later picks the right one for a given perturbation ([F-M9](../requirements/research/motor.md#f-m9-sitting-posture-under-perturbation)).
 
 The title of her 2018 review sums up the arc: development goes "from variation to the ability to vary and adapt".
 
-A distinctive and clinically important claim is that **too little variability is a sign of damage**. Infants with
-brain lesions often show stereotyped GMs ("cramped-synchronized" movements, or the absence of fidgety movements),
-which predict cerebral palsy well (Einspieler & Prechtl, 2005). In NGST terms, the lesion has shrunk the primary
-repertoire, so there is less to select from.
+A distinctive and clinically important claim is that **too little variability is a sign of damage**. Infants with brain lesions often show stereotyped GMs ("cramped-synchronized" movements, or the absence of fidgety movements), which predict cerebral palsy well (Einspieler & Prechtl, 2005). In NGST terms, the lesion has shrunk the primary repertoire, so there is less to select from.
 
 ### 2.4 Selection in a working system
 
-Edelman's group built simulated and robotic models (the "Darwin" series) to show selection working. The one closest
-to Artie's concerns is Sporns and Edelman (1993), *Solving Bernstein's problem*. Bernstein's problem is that a body
-has far more degrees of freedom (joints, muscles, motor units) than any task requires, so something has to decide how
-to use them. Sporns and Edelman's answer: start with a varied repertoire of movements, let a value signal pick out
-those that achieve a goal, and let synaptic change make the chosen ones more likely. Coordination then emerges by
-selection, without anyone working out the solution.
+Edelman's group built simulated and robotic models (the "Darwin" series) to show selection working. The one closest to Artie's concerns is Sporns and Edelman (1993), *Solving Bernstein's problem*. Bernstein's problem is that a body has far more degrees of freedom (joints, muscles, motor units) than any task requires, so something has to decide how to use them. Sporns and Edelman's answer is to start with a varied repertoire of movements, let a value signal pick out those that achieve a goal, and let synaptic change make the chosen ones more likely. Coordination then emerges by selection, without anyone working out the solution.
 
 ### 2.5 What NGST leaves open
 
 NGST says a lot about **which** circuits survive, and why there is variety to choose from. It says much less about:
 
 - **What a "neuronal group" is**, precisely. The definition is functional and loose.
-- **What the value systems compute**, and what counts as success for a newborn. (RSP's answer, sensorimotor
-  predictability, is one candidate: see [the comparison in theories.md](./theories.md#comparing-dst-ngst-and-rsp).)
-- **How behavior unfolds moment to moment.** A repertoire is a set of possibilities. Selection changes which ones are
-  likely. Neither says how a selected circuit, coupled to a body and a world, produces a particular movement at a
-  particular time, or why that movement is stable.
+- **What the value systems compute**, and what counts as success for a newborn. (RSP's answer, sensorimotor predictability, is one candidate: see [the comparison in theories.md](./theories.md#comparing-dst-ngst-and-rsp).)
+- **How behavior unfolds moment to moment.** A repertoire is a set of possibilities. Selection changes which ones are likely. Neither says how a selected circuit, coupled to a body and a world, produces a particular movement at a particular time, or why that movement is stable.
 
-That last gap is the handover to Part 3. Selection operates on the **structure** of the system (which connections
-exist and how strong they are), on a slow timescale. Dynamics describe what that structure **does**, on a fast
-timescale. *(Proposed by AI; confirm.)* A complete account needs both, and the next part describes the dynamics.
+That last gap is the handover to Part 3. Selection operates on the **structure** of the system (which connections exist and how strong they are), on a slow timescale. Dynamics describe what that structure **does**, on a fast timescale. A complete account needs both, and the next part describes the dynamics.
 
 ---
 
