@@ -313,72 +313,23 @@ Nevertheless, Parts 2 and 3 of this work describe different timescales of the sa
 | Variability | The raw material for behavior selection | Noise |
 | Main concern | Where the repertoire comes from, and how it is narrowed | How a repertoire produces stable, flexible behavior |
 
-One way to put them together: **selection shapes the kernel, the inputs and the memory traces; dynamics run on what selection has shaped**. An early field with broad, weak interactions and a lot of noise would produce varied,
-unstable activity that is not tuned to the situation: Hadders-Algra's primary variability. Value-gated changes to the
-memory traces and to the coupling between fields, accumulated over many episodes, would then make some peaks easier
-to form in some contexts than in others: secondary variability. In this picture, NGST's "transition" and DFT's
-"developmental change in a parameter" are two descriptions of the same thing.
+One way to put them together: **selection shapes the kernel, the inputs, and the memory traces; dynamics run on what selection has shaped**. An early field with broad, weak interactions and a lot of noise would produce varied, unstable activity that is not tuned to the situation: Hadders-Algra's primary variability. Value-gated changes to the memory traces and to the coupling between fields, accumulated over many episodes, would then make some peaks easier to form in some contexts than in others: secondary variability. In this picture, NGST's "transition" and DFT's "developmental change in a parameter" are two descriptions of the same thing.
 
-There are real disagreements this does not resolve:
+There are some disagreements this does not resolve. For example:
 
-- **Central pattern generators.** Brainstem and spinal networks generate rhythms (breathing, sucking, stepping) by
-  themselves (Marder & Bucher, 2001; for feeding, Barlow, 2009). Classic DST plays down central programs, which
-  is the tension noted in [P1's constraint ledger](./projects/P1-oral-cavity.md#constraint-ledger). DFT does not
-  rule out pattern generators: a pattern generator is a limit-cycle attractor in a small neural network, which is a
-  dynamical system in its own right. The disagreement is over how much the pattern is shaped by the network and how
-  much by the body and the environment, which is an empirical question.
-- **What selects.** DFT's memory trace strengthens whatever happened, good or bad. NGST requires a value signal. A
-  combined model needs to say what the value is, which is where RSP comes in.
-
-### 3.7 What this means for P1
-
-*(Proposed by AI; for discussion.)* For a [P1](./projects/P1-oral-cavity.md) controller, this suggests:
-
-- **Rhythm** from oscillator dynamics standing in for the brainstem pattern generators: sucking, swallowing and
-  breathing as coupled oscillators, whose coordination (relative phase) is a collective variable in the HKB sense.
-  Vice and Gewolb's "islands of stability" ([F-M2](../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing))
-  are attractors of this kind.
-- **Selection of a suck pattern** (strength, rate, burst length) by a field over those dimensions, with input from
-  intraoral pressure and milk flow, and a memory trace that builds up for patterns that have worked.
-- **Development** as slow change in a few parameters with postmenstrual age (interaction strength, coupling between the
-  oscillators, conduction delay), chosen to cross the right instabilities at roughly the right ages, which can then be
-  tested against the preterm course ([F-M16](../requirements/research/motor.md#f-m16-preterm-suck-rhythm-matures-with-age)).
-- **NGST and DST as variants of one architecture**, differing in where the variation comes from and what changes it,
-  rather than as two unrelated controllers. Whether that is a fair comparison of the theories, or blurs them, is a
-  question for the [plausibility protocol](./projects/P1-oral-cavity.md#p1-bp1-plausibility-protocol-for-f-m2).
+- **Central pattern generators.** Brainstem and spinal networks generate rhythms (breathing, sucking, stepping) by themselves (Marder & Bucher, 2001; for feeding, Barlow, 2009). Classic DST plays down central programs. DFT does not rule out pattern generators: a pattern generator is a limit-cycle attractor in a small neural network, which is a dynamical system in its own right. The disagreement is over how much the pattern is shaped by the network and how much by the body and the environment, which is an empirical question.
+- **What selects.** DFT's memory trace strengthens whatever happened, good or bad. NGST requires a value signal. A combined model needs to say what the value is, which is where RSP comes in.
 
 ---
 
 ## Open questions for the next draft
 
-- How much of Part 1 does a reader actually need? It could be cut to 1.5 alone, with the rest as an appendix.
 - Should RSP get its own part, or does it belong in 2.5 and 3.6 as the candidate value signal?
-- Section 3.6 is the most speculative part. Is the synthesis worth keeping, or should the primer stay neutral and
-  leave it to P1?
-- The timeline table needs checking against a current developmental neuroscience textbook, and against the findings'
-  own sources.
-- Should the new references go into [references.bib](./references.bib) now, or only once they are cited by a theory
-  entry?
-
-## Glossary
-
-| Term | Meaning here |
-|---|---|
-| Attractor | A state a system returns to after small disturbances |
-| Bifurcation | A qualitative change in a system's attractors as a parameter changes smoothly |
-| Competence | A tissue's ability to respond to an inducing signal, often open only for a limited window |
-| Control parameter | A variable that changes a system's dynamics without specifying its outcome |
-| Critical period | A window during which experience has an outsized and lasting effect on wiring |
-| Degeneracy | Different structures producing the same function |
-| General movements (GMs) | Spontaneous whole-body movements of the fetus and young infant |
-| Interaction kernel | In DFT, how strongly each part of a field excites or inhibits each other part |
-| Memory trace | In DFT, slowly accumulated activation that biases a field toward where it has been active |
-| Morphogen | A signaling molecule whose concentration gradient tells cells where they are |
-| Neuronal group | A strongly connected set of neurons that tends to act as a unit |
-| Peak | In DFT, a localized, self-stabilized region of above-threshold activation: the unit of representation |
-| Primary / secondary repertoire | In NGST, the variety produced by development, and the variety after selection by experience |
-| Primary / secondary variability | In Hadders-Algra's NGST, non-adaptive exploratory variation, and adaptive variation |
-| Value system | In NGST, diffuse neuromodulatory projections that signal whether an outcome was good |
+  - RSP should get its own part (though it will likely be small), and then we can reference it more readily in 2.5 and 3.6 as the value candidate; especially in 3.6, I'd like to do a more complete exploration of what that would look like
+- The timeline table needs checking against a current developmental neuroscience textbook, and against the findings' own sources.
+  - TODO: Check every citation and include in that the timeline table
+- Should the new references go into [references.bib](./references.bib) now, or only once they are cited by a theory entry?
+  - TODO: After the draft is ready, please add every citation into the references, and any that are useful reading material in the theories, findings, and robotics literature documents, please place there as well.
 
 ## References
 
