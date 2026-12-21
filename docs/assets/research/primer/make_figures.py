@@ -130,6 +130,385 @@ def turing_gif():
     print("wrote turing-pattern.gif; final spread", float(frames[-1].std()))
 
 
+# Colours for the early embryo. Ectoderm, mesoderm and endoderm keep BLUE, RED and YELLOW, as in the other
+# figures; the populations that come before them get colours of their own.
+EARLY = "#b8acd9"      # blastomeres of the first few days
+TROPHO = "#c98b5a"     # trophoblast (future placenta)
+EPI = TEAL             # epiblast: makes the whole embryo
+HYPO = "#9c9455"       # hypoblast: lines the yolk sac
+AMNION_FLUID = "#e3eef9"
+YOLK_FLUID = "#fbf1cc"
+UTERUS = "#f3d3d3"
+UTERUS_EDGE = "#c98d8d"
+BLOOD = "#b02a2a"
+ZONA = "#d4d4d4"
+
+
+def _cell(ax, x, y, r, fc, lw=0.6, z=3):
+    ax.add_patch(Circle((x, y), r, fc=fc, ec=INK, lw=lw, zorder=z))
+
+
+def _label(ax, text, xy, xytext, fs=8.5, ha="left", va="center"):
+    ax.annotate(text, xy=xy, xytext=xytext, fontsize=fs, ha=ha, va=va, zorder=10,
+                arrowprops=dict(arrowstyle="-", color=INK, lw=0.7, shrinkA=0, shrinkB=1))
+
+
+def _cell_row(ax, x0, x1, y, w, h, fc, gap=0.0):
+    """A row of rectangular cells from x0 to x1, bottom edge at y."""
+    n = int(round((x1 - x0) / w))
+    for i in range(n):
+        x = x0 + i * w
+        if gap and abs(x + w / 2) < gap:
+            continue
+        ax.add_patch(FancyBboxPatch((x + 0.01, y), w - 0.02, h, boxstyle="round,pad=0,rounding_size=0.03",
+                                    fc=fc, ec=INK, lw=0.5, zorder=3))
+
+
+def _blastocyst(ax, cx, cy, R, rng, sorted_icm=False):
+    ax.add_patch(Circle((cx, cy), R * 0.97, fc="#f7f7f7", ec="none", zorder=1))
+    n = 22
+    for k in range(n):
+        a = 2 * np.pi * k / n
+        ax.add_patch(Ellipse((cx + R * np.cos(a), cy + R * np.sin(a)), 2 * np.pi * R / n * 0.95, 0.12,
+                             angle=np.degrees(a) + 90, fc=TROPHO, ec=INK, lw=0.5, zorder=3))
+    # inner cell mass, packed against the inside of the trophoblast at the top
+    pts = [(-0.3, 0.62), (-0.1, 0.66), (0.1, 0.66), (0.3, 0.62),
+           (-0.2, 0.44), (0.0, 0.46), (0.2, 0.44)]
+    if sorted_icm:
+        cols = [EPI] * 4 + [HYPO] * 3
+    else:
+        cols = [EPI, HYPO, EPI, EPI, EPI, HYPO, HYPO]
+        rng.shuffle(cols)
+    for (px, py), c in zip(pts, cols):
+        _cell(ax, cx + px * R / 0.9, cy + py * R / 0.9, 0.1 * R / 0.9, c)
+
+
+def zygote_to_embryo():
+    rng = np.random.default_rng(3)
+    fig = plt.figure(figsize=(14, 15))
+    rows = fig.subfigures(4, 1, height_ratios=[0.8, 1.0, 1.0, 1.05], hspace=0.0)
+    row_titles = [
+        "Week 1: cleavage. The cells divide without growing, while the ball drifts down the oviduct "
+        "to the uterus (about 0.1 mm across)",
+        "Week 2: implantation. The ball burrows into the lining of the uterus. Inside it, the inner cell mass "
+        "becomes a flat disc of two layers",
+        "Week 3: gastrulation. Epiblast cells pour through a groove (the primitive streak), and the disc "
+        "becomes three layers",
+        "Weeks 3-4: neurulation and folding. The neural plate rolls up into a tube, while the whole disc curls "
+        "into a tube-shaped body:\nectoderm outside, endoderm (the gut) inside",
+    ]
+    for sf, t, top in zip(rows, row_titles, (0.78, 0.82, 0.8, 0.8)):
+        sf.suptitle(t, fontsize=11, x=0.01, y=0.99, ha="left", va="top", weight="bold")
+        sf.subplots_adjust(top=top, bottom=0.03, left=0.01, right=0.99, wspace=0.08)
+
+    # ---- Row 1: cleavage ----------------------------------------------------------------------------------
+    axs = rows[0].subplots(1, 5)
+    titles = ["Zygote\nday 0-1", "2 cells\nday 1-2", "4 cells\nday 2", "Morula (16+ cells)\nday 3-4",
+              "Blastocyst\nday 5"]
+    for ax, t in zip(axs, titles):
+        blank_axes(ax)
+        ax.set_title(t, fontsize=10)
+        ax.set_xlim(-1.5, 1.5)
+        ax.set_ylim(-1.75, 1.6)
+    for ax in axs[:4]:
+        ax.add_patch(Circle((0, 0), 1.0, fc="none", ec=ZONA, lw=7, zorder=2))
+    _cell(axs[0], 0, 0, 0.86, EARLY)
+    for px in (-0.22, 0.22):
+        axs[0].add_patch(Circle((px, 0.02), 0.17, fc="white", ec=INK, lw=0.6, zorder=4))
+    _label(axs[0], "two sets of chromosomes,\none from each parent", (0.22, 0.1), (-1.2, -1.45), fs=8)
+    for px in (-0.44, 0.44):
+        _cell(axs[1], px, 0, 0.42, EARLY)
+    for px, py in [(-0.4, 0.38), (0.4, 0.38), (-0.4, -0.38), (0.4, -0.38)]:
+        _cell(axs[2], px, py, 0.37, EARLY)
+    _label(axs[2], "zona pellucida (a protective\nshell, shed on day 5-6)", (-0.7, -0.72), (-1.25, -1.45), fs=8)
+    hx = [(i * 0.34 + (j % 2) * 0.17, j * 0.29) for i in range(-3, 4) for j in range(-3, 4)]
+    for px, py in hx:
+        if px * px + py * py < 0.62 ** 2:
+            _cell(axs[3], px, py, 0.17, EARLY)
+    ax = axs[4]
+    _blastocyst(ax, 0, 0, 0.92, rng)
+    _label(ax, "trophoblast:\nbecomes the placenta", (-0.85, -0.35), (-1.3, -1.45), fs=8)
+    _label(ax, "inner cell mass: future\nepiblast and hypoblast\ncells, still mixed", (0.2, 0.72),
+           (0.45, 1.1), fs=8, va="bottom")
+    ax.text(0, -0.1, "fluid", fontsize=8, ha="center", color=GREY)
+    ax.set_ylim(-1.75, 1.6)
+    ax.set_xlim(-1.3, 1.7)
+
+    # ---- Row 2: implantation ------------------------------------------------------------------------------
+    axs = rows[1].subplots(1, 3, gridspec_kw=dict(width_ratios=[1.0, 1.55, 1.25]))
+    for ax in axs:
+        blank_axes(ax)
+    # (a) hatched blastocyst attaching
+    ax = axs[0]
+    ax.set_title("Hatches and attaches\nday 6-7", fontsize=10)
+    ax.add_patch(Rectangle((-1.5, 0.62), 3.0, 0.9, fc=UTERUS, ec="none", zorder=0))
+    ax.plot([-1.5, 1.5], [0.62, 0.62], color=UTERUS_EDGE, lw=1.5)
+    for gx in (-1.15, -0.75, 0.75, 1.15):
+        ax.plot([gx, gx], [0.62, 1.4], color=UTERUS_EDGE, lw=3, alpha=0.6)
+    _blastocyst(ax, 0, -0.32, 0.9, rng, sorted_icm=True)
+    ax.add_patch(Ellipse((0, 0.66), 0.8, 0.42, fc=TROPHO, ec=INK, lw=0.6, zorder=4, alpha=0.95))
+    ax.text(0, 1.2, "lining of the uterus", ha="center", fontsize=8.5)
+    _label(ax, "trophoblast\ninvades\nthe lining", (0.35, 0.7), (0.95, 0.15), fs=8)
+    _label(ax, "epiblast", (-0.28, 0.3), (-1.45, 0.25), fs=8)
+    _label(ax, "hypoblast", (-0.2, 0.08), (-1.45, -0.15), fs=8)
+    ax.text(0, -1.45, "uterine cavity", ha="center", fontsize=8.5, color=GREY)
+    ax.set_xlim(-1.5, 1.5)
+    ax.set_ylim(-1.6, 1.45)
+    # (b) embedded, day ~12
+    ax = axs[1]
+    ax.set_title("Embedded in the lining\nday ~12", fontsize=10)
+    ax.add_patch(Rectangle((-1.4, -1.05), 2.8, 2.5, fc=UTERUS, ec="none", zorder=0))
+    ax.plot([-1.4, 1.4], [-1.05, -1.05], color=UTERUS_EDGE, lw=1.5)
+    ax.text(0, -1.3, "uterine cavity", ha="center", fontsize=8.5, color=GREY)
+    ax.add_patch(Circle((0, 0.1), 0.92, fc=TROPHO, ec=INK, lw=0.6, zorder=1))
+    ax.add_patch(Circle((0, 0.1), 0.72, fc="#fafafa", ec=INK, lw=0.6, zorder=1))
+    for k in range(14):
+        a = 2 * np.pi * (k + 0.5) / 14
+        ax.add_patch(Ellipse((0.82 * np.cos(a), 0.1 + 0.82 * np.sin(a)), 0.16, 0.08, angle=np.degrees(a) + 90,
+                             fc=BLOOD, ec="none", zorder=2))
+    ax.add_patch(Rectangle((-0.07, 0.6), 0.14, 0.2, fc=TROPHO, ec=INK, lw=0.5, zorder=2))  # connecting stalk
+    dy = 0.3
+    ax.add_patch(matplotlib.patches.Wedge((0, dy + 0.045), 0.42, 0, 180, fc=AMNION_FLUID, ec=EPI, lw=1, zorder=3))
+    ax.add_patch(Ellipse((0, dy - 0.27), 0.72, 0.54, fc=YOLK_FLUID, ec=HYPO, lw=1.2, zorder=3))
+    ax.add_patch(Rectangle((-0.42, dy + 0.0), 0.84, 0.045, fc=EPI, ec=INK, lw=0.4, zorder=4))
+    ax.add_patch(Rectangle((-0.42, dy - 0.04), 0.84, 0.04, fc=HYPO, ec=INK, lw=0.4, zorder=4))
+    ax.add_patch(Rectangle((-0.5, dy - 0.13), 1.0, 0.33, fc="none", ec=INK, lw=1, ls="--", zorder=5))
+    _label(ax, "lining of the uterus", (-0.95, 0.95), (-1.15, 1.25), fs=8.5, ha="right")
+    _label(ax, "trophoblast: becomes\nthe placenta", (-0.85, 0.3), (-1.15, 0.45), fs=8.5, ha="right")
+    _label(ax, "maternal blood seeping\ninto the trophoblast", (-0.58, -0.42), (-1.15, -0.4), fs=8.5, ha="right")
+    _label(ax, "amniotic cavity", (-0.2, 0.55), (-1.15, 0.95), fs=8.5, ha="right")
+    _label(ax, "yolk sac", (-0.25, -0.2), (-1.15, -0.05), fs=8.5, ha="right")
+    ax.set_xlim(-2.5, 1.45)
+    ax.set_ylim(-1.45, 1.45)
+    zoom_from = ax
+    # (c) close-up of the bilaminar disc
+    ax = axs[2]
+    ax.set_title("Close-up of the embryo itself: two layers of cells\nwhere two fluid-filled sacs meet",
+                 fontsize=10)
+    ax.add_patch(Rectangle((-1.5, 0.15), 3.0, 0.85, fc=AMNION_FLUID, ec="none", zorder=0))
+    ax.add_patch(Rectangle((-1.5, -1.0), 3.0, 0.63, fc=YOLK_FLUID, ec="none", zorder=0))
+    _cell_row(ax, -1.5, 1.5, -0.2, 0.15, 0.35, EPI)
+    _cell_row(ax, -1.5, 1.5, -0.37, 0.15, 0.17, HYPO)
+    ax.text(0, 0.62, "amniotic cavity", ha="center", fontsize=9)
+    ax.text(0, -0.72, "yolk sac", ha="center", fontsize=9)
+    _label(ax, "epiblast: will make\nthe entire embryo", (1.45, -0.02), (1.65, 0.3), fs=8.5)
+    _label(ax, "hypoblast: lines the\nyolk sac, not part of\nthe embryo proper", (1.45, -0.29), (1.65, -0.5),
+           fs=8.5)
+    ax.set_xlim(-1.55, 2.9)
+    ax.set_ylim(-1.05, 1.05)
+    for side in (1, -1):
+        rows[1].add_artist(matplotlib.patches.ConnectionPatch(
+            xyA=(0.5, dy + 0.035 + 0.165 * side), coordsA="data", axesA=zoom_from,
+            xyB=(-1.5, 0.0 + 0.45 * side), coordsB="data", axesB=axs[2], color=INK, lw=0.8, ls="--"))
+
+    # ---- Row 3: gastrulation ------------------------------------------------------------------------------
+    axs = rows[2].subplots(1, 3, gridspec_kw=dict(width_ratios=[0.9, 1.6, 1.25]))
+    for ax in axs:
+        blank_axes(ax)
+    # (a) disc from above
+    ax = axs[0]
+    ax.set_title("From above, day ~15: the streak\nfixes head-tail and left-right", fontsize=10)
+    t = np.linspace(0, 2 * np.pi, 200)
+    ax.fill(0.75 * np.cos(t) * (1 + 0.15 * np.sin(t)), 1.05 * np.sin(t), fc=EPI, ec=INK, lw=0.8, alpha=0.85)
+    ax.plot([0, 0], [-0.98, 0.02], color="#145a52", lw=5, solid_capstyle="round")
+    ax.add_patch(Circle((0, 0.08), 0.09, fc="#145a52", ec=INK, lw=0.6, zorder=4))
+    for s in (-1, 1):
+        for yy in (-0.75, -0.35):
+            ax.annotate("", xy=(s * 0.12, yy), xytext=(s * 0.55, yy + 0.1),
+                        arrowprops=dict(arrowstyle="->", color="white", lw=1.4))
+    ax.plot([-0.95, 0.95], [-0.55, -0.55], color=INK, lw=1, ls="--")
+    ax.text(0.97, -0.55, "section\nat right", fontsize=8, va="center")
+    ax.text(0, 1.18, "head end", ha="center", fontsize=8.5)
+    ax.text(0, -1.3, "tail end", ha="center", fontsize=8.5)
+    ax.text(-1.05, 0.3, "left", ha="center", fontsize=8.5)
+    ax.text(1.05, 0.3, "right", ha="center", fontsize=8.5)
+    _label(ax, "primitive\nstreak", (0.02, -0.25), (-1.35, -1.0), fs=8)
+    _label(ax, "node", (0.07, 0.12), (0.5, 0.75), fs=8)
+    ax.set_xlim(-1.4, 1.4)
+    ax.set_ylim(-1.45, 1.35)
+    # (b) cross-section through the streak
+    ax = axs[1]
+    ax.set_title("Cross-section through the streak", fontsize=10)
+    ax.add_patch(Rectangle((-2, 0.6), 4, 0.5, fc=AMNION_FLUID, ec="none", zorder=0))
+    ax.add_patch(Rectangle((-2, -1.05), 4, 0.55, fc=YOLK_FLUID, ec="none", zorder=0))
+    _cell_row(ax, -2.0, 2.0, 0.25, 0.2, 0.35, EPI, gap=0.21)
+    # cells on their way through the groove, changing colour as they go
+    for (px, py, c) in [(-0.12, 0.32, EPI), (0.12, 0.3, EPI), (0.0, 0.12, "#7c8f7f")]:
+        ax.add_patch(Ellipse((px, py), 0.14, 0.26, fc=c, ec=INK, lw=0.5, zorder=3))
+    for k, px in enumerate(np.arange(-1.35, 1.36, 0.24)):
+        if abs(px) < 0.1:
+            continue
+        ax.add_patch(Ellipse((px, -0.04 + 0.05 * ((k % 2) - 0.5)), 0.2, 0.13, fc=RED, ec=INK, lw=0.5, zorder=3))
+    for s in (-1, 1):
+        ax.annotate("", xy=(s * 1.6, 0.06), xytext=(s * 0.2, 0.06),
+                    arrowprops=dict(arrowstyle="->", color=INK, lw=1.2))
+    for px in np.arange(-1.0, 1.01, 0.2):
+        ax.add_patch(Rectangle((px - 0.09, -0.42), 0.18, 0.18, fc=YELLOW, ec=INK, lw=0.5, zorder=3))
+    for px in list(np.arange(-1.95, -1.1, 0.2)) + list(np.arange(1.2, 1.96, 0.2)):
+        ax.add_patch(Rectangle((px - 0.09, -0.42), 0.18, 0.18, fc=HYPO, ec=INK, lw=0.5, zorder=3))
+    for s in (-1, 1):
+        ax.annotate("", xy=(s * 1.75, -0.6), xytext=(s * 1.2, -0.6),
+                    arrowprops=dict(arrowstyle="->", color=HYPO, lw=1.6))
+    ax.annotate("", xy=(0, 0.24), xytext=(0, 0.66), arrowprops=dict(arrowstyle="->", color=INK, lw=1.4))
+    num = dict(fontsize=8.5, va="center", bbox=dict(boxstyle="circle,pad=0.15", fc="white", ec=INK, lw=0.7))
+    ax.text(-1.9, 0.85, "1", **num)
+    ax.text(-1.75, 0.85, "Cells that stay in the top layer become ectoderm", fontsize=8.5, va="center")
+    ax.text(-1.9, -1.2, "2", **num)
+    ax.text(-1.75, -1.2, "The first cells through push the hypoblast aside and become endoderm",
+            fontsize=8.5, va="center")
+    ax.text(-1.9, -1.38, "3", **num)
+    ax.text(-1.75, -1.38, "Later cells spread out between the layers and become mesoderm",
+            fontsize=8.5, va="center")
+    ax.text(1.75, 0.72, "1", **num)
+    ax.text(1.75, -0.12, "3", **num)
+    ax.text(0.0, -0.62, "2", ha="center", **num)
+    ax.text(0.08, 0.64, "streak", fontsize=8, va="bottom")
+    ax.set_xlim(-2.0, 2.0)
+    ax.set_ylim(-1.5, 1.1)
+    # (c) three layers
+    ax = axs[2]
+    ax.set_title("Three layers, day ~17\n(all three came from the epiblast)", fontsize=10)
+    ax.add_patch(Rectangle((-1.5, 0.45), 3, 0.55, fc=AMNION_FLUID, ec="none", zorder=0))
+    ax.add_patch(Rectangle((-1.5, -1.0), 3, 0.5, fc=YOLK_FLUID, ec="none", zorder=0))
+    _cell_row(ax, -1.5, 1.5, 0.15, 0.15, 0.3, BLUE)
+    for k, px in enumerate(np.arange(-1.42, 1.43, 0.2)):
+        if abs(px) < 0.2:
+            continue
+        ax.add_patch(Ellipse((px, -0.07 + 0.05 * ((k % 2) - 0.5)), 0.18, 0.12, fc=RED, ec=INK, lw=0.5, zorder=3))
+    ax.add_patch(Circle((0, -0.08), 0.12, fc=GREY, ec=INK, lw=0.6, zorder=3))
+    _cell_row(ax, -1.5, 1.5, -0.47, 0.15, 0.15, YELLOW)
+    ax.text(0, 0.72, "amniotic cavity", ha="center", fontsize=9)
+    ax.text(-0.8, -0.78, "yolk sac", ha="center", fontsize=9)
+    _label(ax, "ectoderm", (1.45, 0.3), (1.65, 0.38), fs=8.5)
+    _label(ax, "mesoderm", (1.4, -0.07), (1.65, -0.02), fs=8.5)
+    _label(ax, "endoderm", (1.45, -0.4), (1.65, -0.42), fs=8.5)
+    _label(ax, "notochord: a rod of\nmesoderm along\nthe midline", (0.08, -0.17), (0.3, -0.78), fs=8)
+    ax.set_xlim(-1.55, 2.6)
+    ax.set_ylim(-1.05, 1.05)
+
+    # ---- Row 4: neurulation and folding -------------------------------------------------------------------
+    axs = rows[3].subplots(1, 4, gridspec_kw=dict(width_ratios=[1.05, 1.15, 1.1, 1.0]))
+    for ax in axs:
+        blank_axes(ax)
+    # (a) neural plate
+    ax = axs[0]
+    ax.set_title("Neural plate, day ~19:\nthe ectoderm over the notochord\nthickens", fontsize=10)
+    ax.add_patch(Rectangle((-1.5, 0.5), 3, 0.5, fc=AMNION_FLUID, ec="none", zorder=0))
+    ax.add_patch(Rectangle((-1.5, -1.0), 3, 0.5, fc=YOLK_FLUID, ec="none", zorder=0))
+    for px in np.arange(-1.5, 1.49, 0.15):
+        neural = abs(px + 0.075) < 0.5
+        h = 0.42 if neural else 0.3
+        ax.add_patch(FancyBboxPatch((px + 0.01, 0.15), 0.13, h, boxstyle="round,pad=0,rounding_size=0.03",
+                                    fc=PURPLE if neural else BLUE, ec=INK, lw=0.5, zorder=3))
+    for k, px in enumerate(np.arange(-1.42, 1.43, 0.2)):
+        if abs(px) < 0.2:
+            continue
+        ax.add_patch(Ellipse((px, -0.07 + 0.05 * ((k % 2) - 0.5)), 0.18, 0.12, fc=RED, ec=INK, lw=0.5, zorder=3))
+    ax.add_patch(Circle((0, -0.08), 0.12, fc=GREY, ec=INK, lw=0.6, zorder=3))
+    _cell_row(ax, -1.5, 1.5, -0.47, 0.15, 0.15, YELLOW)
+    _label(ax, "neural plate", (0.3, 0.5), (0.55, 0.8), fs=8.5)
+    ax.set_xlim(-1.55, 1.55)
+    ax.set_ylim(-1.05, 1.05)
+    # (b) folds rising, disc curling
+    ax = axs[1]
+    ax.set_title("Day ~22: the neural folds rise\nand the edges of the disc\ncurl down and under", fontsize=10)
+    x = np.linspace(-1.45, 1.45, 300)
+
+    def f(x):
+        return -0.32 * x ** 2 + 0.25
+
+    ax.fill_between(x, f(x), 1.2, color=AMNION_FLUID, zorder=0)
+    ax.fill_between(np.linspace(-1.0, 1.0, 100), -1.15, f(np.linspace(-1.0, 1.0, 100)) - 0.4, color=YOLK_FLUID,
+                    zorder=0)
+    R = 0.42
+    th = np.linspace(-2.1, 2.1, 100)
+    gx, gy = R * np.sin(th), f(0) - 0.06 + R - R * np.cos(th)
+    side = np.abs(x) > abs(gx[-1])
+    for s in (-1, 1):
+        m = side & (np.sign(x) == s)
+        ax.plot(np.r_[s * abs(gx[-1]), x[m]] if s > 0 else np.r_[x[m], s * abs(gx[-1])],
+                np.r_[gy[-1], f(x[m])] if s > 0 else np.r_[f(x[m]), gy[-1]], color=BLUE, lw=6,
+                solid_capstyle="round", zorder=3)
+        ax.plot(s * abs(gx[-1]), gy[-1] + 0.03, "o", color=GREEN, ms=8, mec=INK, mew=0.5, zorder=5)
+    ax.plot(gx, gy, color=PURPLE, lw=8, solid_capstyle="round", zorder=4)
+    ax.plot(x, f(x) - 0.2, color=RED, lw=9, alpha=0.85, zorder=2)
+    ax.add_patch(Circle((0, f(0) - 0.24), 0.1, fc=GREY, ec=INK, lw=0.6, zorder=4))
+    ax.plot(x, f(x) - 0.38, color=YELLOW, lw=6, zorder=2)
+    for s in (-1, 1):
+        ax.annotate("", xy=(s * 1.2, -0.8), xytext=(s * 1.55, -0.3),
+                    arrowprops=dict(arrowstyle="->", color=INK, lw=1.3, connectionstyle=f"arc3,rad={-0.4 * s}"))
+    _label(ax, "neural crest", (0.37, 0.88), (0.65, 1.05), fs=8.5)
+    ax.text(0, -0.95, "yolk sac", ha="center", fontsize=8.5)
+    ax.set_xlim(-1.7, 1.7)
+    ax.set_ylim(-1.15, 1.15)
+    # (c) cross-section at day ~28
+    ax = axs[2]
+    ax.set_title("Cross-section, day ~28:\na tube within a tube", fontsize=10)
+    ax.add_patch(Rectangle((-1.15, -1.25), 2.3, 2.5, fc=AMNION_FLUID, ec="none", zorder=0))
+    ax.add_patch(Ellipse((0, 0), 2.1, 1.95, fc="#f6d9d6", ec="none", zorder=1))
+    ax.add_patch(matplotlib.patches.Arc((0, 0), 2.1, 1.95, theta1=-72, theta2=252, color=BLUE, lw=6, zorder=3))
+    ax.add_patch(Circle((0, 0.5), 0.27, fc=PURPLE, ec=INK, lw=0.6, zorder=3))
+    ax.add_patch(Circle((0, 0.5), 0.07, fc="white", ec=INK, lw=0.5, zorder=4))
+    ax.add_patch(Circle((0, 0.12), 0.08, fc=GREY, ec=INK, lw=0.6, zorder=3))
+    for s in (-1, 1):
+        ax.add_patch(Ellipse((s * 0.55, 0.38), 0.32, 0.46, fc=RED, ec=INK, lw=0.6, zorder=3))
+        for yy in (0.72, 0.5, 0.2):
+            ax.plot(s * (0.33 + 0.2 * (0.72 - yy)), yy, "o", color=GREEN, ms=5, mec=INK, mew=0.4, zorder=4)
+    ax.add_patch(Circle((0, -0.35), 0.2, fc=YELLOW, ec=INK, lw=0.6, zorder=3))
+    ax.add_patch(Circle((0, -0.35), 0.08, fc="white", ec=INK, lw=0.5, zorder=4))
+    ax.add_patch(Rectangle((-0.07, -1.15), 0.14, 0.62, fc=YELLOW, ec=INK, lw=0.5, zorder=2))
+    _label(ax, "skin (ectoderm)", (0.85, 0.6), (1.2, 0.95), fs=8)
+    _label(ax, "neural tube", (0.2, 0.6), (1.2, 0.6), fs=8)
+    _label(ax, "neural crest\ncells", (-0.4, 0.62), (-1.2, 0.95), fs=8, ha="right")
+    _label(ax, "somites (mesoderm):\nmuscle, vertebrae", (-0.7, 0.3), (-1.2, 0.25), fs=8, ha="right")
+    _label(ax, "notochord", (0.07, 0.12), (1.2, 0.15), fs=8)
+    _label(ax, "gut (endoderm)", (0.18, -0.4), (1.2, -0.4), fs=8)
+    _label(ax, "stalk to\nyolk sac", (-0.07, -1.0), (-1.2, -0.95), fs=8, ha="right")
+    ax.set_xlim(-2.2, 2.2)
+    ax.set_ylim(-1.25, 1.25)
+    # (d) side view of the embryo
+    ax = axs[3]
+    ax.set_title("Side view, day ~28\n(about 4-5 mm long)", fontsize=10)
+    ax.add_patch(Ellipse((0.05, 0), 2.8, 2.6, fc=AMNION_FLUID, ec="none", zorder=0))
+    th = np.radians(np.linspace(70, 290, 200))
+    w = np.interp(th, [th[0], th[-1]], [0.62, 0.08])
+    outer, inner = 1.0 + w / 2, 1.0 - w / 2
+    body_x = np.r_[outer * np.cos(th), (inner * np.cos(th))[::-1]]
+    body_y = np.r_[outer * np.sin(th), (inner * np.sin(th))[::-1]]
+    ax.add_patch(Circle((np.cos(th[0]), np.sin(th[0])), w[0] / 2, fc="#f6d9d6", ec=BLUE, lw=2.5, zorder=1))
+    ax.fill(body_x, body_y, fc="#f6d9d6", ec="none", zorder=2)
+    ax.plot(outer * np.cos(th), outer * np.sin(th), color=BLUE, lw=2.5, zorder=2)
+    ax.plot(inner * np.cos(th), inner * np.sin(th), color=BLUE, lw=2.5, zorder=2)
+    r_nt = outer - 0.07
+    ax.plot(r_nt * np.cos(th), r_nt * np.sin(th), color=PURPLE, lw=3, zorder=3)
+    for a in np.radians(np.arange(115, 265, 9)):
+        wa = np.interp(a, [th[0], th[-1]], [0.62, 0.08])
+        r = 1.0 + wa / 2 - 0.17
+        ax.add_patch(Ellipse((r * np.cos(a), r * np.sin(a)), 0.07, 0.1, angle=np.degrees(a), fc=RED, ec="none",
+                             zorder=3))
+    m = (th > np.radians(95)) & (th < np.radians(265))
+    r_gut = inner + 0.08
+    ax.plot((r_gut * np.cos(th))[m], (r_gut * np.sin(th))[m], color=YELLOW, lw=3, zorder=3)
+    ax.plot([-0.86, 0.05], [0, -0.05], color=YELLOW, lw=3, zorder=2)
+    ax.add_patch(Circle((0.33, -0.05), 0.3, fc=YELLOW, ec=INK, lw=0.6, alpha=0.8, zorder=2))
+    ax.plot([-1.75, -0.75], [0, 0], color=INK, lw=1, ls="--", zorder=4)
+    ax.text(-1.75, -0.06, "section\nat left", fontsize=8, ha="left", va="top")
+    _label(ax, "head", (np.cos(th[0]) + 0.1, np.sin(th[0]) + 0.25), (0.75, 1.3), fs=8.5)
+    _label(ax, "tail", (np.cos(th[-1]), np.sin(th[-1]) - 0.05), (0.75, -1.3), fs=8.5)
+    _label(ax, "yolk sac", (0.55, -0.2), (0.9, -0.6), fs=8.5)
+    ax.set_xlim(-1.8, 1.5)
+    ax.set_ylim(-1.5, 1.45)
+
+    handles = [Rectangle((0, 0), 1, 1, fc=c, ec=INK, lw=0.5, label=l) for c, l in [
+        (EARLY, "early cells (days 0-4)"), (TROPHO, "trophoblast (placenta)"), (EPI, "epiblast"),
+        (HYPO, "hypoblast"), (BLUE, "ectoderm"), (PURPLE, "neural plate / tube"), (GREEN, "neural crest"),
+        (RED, "mesoderm"), (GREY, "notochord"), (YELLOW, "endoderm")]]
+    fig.legend(handles=handles, loc="lower center", ncol=10, frameon=False, fontsize=8.5,
+               bbox_to_anchor=(0.5, -0.005), handlelength=1.2, columnspacing=1.0)
+    save(fig, "zygote-to-embryo.svg")
+    return fig
+
+
 def germ_layers():
     fig, ax = plt.subplots(figsize=(9, 3.6))
     blank_axes(ax)
@@ -279,6 +658,299 @@ def neural_tube_patterning():
                 "neurons for feeding (approximate positions)", fontsize=10)
     fig.suptitle("Patterning the neural tube (schematic)", fontsize=11)
     save(fig, "neural-tube-patterning.svg")
+
+
+GLIA = "#5b6b7b"       # radial glia
+WALL = "#e6dcf1"       # brain wall (pale version of PURPLE, the neural tube)
+FLUID = "#d5e8f5"      # fluid in the hollow of the tube / ventricles
+
+
+def _climber(ax, x, y, lead, trail=0.3, fc=PURPLE, s=1.0, z=6):
+    """A migrating neuron on a vertical fibre: cell body at (x, y), leading process up, trailing one down."""
+    ax.plot([x, x], [y, y + lead], color=fc, lw=2.6 * s, solid_capstyle="round", zorder=z)
+    ax.plot([x, x], [y, y - trail], color=fc, lw=1.3 * s, solid_capstyle="round", zorder=z)
+    for d in (-0.07, 0.0, 0.07):
+        ax.plot([x, x + d * s], [y + lead, y + lead + 0.1 * s], color=fc, lw=1.2 * s, zorder=z)
+    ax.add_patch(Ellipse((x, y), 0.17 * s, 0.34 * s, fc=fc, ec=INK, lw=0.6, zorder=z + 1))
+
+
+def neuronal_migration():
+    fig = plt.figure(figsize=(14, 11.8))
+    top, bottom = fig.subfigures(2, 1, height_ratios=[0.66, 1.0], hspace=0.0)
+    top.suptitle("Where neurogenesis happens: in the wall of the hollow tube, at its front end", fontsize=12, x=0.01, y=0.985,
+                 ha="left", va="top", weight="bold")
+    top.subplots_adjust(top=0.8, bottom=0.03, left=0.01, right=0.99, wspace=0.05)
+    axs = top.subplots(1, 3, gridspec_kw=dict(width_ratios=[0.95, 0.75, 1.6]))
+    for ax in axs:
+        blank_axes(ax)
+
+    # ---- side view of the head, with the cutting plane ----
+    ax = axs[0]
+    ax.set_title("Side view of the fetal head:\ncut the forebrain crosswise here", fontsize=10.5)
+    ax.add_patch(Circle((0, 0.15), 1.12, fc="#f9e6e2", ec=BLUE, lw=2, zorder=1))
+    ax.add_patch(Rectangle((-0.15, -1.45), 0.8, 0.75, fc="#f9e6e2", ec="none", zorder=1.5))
+    ax.plot([-0.15, -0.15], [-1.45, -0.94], color=BLUE, lw=2, zorder=2)
+    ax.plot([0.65, 0.65], [-1.45, -0.74], color=BLUE, lw=2, zorder=2)
+    ax.add_patch(Ellipse((-1.12, -0.12), 0.24, 0.26, fc="#f9e6e2", ec=BLUE, lw=2, zorder=0.5))  # nose
+    ax.plot([0.42, 0.42], [-1.45, -0.3], color=PURPLE, lw=7, zorder=2, solid_capstyle="butt")  # cord, brainstem
+    ax.add_patch(Ellipse((0.66, -0.3), 0.42, 0.34, fc="#b7a2d0", ec=INK, lw=0.7, zorder=3))
+    ax.add_patch(Ellipse((0.02, 0.35), 1.7, 1.2, fc=PURPLE, ec=INK, lw=0.8, alpha=0.9, zorder=3))
+    ax.text(0.27, 0.35, "forebrain", color="white", fontsize=9.5, ha="center", va="center", zorder=5)
+    ax.plot([-0.25, -0.25], [-0.55, 1.5], color=INK, lw=1.8, ls="--", zorder=6)
+    ax.text(-1.32, -0.12, "face", fontsize=9, ha="right", va="center")
+    _label(ax, "spinal cord", (0.45, -1.25), (0.85, -1.25), fs=9)
+    ax.set_xlim(-1.75, 1.6)
+    ax.set_ylim(-1.5, 1.55)
+
+    # ---- the early tube ----
+    ax = axs[1]
+    ax.set_title("The cut face, early:\na thin-walled tube", fontsize=10.5)
+    ax.add_patch(Ellipse((0, 0.1), 1.3, 1.6, fc=WALL, ec=INK, lw=1, zorder=2))
+    ax.add_patch(Ellipse((0, 0.1), 0.86, 1.16, fc=FLUID, ec=RED, lw=2, zorder=3))
+    ax.text(0, 0.1, "fluid", fontsize=9, ha="center", va="center", zorder=5)
+    ax.text(0, -1.15, "stem cells line\nthe hollow (red line)", fontsize=9, ha="center", va="center", color=RED)
+    ax.annotate("", xy=(1.3, 0.1), xytext=(0.85, 0.1), arrowprops=dict(arrowstyle="-|>", color=INK, lw=2))
+    ax.set_xlim(-1.0, 1.4)
+    ax.set_ylim(-1.5, 1.55)
+
+    # ---- coronal section of the forebrain ----
+    ax = axs[2]
+    ax.set_title("The same cut, around week 15: the tube has ballooned into two hemispheres.\n"
+                 "The hollow is still there (the ventricles), and the wall has thickened", fontsize=10.5)
+    ax.add_patch(Ellipse((0, -0.55), 1.0, 1.25, fc=WALL, ec=INK, lw=1, zorder=1))
+    t = np.linspace(0, 2 * np.pi, 300)
+    for s in (-1, 1):
+        cx, cy = s * 0.98, 0.15
+        ax.add_patch(Ellipse((cx, cy), 1.9, 2.3, fc=WALL, ec=INK, lw=1, zorder=2))
+        vx, vy = cx + s * 0.0 + 0.5 * np.cos(t), cy + 0.12 + 0.66 * np.sin(t)
+        ax.fill(vx, vy, fc=FLUID, ec=RED, lw=2, zorder=3)
+        for a in np.radians(np.arange(-10, 191, 13)):
+            aa = a if s > 0 else np.pi - a
+            ax.plot([cx + 0.52 * np.cos(aa), cx + 0.94 * np.cos(aa)],
+                    [cy + 0.12 + 0.68 * np.sin(aa), cy + 1.13 * np.sin(aa)], color=GLIA, lw=0.9, zorder=2.5)
+        # ganglionic eminence: a bulge from the floor into the ventricle
+        ax.add_patch(Ellipse((cx + s * 0.2, cy - 0.47), 0.72, 0.56, fc="#f3c6a5", ec=ORANGE, lw=1.2, zorder=4))
+        ax.annotate("", xy=(cx + s * 0.62, cy + 0.72), xytext=(cx + s * 0.5, cy - 0.45), zorder=7,
+                    arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=2.4,
+                                    connectionstyle=f"arc3,rad={0.32 * s}"))
+    ax.plot([0, 0], [-0.95, -0.35], color=RED, lw=2.5, zorder=3)
+    zx0, zx1, zy0, zy1 = 0.8, 1.16, 0.84, 1.36
+    ax.add_patch(Rectangle((zx0, zy0), zx1 - zx0, zy1 - zy0, fc="none", ec=INK, lw=2, zorder=8))
+    ax.text(-0.98, 0.4, "ventricle\n(fluid)", fontsize=9, ha="center", va="center", zorder=8)
+    _label(ax, "close-up below", (zx1, 1.25), (1.75, 1.35), fs=9.5)
+    _label(ax, "radial glia fibers\nspan the wall", (1.79, 0.62), (2.15, 0.85), fs=9)
+    _label(ax, "interneurons migrate\nsideways into the cortex", (1.79, -0.1), (2.15, 0.1), fs=9)
+    _label(ax, "ganglionic eminence:\nwhere interneurons are born", (1.4, -0.4), (2.15, -0.65), fs=9)
+    _label(ax, "outer surface of\nthe brain (pia)", (-1.75, 0.8), (-2.15, 1.1), fs=9, ha="right")
+    _label(ax, "wall: the future\ncortex", (-1.72, 0.25), (-2.15, 0.25), fs=9, ha="right")
+    _label(ax, "stem cells line the\nventricle (red line)", (-1.46, 0.05), (-2.15, -0.5), fs=9, ha="right")
+    ax.set_xlim(-3.25, 3.6)
+    ax.set_ylim(-1.3, 1.55)
+
+    # ---- bottom row -----------------------------------------------------------------------------------------
+    bottom.suptitle("The climb: from the ventricle, up the fibers, towards the outer surface", fontsize=12, x=0.01,
+                    y=0.985, ha="left", va="top", weight="bold")
+    bottom.subplots_adjust(top=0.9, bottom=0.02, left=0.01, right=0.99, wspace=0.04)
+    axs = bottom.subplots(1, 2, gridspec_kw=dict(width_ratios=[1.55, 1.0]))
+    for ax in axs:
+        blank_axes(ax)
+    ax = axs[0]
+    ax.set_title("Close-up of the wall (the box above)", fontsize=10.5)
+    W = 4.6
+    zones = [(-0.55, 0.0, FLUID, "ventricle (fluid)"),
+             (0.0, 0.8, "#f2c9c6", "ventricular zone:\nstem cells divide here"),
+             (0.8, 1.35, "#f7dedb", "subventricular zone:\nmore divisions"),
+             (1.35, 3.35, "#f4f1f8", "intermediate zone:\nthe climb (later,\nwhite matter)"),
+             (3.35, 4.75, WALL, "cortical plate:\nthe future gray matter,\nwhere neurons stop"),
+             (4.75, 5.15, "#efeaf5", "marginal zone")]
+    for y0, y1, c, name in zones:
+        ax.add_patch(Rectangle((0, y0), W, y1 - y0, fc=c, ec="none", zorder=0))
+        ax.text(-0.12, (y0 + y1) / 2, name, fontsize=9, ha="right", va="center")
+    ax.plot([0, W], [5.15, 5.15], color=INK, lw=2.5)
+    ax.plot([0, W], [0, 0], color=RED, lw=2.5)
+    ax.text(W / 2, 5.27, "outer surface of the brain (pia)", fontsize=9, ha="center", va="bottom")
+    fibres = [0.55, 1.45, 2.35, 3.25, 4.15]
+    rng = np.random.default_rng(5)
+    for x in np.arange(0.16, W, 0.225):       # settled neurons, in rows
+        for y in (3.58, 3.86, 4.14):
+            xx = x + (0.11 if y == 3.86 else 0)
+            if xx < W - 0.1 and min(abs(xx - f) for f in fibres) > 0.1:
+                ax.add_patch(Ellipse((xx, y + rng.uniform(-0.02, 0.02)), 0.14, 0.2, fc="#b7a2d0", ec=INK, lw=0.4,
+                                     zorder=3))
+    for x in fibres:
+        ax.plot([x, x], [0, 5.13], color=GLIA, lw=2, zorder=2)
+        ax.plot([x - 0.12, x, x + 0.12], [5.12, 4.98, 5.12], color=GLIA, lw=2, zorder=2)
+        ax.plot([x - 0.08, x + 0.08], [0.03, 0.03], color=GLIA, lw=4, zorder=2)
+        ax.add_patch(Ellipse((x, 0.36), 0.26, 0.42, fc=GLIA, ec=INK, lw=0.6, zorder=4))
+    off = 0.11
+    _cell(ax, fibres[0] + 0.24, 0.62, 0.12, PURPLE, z=6)                      # 1 born
+    _climber(ax, fibres[1] + off, 1.75, 0.5)                                  # 2 climbing
+    _climber(ax, fibres[2] + off, 2.65, 0.5)
+    _climber(ax, fibres[3] + off, 3.8, 0.5)                                   # 3 passing older neurons
+    x4 = fibres[4] + off                                                      # 4 translocation
+    ax.plot([x4, x4], [4.45, 5.0], color=PURPLE, lw=2.6, zorder=6)
+    for d in (-0.13, 0.0, 0.13):
+        ax.plot([x4, x4 + d], [5.0, 5.12], color=PURPLE, lw=1.6, zorder=6)
+    ax.plot([x4, x4], [4.45, 4.1], color=PURPLE, lw=1.3, zorder=6)
+    ax.add_patch(Ellipse((x4, 4.45), 0.17, 0.34, fc=PURPLE, ec=INK, lw=0.6, zorder=7))
+    for x, y in ((fibres[1] + 0.33, 1.6), (fibres[2] + 0.33, 2.5)):
+        ax.annotate("", xy=(x, y + 0.65), xytext=(x, y), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.6),
+                    zorder=6)
+    ax.plot([0.28, 0.62], [1.62, 1.62], color=ORANGE, lw=2.6, zorder=6)       # interneuron, moving sideways
+    ax.add_patch(Ellipse((0.28, 1.62), 0.34, 0.17, fc=ORANGE, ec=INK, lw=0.6, zorder=7))
+    ax.annotate("", xy=(1.0, 1.62), xytext=(0.66, 1.62), arrowprops=dict(arrowstyle="-|>", color=ORANGE, lw=1.6),
+                zorder=6)
+    num = dict(fontsize=9, ha="center", va="center", zorder=12,
+               bbox=dict(boxstyle="circle,pad=0.18", fc="white", ec=INK, lw=0.8))
+    ax.text(fibres[0] + 0.52, 0.62, "1", **num)
+    ax.text(fibres[1] - 0.24, 1.85, "2", **num)
+    ax.text(fibres[3] - 0.24, 4.42, "3", **num)
+    ax.text(fibres[4] - 0.24, 4.5, "4", **num)
+    ax.text(0.28, 1.98, "5", **num)
+    notes = [(0.55, "1", "A neuron is born when a radial\nglial cell divides"),
+             (1.62, "5", "An interneuron arrives sideways,\nfrom the ganglionic eminence"),
+             (2.45, "2", "It climbs the fiber: leading\nprocess first, then the nucleus"),
+             (3.75, "3", "It squeezes past the neurons\nthat arrived before it"),
+             (4.62, "4", "Near the top, it anchors its tip and\npulls itself up (somal translocation)")]
+    for y, n, txt in notes:
+        ax.text(W + 0.25, y, n, **num)
+        ax.text(W + 0.45, y, txt, fontsize=9, va="center")
+    ax.text(W + 0.25, -0.3, "Grey: radial glia. Each is one cell:\nbody at the bottom, one long\nfiber up to the surface",
+            fontsize=9, va="center", color=GLIA)
+    ax.set_xlim(-1.75, 7.2)
+    ax.set_ylim(-0.6, 5.5)
+
+    # ---- inside-out ----
+    ax = axs[1]
+    ax.set_title("The result: the cortex is built inside-out", fontsize=10.5)
+    shades = ["#3f2a63", "#7b5ea7", "#c3b0dc"]
+    names = ["first-born", "later", "last-born"]
+    for k in range(3):
+        x0 = k * 1.45
+        ax.add_patch(Rectangle((x0, 0), 1.1, 0.5, fc="#f2c9c6", ec="none", zorder=0))
+        ax.add_patch(Rectangle((x0, 0.5), 1.1, 1.5, fc="#f4f1f8", ec="none", zorder=0))
+        h = 0.75 * (k + 1)
+        ax.add_patch(Rectangle((x0, 2.0), 1.1, h + 0.3, fc=WALL, ec="none", zorder=0))
+        ax.plot([x0, x0 + 1.1], [0, 0], color=RED, lw=2.5)
+        ax.plot([x0, x0 + 1.1], [2.3 + h, 2.3 + h], color=INK, lw=2.5)
+        ax.plot([x0 + 0.55] * 2, [0, 2.3 + h], color=GLIA, lw=2, zorder=1)
+        ax.add_patch(Ellipse((x0 + 0.55, 0.25), 0.2, 0.32, fc=GLIA, ec=INK, lw=0.6, zorder=4))
+        for j in range(k + 1):
+            for r in range(2):
+                for px in (0.14, 0.36, 0.76, 0.98):
+                    ax.add_patch(Ellipse((x0 + px, 2.2 + 0.75 * j + 0.34 * r), 0.16, 0.24, fc=shades[j], ec=INK,
+                                         lw=0.5, zorder=3))
+        _climber(ax, x0 + 0.64, 1.1, 0.35, trail=0.25, fc=shades[k], s=0.95)
+        ax.annotate("", xy=(x0 + 0.85, 1.75), xytext=(x0 + 0.85, 0.85),
+                    arrowprops=dict(arrowstyle="-|>", color=shades[k], lw=1.8))
+        ax.text(x0 + 0.55, -0.2, ["early", "middle", "late"][k], fontsize=10, ha="center", va="top")
+    for j in range(3):
+        ax.text(4.12, 2.37 + 0.75 * j, f"{names[j]}:\n" + ["deep layers", "middle layers", "upper layers"][j],
+                fontsize=9, va="center", color=INK)
+    ax.text(2.0, -0.62, "Each new wave climbs past the earlier ones and stops just under\n"
+            "the surface, so the newest neurons always end up outermost.", fontsize=9, ha="center", va="top")
+    ax.set_xlim(-0.2, 5.3)
+    ax.set_ylim(-1.2, 5.0)
+    save(fig, "neuronal-migration.svg")
+
+
+def neuron_motility():
+    actin, mtub, centro = RED, "#1f7a6d", YELLOW
+    fig, ax = plt.subplots(figsize=(14, 8.6))
+    blank_axes(ax)
+    n0, n1 = 2.1, 3.1                         # height of the nucleus before and after one cycle
+    tip0, tip1, tail0, tail1 = 3.9, 5.0, 0.7, 1.7
+    dx = 4.7
+    # (nucleus, centrosome, tip, tail)
+    steps = [(n0, 2.75, tip1, tail0), (n1, 3.95, tip1, tail0), (n1, 3.75, tip1, tail1)]
+    titles = ["1. Reach", "2. Move the nucleus (nucleokinesis)", "3. Let go behind"]
+    texts = ["The leading process extends. The growth\ncone at its tip explores and picks a direction.\n"
+             "The nucleus stays where it is.",
+             "The centrosome moves up first. Microtubules\npull the nucleus up after it, while actin and\n"
+             "myosin squeeze from behind.",
+             "The trailing process retracts. The whole\ncell has now moved up one step, and\nthe cycle repeats."]
+
+    def outline(cx, nuc, tip, tail, swell=None):
+        y = np.linspace(tail, tip, 300)
+        w = 0.09 + 0.33 * np.exp(-((y - nuc) / 0.42) ** 2)
+        w += 0.06 * np.clip((y - nuc) / (tip - nuc), 0, 1)
+        if swell is not None:
+            w += 0.1 * np.exp(-((y - swell) / 0.25) ** 2)
+        w *= np.clip((y - tail) / 0.35, 0.12, 1)
+        w += 0.24 * np.exp(-((y - tip) / 0.17) ** 2)          # growth cone
+        return np.r_[cx - w, (cx + w)[::-1]], np.r_[y, y[::-1]]
+
+    for y, t in ((n0, "nucleus\nstarts here"), (n1, "nucleus\nends here")):
+        ax.plot([-0.75, 2 * dx + 0.9], [y, y], color=GREY, lw=1, ls=(0, (4, 4)), zorder=0)
+        ax.text(-0.85, y, t, fontsize=9, ha="right", va="center", color=GREY)
+
+    for k, ((nuc, cen, tip, tail), title, text) in enumerate(zip(steps, titles, texts)):
+        cx = k * dx
+        ax.text(cx + 0.45, 6.35, title, fontsize=12, weight="bold", ha="center")
+        ax.text(cx + 0.45, -0.1, text, fontsize=10, ha="center", va="top")
+        ax.add_patch(Rectangle((cx - 0.62, 0.2), 0.16, 5.8, fc=GLIA, ec=INK, lw=0.6, zorder=1))   # glial fibre
+        ox, oy = outline(cx, nuc, tip, tail, swell=cen if k == 1 else None)
+        ax.fill(ox, oy, fc="#cdbbe4", ec=PURPLE, lw=1.8, zorder=3)
+        # growth cone: actin-filled fingers
+        for a in np.radians([35, 62, 90, 118, 145]):
+            ax.plot([cx + 0.16 * np.cos(a), cx + 0.5 * np.cos(a)],
+                    [tip - 0.03 + 0.05 * np.sin(a), tip - 0.03 + 0.42 * np.sin(a)],
+                    color=actin, lw=2.4, solid_capstyle="round", zorder=4)
+        # microtubules: along the leading process, and a cage round the nucleus
+        for d in (-0.05, 0.05):
+            ax.plot([cx + d, cx + d], [cen, tip - 0.2], color=mtub, lw=1.6, zorder=4)
+        for r in (0.29, 0.2):
+            for s in (-1, 1):
+                t = np.linspace(0, 1, 60)
+                yy = cen + (nuc - 0.2 - cen) * t
+                ax.plot(cx + s * r * np.sin(np.pi / 2 * np.clip(1.25 * t, 0, 1)), yy, color=mtub, lw=1.6,
+                        zorder=6 if r < 0.25 else 4)
+        ax.add_patch(Ellipse((cx, nuc), 0.5, 0.72, fc="#5a3f86", ec=INK, lw=0.8, zorder=5))
+        ax.add_patch(Circle((cx, cen), 0.085, fc=centro, ec=INK, lw=0.9, zorder=8))
+
+    big = dict(arrowstyle="-|>,head_width=0.35,head_length=0.7", color=INK, lw=2.6)
+    # step 1: old tip as a ghost
+    ax.plot([-0.16, -0.16, 0.16, 0.16], [tip0 - 0.25, tip0, tip0, tip0 - 0.25], color=INK, lw=1.2, ls=":", zorder=7)
+    ax.annotate("", xy=(0.75, tip1), xytext=(0.75, tip0), arrowprops=big, zorder=9)
+    _label(ax, "growth cone", (0.3, tip1 + 0.2), (0.85, 5.55), fs=9.5)
+    _label(ax, "tip was here", (0.17, tip0 - 0.1), (1.0, tip0 - 0.2), fs=9.5)
+    _label(ax, "leading process", (0.13, 3.3), (1.0, 3.38), fs=9.5)
+    _label(ax, "centrosome", (0.08, 2.75), (1.0, 2.75), fs=9.5)
+    _label(ax, "nucleus", (0.25, n0 - 0.12), (1.0, 1.8), fs=9.5)
+    _label(ax, "trailing process", (0.08, 1.0), (1.0, 1.0), fs=9.5)
+    ax.text(-0.72, 0.75, "radial glia\nfiber", fontsize=9.5, ha="right", va="center", color=GLIA)
+    # step 2
+    c = dx
+    ax.add_patch(Ellipse((c, n0), 0.5, 0.72, fc="none", ec=INK, lw=1.2, ls=":", zorder=7))
+    ax.annotate("", xy=(c + 0.75, n1 + 0.1), xytext=(c + 0.75, n0 - 0.1), arrowprops=big, zorder=9)
+    _label(ax, "centrosome\nleads", (c + 0.08, 3.95), (c + 1.0, 4.3), fs=9.5)
+    _label(ax, "microtubule cage\npulls the nucleus", (c + 0.27, 3.3), (c + 1.0, 3.55), fs=9.5)
+    _label(ax, "nucleus was\nhere", (c + 0.25, n0 - 0.1), (c + 1.0, 1.75), fs=9.5)
+    for yy, w in ((2.6, 0.24), (2.48, 0.19)):
+        ax.add_patch(matplotlib.patches.Arc((c, yy + 0.1), 2 * w, 0.3, theta1=180, theta2=360, color=actin, lw=3,
+                                            zorder=7))
+    for s in (-1, 1):
+        ax.annotate("", xy=(c + s * 0.18, 2.5), xytext=(c + s * 0.43, 2.32),
+                    arrowprops=dict(arrowstyle="-|>", color=actin, lw=1.6), zorder=9)
+    _label(ax, "actin and myosin\nsqueeze from behind", (c + 0.2, 2.6), (c + 1.0, 2.6), fs=9.5)
+    # step 3
+    c = 2 * dx
+    gy = np.linspace(tail0, tail1 + 0.25, 40)
+    for s in (-1, 1):
+        ax.plot(c + s * 0.09 * np.clip((gy - tail0) / 0.35, 0.12, 1), gy, color=INK, lw=1.2, ls=":", zorder=2)
+    ax.annotate("", xy=(c + 0.45, tail1 + 0.15), xytext=(c + 0.45, tail0), arrowprops=big, zorder=9)
+    _label(ax, "trailing process\nwas here", (c + 0.1, 1.05), (c + 0.8, 1.05), fs=9.5)
+    _label(ax, "nucleus has moved\none step up", (c + 0.25, n1), (c + 0.8, 3.45), fs=9.5)
+    ax.text(-0.72, 5.75, "outer surface of\nthe brain is this way ↑", fontsize=9.5, ha="right", va="center", color=GREY)
+    ax.text(-0.72, 0.2, "ventricle is\nthis way ↓", fontsize=9.5, ha="right", va="center", color=GREY)
+    handles = [plt.Line2D([], [], color=actin, lw=3, label="actin (with myosin, behind the nucleus)"),
+               plt.Line2D([], [], color=mtub, lw=3, label="microtubules (with dynein, Lis1 and Ndel1)"),
+               plt.Line2D([], [], color=centro, marker="o", mec=INK, lw=0, ms=9, label="centrosome"),
+               plt.Line2D([], [], color=INK, ls=":", lw=1.4, label="where it was before this step")]
+    ax.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.03), ncol=4, frameon=False, fontsize=10)
+    ax.set_xlim(-2.9, 2 * dx + 2.7)
+    ax.set_ylim(-1.35, 6.7)
+    save(fig, "neuron-motility.svg")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -554,10 +1226,13 @@ def a_not_b():
 if __name__ == "__main__":
     french_flag()
     turing_gif()
+    zygote_to_embryo()
     germ_layers()
     neural_induction()
     neurulation()
     neural_tube_patterning()
+    neuronal_migration()
+    neuron_motility()
     landscape_pitchfork()
     hkb()
     population_field()
