@@ -715,7 +715,7 @@ def neuronal_migration():
 
     # ---- coronal section of the forebrain ----
     ax = axs[2]
-    ax.set_title("The same cut, around week 15: the tube has ballooned into two hemispheres.\n"
+    ax.set_title("The same cut, around week 13 after fertilization: the tube has ballooned into two hemispheres.\n"
                  "The hollow is still there (the ventricles), and the wall has thickened", fontsize=10.5)
     ax.add_patch(Ellipse((0, -0.55), 1.0, 1.25, fc=WALL, ec=INK, lw=1, zorder=1))
     t = np.linspace(0, 2 * np.pi, 300)
@@ -956,6 +956,171 @@ def neuron_motility():
 # ---------------------------------------------------------------------------------------------
 # Part 3
 # ---------------------------------------------------------------------------------------------
+
+SYN = ORANGE           # synapses
+TARGET = "#9aa3ad"     # neurons that receive the connections
+
+
+def _curve(ax, p0, p1, bend=0.0, ghost=False, color=PURPLE, lw=1.8, z=4):
+    """A gently bent process from p0 to p1. Ghosts (retracted processes) are dotted grey."""
+    t = np.linspace(0, 1, 60)
+    p0, p1 = np.asarray(p0, float), np.asarray(p1, float)
+    d = p1 - p0
+    nrm = np.array([-d[1], d[0]]) / (np.hypot(*d) + 1e-9)
+    pts = p0[None] + t[:, None] * d[None] + bend * np.sin(np.pi * t)[:, None] * nrm[None]
+    if ghost:
+        ax.plot(pts[:, 0], pts[:, 1], color=GREY, lw=1.1, ls=(0, (1.5, 2)), zorder=z - 1)
+    else:
+        ax.plot(pts[:, 0], pts[:, 1], color=color, lw=lw, solid_capstyle="round", zorder=z)
+
+
+def _syn(ax, x, y, r=0.085):
+    ax.add_patch(Circle((x, y), r, fc=SYN, ec=INK, lw=0.6, zorder=8))
+
+
+def _pyramid(ax, x, y, fc, s=0.22):
+    ax.add_patch(plt.Polygon([(x - s, y - s * 0.8), (x + s, y - s * 0.8), (x, y + s * 1.1)],
+                             fc=fc, ec=INK, lw=0.6, zorder=7))
+
+
+def synapse_pruning():
+    fig, ax = plt.subplots(figsize=(15, 12.4))
+    blank_axes(ax)
+    ax.set_xlim(-0.4, 16.4)
+    ax.set_ylim(-1.3, 12.6)
+    arrow = dict(arrowstyle="-|>", color=INK, lw=1.6, mutation_scale=16)
+
+    def title(x, y, t):
+        ax.text(x, y, t, fontsize=12.5, weight="bold", ha="left", va="bottom")
+
+    def state(x, y, t):
+        ax.text(x, y, t, fontsize=10.5, ha="center", va="top", color="#555555", style="italic")
+
+    # ---- The parts ----------------------------------------------------------------------
+    title(-0.3, 12.0, "The parts")
+    sx, sy = 0.9, 9.5
+    for a, L in ((130, 0.75), (165, 0.8), (200, 0.75), (235, 0.6), (100, 0.55)):
+        a = np.radians(a)
+        ex, ey = sx + L * np.cos(a), sy + L * np.sin(a)
+        ax.plot([sx, ex], [sy, ey], color=PURPLE, lw=1.6, zorder=4)
+        for f in (-25, 25):
+            b = a + np.radians(f)
+            ax.plot([ex, ex + 0.22 * np.cos(b)], [ey, ey + 0.22 * np.sin(b)], color=PURPLE, lw=1.1, zorder=4)
+    _cell(ax, sx, sy, 0.3, PURPLE, z=6)
+    bp = (3.0, sy)
+    ax.plot([sx + 0.3, bp[0]], [sy, sy], color=PURPLE, lw=2.4, zorder=4)
+    tx, ty = 4.75, 9.5
+    tips = [(3.95, 10.3), (4.05, 9.5), (3.95, 8.7)]
+    for (ex, ey), bend in zip(tips, (0.12, 0.0, -0.12)):
+        _curve(ax, bp, (ex, ey), bend)
+        ax.plot([ex + 0.06, tx], [ey, ty], color=TARGET, lw=1.6, zorder=3)
+        _syn(ax, ex, ey)
+    _cell(ax, tx, ty, 0.24, TARGET, z=6)
+    _label(ax, "cell body", (sx, sy - 0.3), (0.2, 7.85), fs=9.5)
+    _label(ax, "dendrites: receive\nconnections", (sx - 0.55, sy + 0.55), (-0.3, 11.35), fs=9.5)
+    _label(ax, "axon: sends\nsignals out", (2.0, sy), (1.6, 11.35), fs=9.5)
+    _label(ax, "axon branches", (3.5, 9.9), (3.0, 11.35), fs=9.5)
+    _label(ax, "synapse: where a branch\ntouches another neuron and\nthe signal crosses to it", (3.95, 8.7),
+           (2.0, 7.6), fs=9.5)
+    _label(ax, "another neuron", (tx + 0.2, ty - 0.12), (4.3, 8.25), fs=9.5)
+
+    # ---- A. branches --------------------------------------------------------------------
+    title(6.0, 12.0, "A. An axon sprouts many branches; the ones that make synapses stay")
+
+    def branches(x0, after):
+        ax.add_patch(FancyBboxPatch((x0 + 1.85, 7.6), 2.75, 3.6, boxstyle="round,pad=0,rounding_size=0.15",
+                                    fc="#eef0f2", ec="none", zorder=0))
+        ax.text(x0 + 3.22, 11.05, "target area", fontsize=9, ha="center", va="top", color=GREY)
+        bp = (x0 + 1.45, 9.35)
+        ax.plot([x0, bp[0]], [9.35, 9.35], color=PURPLE, lw=2.4, zorder=4)
+        n1, n2 = (x0 + 4.1, 10.25), (x0 + 4.1, 8.3)
+        ends = [((x0 + 3.45, 10.45), True, n1, 0.15), ((x0 + 2.55, 10.75), False, None, 0.2),
+                ((x0 + 2.4, 9.75), False, None, 0.05), ((x0 + 3.35, 9.05), True, n2, -0.05),
+                ((x0 + 3.45, 8.0), True, n2, -0.15), ((x0 + 2.55, 7.95), False, None, -0.15),
+                ((x0 + 3.0, 9.65), False, None, 0.0)]
+        for n in (n1, n2):
+            _cell(ax, *n, 0.24, TARGET, z=6)
+        for (e, syn, n, bend) in ends:
+            if n is not None:
+                ax.plot([e[0] + 0.05, n[0]], [e[1], n[1]], color=TARGET, lw=1.6, zorder=3)
+            _curve(ax, bp, e, bend, ghost=after and not syn)
+            if syn:
+                _syn(ax, *e)
+
+    branches(6.2, False)
+    branches(11.3, True)
+    ax.annotate("", xy=(11.15, 9.35), xytext=(10.45, 9.35), arrowprops=arrow)
+    state(8.6, 7.45, "before: many branches,\nonly some make synapses")
+    state(13.7, 7.45, "after: branches without synapses\nhave retracted (dotted)")
+
+    # ---- B. muscle ----------------------------------------------------------------------
+    title(-0.3, 6.25, "B. Each muscle fiber ends up with one motor neuron")
+    colA, colB = PURPLE, TEAL
+
+    def muscle(x0, after):
+        fibers = (x0 + 1.0, x0 + 2.3)
+        for k, fx in enumerate(fibers):
+            ax.add_patch(FancyBboxPatch((fx - 0.22, 0.2), 0.44, 2.9, boxstyle="round,pad=0,rounding_size=0.2",
+                                        fc="#f3cfcb", ec=RED, lw=1.2, zorder=2))
+        somas = ((x0 + 0.35, 5.0, colA), (x0 + 2.95, 5.0, colB))
+        for i, (nx, ny, c) in enumerate(somas):
+            _cell(ax, nx, ny, 0.27, c, z=6)
+            bp = (nx, 4.05)
+            ax.plot([nx, nx], [ny - 0.27, bp[1]], color=c, lw=2.4, zorder=4)
+            for j, fx in enumerate(fibers):
+                end = (fx + (-0.09 if i == 0 else 0.09), 2.75)
+                keep = (i == j) or not after
+                _curve(ax, bp, end, 0.12 if i == 0 else -0.12, ghost=not keep, color=c, lw=2.0)
+                if keep:
+                    _syn(ax, *end, r=0.08)
+
+    muscle(0.0, False)
+    muscle(4.3, True)
+    ax.annotate("", xy=(4.35, 3.4), xytext=(3.55, 3.4), arrowprops=arrow)
+    for nx, k in ((0.35, 1), (2.95, 2)):
+        ax.text(nx, 5.35, f"motor\nneuron {k}", fontsize=9.5, ha="center", va="bottom")
+    _label(ax, "muscle fiber", (1.0, 1.0), (-0.35, 0.3), fs=9.5, ha="right")
+    _label(ax, "synapses", (2.39, 2.75), (3.15, 2.2), fs=9.5)
+    state(1.65, -0.05, "before: each fiber\nhas synapses from both")
+    state(5.95, -0.05, "after: each fiber has one;\neach neuron still has a fiber")
+
+    # ---- C. whole branches --------------------------------------------------------------
+    title(8.3, 6.25, "C. Deep-layer cortical neurons prune whole branches")
+    vis, mot = BLUE, PURPLE
+
+    def pathways(x0, after):
+        ax.add_patch(FancyBboxPatch((x0, 4.8), 3.1, 0.75, boxstyle="round,pad=0,rounding_size=0.12",
+                                    fc=WALL, ec="none", zorder=1))
+        ax.text(x0 + 0.75, 5.62, "visual cortex", fontsize=9, ha="center", va="bottom")
+        ax.text(x0 + 2.35, 5.62, "motor cortex", fontsize=9, ha="center", va="bottom")
+        ax.add_patch(FancyBboxPatch((x0 + 0.0, 2.35), 1.0, 0.65, boxstyle="round,pad=0,rounding_size=0.1",
+                                    fc="#e9e9e9", ec=GREY, lw=0.8, zorder=1))
+        ax.text(x0 + 0.5, 2.67, "midbrain\n(visual)", fontsize=8.5, ha="center", va="center")
+        ax.add_patch(FancyBboxPatch((x0 + 1.75, 0.25), 1.25, 0.65, boxstyle="round,pad=0,rounding_size=0.1",
+                                    fc="#e9e9e9", ec=GREY, lw=0.8, zorder=1))
+        ax.text(x0 + 2.37, 0.57, "spinal cord", fontsize=8.5, ha="center", va="center")
+        for nx, c, keep_mid in ((x0 + 0.75, vis, True), (x0 + 2.35, mot, False)):
+            _pyramid(ax, nx, 5.15, c)
+            bp = (nx, 4.0)
+            ax.plot([nx, nx], [4.97, bp[1]], color=c, lw=2.4, zorder=4)
+            mid_end = (x0 + (0.35 if c == vis else 0.7), 3.0)
+            sp_end = (x0 + (2.1 if c == vis else 2.6), 0.9)
+            _curve(ax, bp, mid_end, 0.1, ghost=after and not keep_mid, color=c, lw=2.0)
+            _curve(ax, bp, sp_end, -0.1, ghost=after and keep_mid, color=c, lw=2.0)
+
+    pathways(8.6, False)
+    pathways(12.9, True)
+    ax.annotate("", xy=(12.75, 3.4), xytext=(11.95, 3.4), arrowprops=arrow)
+    state(10.15, -0.05, "before: neurons in both areas\nsend branches to both targets")
+    state(14.45, -0.05, "after: each keeps the branch\nthat suits its area")
+
+    # legend
+    ax.plot([0.0, 0.5], [-1.15, -1.15], color=GREY, lw=1.1, ls=(0, (1.5, 2)))
+    ax.text(0.6, -1.15, "retracted (where a branch was before)", fontsize=9.5, va="center")
+    _syn(ax, 5.0, -1.15)
+    ax.text(5.2, -1.15, "synapse", fontsize=9.5, va="center")
+    save(fig, "synapse-pruning.svg")
+
 
 def landscape_pitchfork():
     x = np.linspace(-1.9, 1.9, 400)
@@ -1233,6 +1398,7 @@ if __name__ == "__main__":
     neural_tube_patterning()
     neuronal_migration()
     neuron_motility()
+    synapse_pruning()
     landscape_pitchfork()
     hkb()
     population_field()
