@@ -121,10 +121,12 @@ As part of a research proposal, or as part of research work, feel free to add to
 8. [Hill model of muscle contraction](https://en.wikipedia.org/wiki/Hill%27s_muscle_model)
 9. Lee and Terzopoulos (2006), *Heads Up! Biomechanical Modeling and Neuromuscular Control of the Neck*, ACM Transactions on Graphics (SIGGRAPH 2006). DOI [10.1145/1141911.1142013](https://doi.org/10.1145/1141911.1142013) (`lee-neck`)
 10. Newman et al. (2016), *A Model of Human Orientation and Self-Motion Perception during Body Acceleration: The Orientation Modeling System*, USAARL Report No. 2016-22, U.S. Army Aeromedical Research Laboratory. Approved for public release; no DOI. [DTIC AD1031414](https://apps.dtic.mil/sti/tr/pdf/AD1031414.pdf) (`newman-orientation`)
+11. Barlow (2009), *Central pattern generation involved in oral and respiratory control for feeding in the term infant*, Current Opinion in Otolaryngology & Head and Neck Surgery. DOI [10.1097/MOO.0b013e32832b312a](https://doi.org/10.1097/MOO.0b013e32832b312a) (`barlow-cpg`)
 
 ### Overview papers
 
 1. Hadders-Algra (2018), *Early human motor development: From variation to the ability to vary and adapt*, Neuroscience & Biobehavioral Reviews. DOI [10.1016/j.neubiorev.2018.05.009](https://doi.org/10.1016/j.neubiorev.2018.05.009) (`haddersalgra-early`)
 2. Hyvärinen et al. (2014), *Current Understanding of What Infants See*, Current Ophthalmology Reports. DOI [10.1007/s40135-014-0056-2](https://doi.org/10.1007/s40135-014-0056-2) (`hyvarinen-infants`)
+3. Tamilia et al. (2014), *Technological Solutions and Main Indices for the Assessment of Newborns' Nutritive Sucking: A Review*, Sensors. DOI [10.3390/s140100634](https://doi.org/10.3390/s140100634) (`tamilia-sucking`)
 
 [Research plan](./README.md)
