@@ -1388,6 +1388,203 @@ def a_not_b():
     return young, old, x
 
 
+# ---------------------------------------------------------------------------------------------
+# Part 5
+# ---------------------------------------------------------------------------------------------
+
+THEORY_FC = {"DFT": "#dbe7f5", "RSP": "#fbe3cf", "NGST": "#dcefdf", "plant": "#e9e9e9", None: "white"}
+THEORY_EC = {"DFT": BLUE, "RSP": ORANGE, "NGST": GREEN, "plant": GREY, None: INK}
+
+
+def _block(ax, cx, cy, w, h, title, sub="", theory=None, fs=10.5):
+    ax.add_patch(FancyBboxPatch((cx - w / 2, cy - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.12",
+                                fc=THEORY_FC[theory], ec=THEORY_EC[theory], lw=1.4, zorder=3))
+    if sub:
+        ax.text(cx, cy + h / 2 - 0.16, title, fontsize=fs, weight="bold", ha="center", va="top", zorder=4)
+        nt = title.count("\n") + 1
+        ax.text(cx, cy + h / 2 - 0.22 - 0.3 * nt, sub, fontsize=fs - 2, ha="center", va="top", zorder=4,
+                linespacing=1.25)
+    else:
+        ax.text(cx, cy, title, fontsize=fs, weight="bold", ha="center", va="center", zorder=4)
+
+
+def _junction(ax, cx, cy, sym, r=0.28):
+    ax.add_patch(Circle((cx, cy), r, fc="white", ec=INK, lw=1.3, zorder=3))
+    ax.text(cx, cy - 0.02, sym, fontsize=13, ha="center", va="center", zorder=4)
+
+
+def _wire(ax, pts, label=None, at=0, dx=0.0, dy=0.15, ha="center", va="bottom", dashed=False, color=INK,
+          head=True, fs=9, rot=0):
+    """A signal path through the given points, with an arrowhead on the last segment."""
+    ls = (0, (4, 3)) if dashed else "-"
+    for p, q in zip(pts[:-2], pts[1:-1]):
+        ax.plot([p[0], q[0]], [p[1], q[1]], color=color, lw=1.4, ls=ls, zorder=2, solid_capstyle="round")
+    p, q = pts[-2], pts[-1]
+    if head:
+        ax.annotate("", xy=q, xytext=p, zorder=2,
+                    arrowprops=dict(arrowstyle="-|>", color=color, lw=1.4, ls=ls, mutation_scale=13,
+                                    shrinkA=0, shrinkB=0))
+    else:
+        ax.plot([p[0], q[0]], [p[1], q[1]], color=color, lw=1.4, ls=ls, zorder=2)
+    if label:
+        a, b = pts[at], pts[at + 1]
+        ax.text((a[0] + b[0]) / 2 + dx, (a[1] + b[1]) / 2 + dy, label, fontsize=fs, ha=ha, va=va,
+                style="italic", rotation=rot, zorder=4, color="#333333")
+
+
+def _chain_diagram(L, fname, title):
+    """The synthesis as a signal chain. L holds the text of each block."""
+    fig, ax = plt.subplots(figsize=(15, 9.6))
+    blank_axes(ax)
+    ax.set_xlim(-0.2, 16.6)
+    ax.set_ylim(-0.75, 9.3)
+    # the two loops
+    ax.add_patch(FancyBboxPatch((0.0, 3.45), 16.4, 3.75, boxstyle="round,pad=0,rounding_size=0.2",
+                                fc="#f7f7f7", ec="none", zorder=0))
+    ax.add_patch(FancyBboxPatch((4.2, 0.3), 12.2, 2.95, boxstyle="round,pad=0,rounding_size=0.2",
+                                fc="#fbf6e6", ec="none", zorder=0))
+    ax.text(16.25, 7.02, "Fast loop: every movement, milliseconds to seconds", fontsize=10, ha="right", va="top",
+            color="#555555", weight="bold")
+    ax.text(4.4, 0.42, "Slow loop: summed over many movements, days to weeks", fontsize=10, ha="left",
+            va="bottom", color="#8a6d1f", weight="bold")
+    ax.text(-0.1, 9.2, title, fontsize=12.5, weight="bold", ha="left", va="top")
+
+    J1, J2, J3 = (3.2, 5.6), (14.7, 5.6), (10.6, 1.45)
+    # top inputs
+    _block(ax, 3.2, 7.95, 2.9, 0.95, *L["drive"])
+    _block(ax, 6.4, 7.95, 3.1, 0.95, *L["maturation"])
+    _wire(ax, [(3.2, 7.47), (J1[0], J1[1] + 0.28)])
+    _wire(ax, [(6.4, 7.47), (6.4, 6.45)], dashed=True)
+    # fast loop
+    _block(ax, 1.25, 5.6, 2.1, 1.25, *L["noise"], theory="NGST")
+    _junction(ax, *J1, "+")
+    _block(ax, 6.4, 5.6, 2.9, 1.7, *L["motor"], theory="DFT")
+    _block(ax, 9.95, 5.6, 2.5, 1.7, *L["plant"], theory="plant")
+    _block(ax, 12.85, 5.6, 2.3, 1.7, *L["sense"], theory="DFT")
+    _junction(ax, *J2, "Σ")
+    _block(ax, 12.85, 4.15, 2.3, 1.05, *L["pred"], theory="RSP")
+    _wire(ax, [(2.3, 5.6), (J1[0] - 0.28, 5.6)])
+    _wire(ax, [(J1[0] + 0.28, 5.6), (4.95, 5.6)])
+    _wire(ax, [(7.85, 5.6), (8.7, 5.6)], L["w_cmd"], dy=0.12)
+    _wire(ax, [(11.2, 5.6), (11.7, 5.6)], L["w_sensors"], dy=-0.12, va="top", fs=8.5)
+    _wire(ax, [(14.0, 5.6), (J2[0] - 0.28, 5.6)])
+    ax.text(J2[0] - 0.42, 5.82, "+", fontsize=11, ha="center", va="center")
+    # efference copy
+    ax.add_patch(Circle((8.25, 5.6), 0.05, fc=INK, ec=INK, zorder=4))
+    _wire(ax, [(8.25, 5.6), (8.25, 4.3), (11.7, 4.3)], "efference copy", at=1, dy=0.08)
+    _wire(ax, [(14.0, 4.4), (J2[0], 4.4), (J2[0], J2[1] - 0.28)])
+    ax.text(J2[0] + 0.22, 5.12, "−", fontsize=13, ha="center", va="center")
+    # error out, to value, and back to train the forward model
+    _wire(ax, [(J2[0] + 0.28, 5.6), (16.0, 5.6), (16.0, 1.45), (15.25, 1.45)], "prediction error e(t)",
+          at=1, dx=0.12, dy=0.0, ha="left", va="center", rot=90)
+    ax.add_patch(Circle((16.0, 3.9), 0.05, fc=INK, ec=INK, zorder=4))
+    _wire(ax, [(16.0, 3.9), (14.0, 3.9)], "trains", dy=-0.32, dashed=True)
+    # slow loop
+    _block(ax, 14.0, 1.45, 2.5, 1.2, *L["value"], theory="RSP")
+    _junction(ax, *J3, "×")
+    _block(ax, 10.6, 3.0, 2.4, 0.9, *L["elig"], theory="NGST")
+    _block(ax, 6.5, 1.45, 3.1, 1.2, *L["trace"], theory="NGST")
+    _wire(ax, [(12.75, 1.45), (J3[0] + 0.28, 1.45)], "value v(t)", dy=0.1)
+    _wire(ax, [(6.4, 4.75), (6.4, 3.0), (9.4, 3.0)], "activity σ(u)", at=1, dy=0.08)
+    _wire(ax, [(10.6, 2.55), (J3[0], J3[1] + 0.28)])
+    _wire(ax, [(J3[0] - 0.28, 1.45), (8.05, 1.45)])
+    _wire(ax, [(4.95, 1.45), (J1[0], 1.45), (J1[0], J1[1] - 0.28)], "preshaping", at=1, dx=-0.12, dy=0,
+          ha="right", va="center", rot=90)
+    # legend
+    for i, (k, t) in enumerate((("DFT", "DFT: fields"), ("RSP", "RSP: prediction and value"),
+                                ("NGST", "NGST: variation and selection"), ("plant", "the body and the world"))):
+        x = 0.1 + i * 4.1
+        ax.add_patch(FancyBboxPatch((x, -0.62), 0.45, 0.3, boxstyle="round,pad=0,rounding_size=0.05",
+                                    fc=THEORY_FC[k], ec=THEORY_EC[k], lw=1.2))
+        ax.text(x + 0.6, -0.47, t, fontsize=9.5, va="center")
+    save(fig, fname)
+
+
+def synthesis_chain():
+    _chain_diagram({
+        "drive": ("Drive", "whether to act at all"),
+        "maturation": ("Maturation", "slow change in the field's\nown parameters, with age"),
+        "noise": ("Noise", "dither: makes the\nsystem explore"),
+        "motor": ("Motor field", "the controller:\na peak is a command"),
+        "plant": ("Plant", "the body and\nthe world"),
+        "sense": ("Sensory field", "what was\nsensed"),
+        "pred": ("Prediction field", "forward model: what\nshould be sensed"),
+        "value": ("Value", "high when the\nerror is small"),
+        "elig": ("Eligibility trace", "holds recent activity"),
+        "trace": ("Memory traces", "make rewarded\ncommands easier"),
+        "w_cmd": "command",
+        "w_sensors": "sensors",
+    }, "synthesis-chain.svg", "The synthesis as a signal chain")
+
+
+def feeding_chain():
+    _chain_diagram({
+        "drive": ("Hunger + nipple", "boost: hunger, and a\nnipple sensed in the mouth"),
+        "maturation": ("Maturation", "kernels strengthen with\nage, fed or not"),
+        "noise": ("Noise", "varied strength\nand timing"),
+        "motor": ("Suck and swallow\nfields", "vacuum strength;\nwhere in the breath\nto swallow"),
+        "plant": ("Rhythm generators,\nmouth and milk", "brainstem rhythms for\nsuck, swallow, breathe;\ntongue, airway"),
+        "sense": ("Sensory fields", "pressure, milk\nin the throat,\nairflow"),
+        "pred": ("Prediction fields", "the pressure, bolus\nand airflow expected"),
+        "value": ("Value", "high when feeding\nfelt as expected"),
+        "elig": ("Eligibility trace", "the last suck or swallow"),
+        "trace": ("Memory traces", "strengths and timings\nthat paid off"),
+        "w_cmd": "command",
+        "w_sensors": "sensors",
+    }, "feeding-chain.svg", "The same chain, set up for feeding")
+
+
+def swallow_field():
+    """Schematic: the swallow-timing field over the breathing cycle, early, with practice, and mature."""
+    rng = np.random.default_rng(4)
+    x = np.linspace(0, 1, 400)
+    insp_end = 0.4
+    breath = np.where(x < insp_end, np.sin(np.pi / 2 * x / insp_end),
+                      np.cos(np.pi / 2 * (x - insp_end) / (1 - insp_end)))
+    circ = lambda d: np.minimum(np.abs(d), 1 - np.abs(d))
+    bump = lambda c, s: np.exp(-0.5 * (circ(x - c) / s) ** 2)
+    smooth = lambda n: np.convolve(n, np.ones(25) / 25, mode="same")
+    stages = [
+        ("Early: the first feeds", -1.2 + 0.35 * bump(0.7, 0.18) + 0.9 * smooth(rng.normal(0, 3.0, x.size)), 3.0),
+        ("With practice", -2.0 + 1.6 * bump(insp_end, 0.1) + 0.6 * bump(0.7, 0.15)
+         + 0.5 * smooth(rng.normal(0, 3.0, x.size)), 5.0),
+        ("Mature", -3.0 + 4.2 * bump(insp_end, 0.05) + 0.25 * smooth(rng.normal(0, 3.0, x.size)), 8.0),
+    ]
+    fig, axs = plt.subplots(4, 1, figsize=(10, 9.6), sharex=True, gridspec_kw=dict(height_ratios=[0.7, 1, 1, 1]))
+    ax = axs[0]
+    ax.fill_between(x, 0, breath, color=FLUID, lw=0)
+    ax.plot(x, breath, color=BLUE, lw=2)
+    ax.axvline(insp_end, color=GREY, lw=1, ls=(0, (3, 3)))
+    ax.text(0.2, 0.35, "breathing in", ha="center", fontsize=10)
+    ax.text(0.7, 0.35, "breathing out", ha="center", fontsize=10)
+    ax.text(insp_end + 0.01, 1.08, "end of inspiration", fontsize=9.5, color="#555555", va="bottom")
+    ax.set_ylim(0, 1.3)
+    ax.set_yticks([])
+    ax.set_ylabel("lung\nvolume", fontsize=10)
+    ax.set_title("Where in the breathing cycle swallows fall: the swallow-timing field as it develops\n"
+                 "(schematic, made-up values)", fontsize=11.5)
+    for ax, (name, u, beta) in zip(axs[1:], stages):
+        p = np.exp(beta * u)
+        p /= p.sum()
+        sw = rng.choice(x, size=40, p=p) + rng.normal(0, 0.006, 40)
+        ax.axhline(0, color=GREY, lw=1, ls=(0, (4, 3)))
+        ax.axvline(insp_end, color=GREY, lw=1, ls=(0, (3, 3)))
+        ax.fill_between(x, 0, u, where=u > 0, color=PURPLE, alpha=0.25, lw=0)
+        ax.plot(x, u, color=PURPLE, lw=2)
+        ax.plot(sw % 1, np.full(sw.size, -3.55), "|", color=INK, ms=11, mew=1.3)
+        ax.set_ylim(-3.9, 1.6)
+        ax.set_yticks([0])
+        ax.set_yticklabels(["threshold"], fontsize=9)
+        ax.text(0.005, 1.45, name, fontsize=11, weight="bold", va="top")
+    axs[1].text(0.995, -3.3, "each tick is one swallow", fontsize=9, ha="right", va="bottom", color="#555555")
+    axs[-1].set_xlim(0, 1)
+    axs[-1].set_xticks([0, 0.25, 0.5, 0.75, 1])
+    axs[-1].set_xticklabels(["0", "1/4", "1/2", "3/4", "1"])
+    axs[-1].set_xlabel("phase of the breathing cycle (the field's feature dimension, which wraps around)")
+    fig.tight_layout()
+    save(fig, "swallow-field.svg")
+
+
 if __name__ == "__main__":
     french_flag()
     turing_gif()
@@ -1406,3 +1603,6 @@ if __name__ == "__main__":
     relaxation()
     sigmoid_kernel()
     a_not_b()
+    synthesis_chain()
+    feeding_chain()
+    swallow_field()

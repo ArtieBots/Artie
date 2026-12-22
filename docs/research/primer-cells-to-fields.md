@@ -414,6 +414,8 @@ RSP leaves two questions open. First, it does not say where the first actions co
 
 ## Part 5: Putting the pieces together
 
+> This Part is a proposed synthesis of the above information. It is interesting to think about, but isn't really part of the background information this primer sets out to provide. Feel free to skip it if you've now gotten everything you needed from this document. Additionally, this section is the least hand-edited and is the least vetted by a human, at least from 5.2 on.
+
 ### 5.1 A shared history
 
 While NGST and DST are typically presented as alternatives, this need not be the case. In fact, Thelen and Smith actually recommended Edelman's original version of NGST as their preferred real-world mechanism for DST in the 90s:
@@ -437,164 +439,200 @@ Parts 2 and 3 of this work describe different timescales of the same system, whi
 
 One way to put them together: **selection shapes the kernel, the inputs, and the memory traces; dynamics run on what selection has shaped**. An early field with broad, weak interactions and a lot of noise would produce varied, unstable activity that is not tuned to the situation: Hadders-Algra's primary variability. Value-gated changes to the memory traces and to the coupling between fields, accumulated over many episodes, would then make some peaks easier to form in some contexts than in others: secondary variability. In this picture, NGST's "transition" and DFT's "developmental change in a parameter" are two descriptions of the same thing.
 
-### 5.3 RSP as the value signal
+### 5.3 The synthesis as a control loop
 
-*(Proposed by AI; for discussion.)* The piece missing from that picture is the value signal: what decides which changes to keep. DFT's memory trace, as written in 3.3, strengthens wherever the field has been active, whatever the result. NGST requires a value signal, but doesn't say what it is. So, let's insert RSP as the value signal. Putting them together gives one architecture with a part from each theory:
+The piece missing from that picture is the value signal: what decides which changes to keep. DFT's memory trace, as written in 3.3, strengthens wherever the field has been active, whatever the result. NGST requires a value signal, but doesn't say what it is. RSP can supply one. Put together, the three theories make a control system, represented here as a control theory diagram:
 
-```mermaid
-flowchart LR
-    NOISE["<b>Spontaneous activity</b><br/>noise and a broad, weak kernel<br/><i>NGST: primary variability</i>"]
-    MOTOR["<b>Motor field</b><br/>e.g. over suck strength and rate<br/><i>DFT</i>"]
-    BODY["<b>Body and world</b><br/>tongue, nipple, milk"]
-    SENSE["<b>Sensory field</b><br/>pressure and flow, as sensed<br/><i>DFT</i>"]
-    PRED["<b>Prediction field</b><br/>pressure and flow, as expected<br/><i>RSP: forward model</i>"]
-    MATCH{"<b>Match</b><br/>prediction vs. sensation<br/><i>RSP: value</i>"}
-    SLOW["<b>Memory traces and coupling</b><br/>slow, value-gated change<br/><i>NGST: selection</i>"]
+![The synthesis drawn as a signal chain: noise and drive enter a summing junction feeding a motor field, which commands the plant; sensors feed a sensory field; a prediction field, driven by an efference copy of the command, is subtracted from it to give a prediction error; the error becomes a value signal, which multiplies an eligibility trace of the motor field's activity to update memory traces, and these feed back into the motor field](../assets/research/primer/synthesis-chain.svg)
 
-    NOISE --> MOTOR
-    MOTOR --> BODY --> SENSE --> MATCH
-    MOTOR --> PRED --> MATCH
-    MATCH -- "value v(t)" --> SLOW
-    SLOW --> MOTOR
-    SLOW --> PRED
-```
+*The synthesis as a signal chain. Block colors show which theory each part comes from. Solid lines carry signals; dashed lines change a block's parameters rather than its input.*
 
-*One possible architecture combining the three theories.*
+In control terms, the parts are these:
 
-In equations, the change is small. The memory trace's build-up term is multiplied by a value signal $v(t)$:
+- The **plant** is what is being controlled: the body and the part of the world it acts on. The fields never see it directly, only through the **sensors**.
+- The **controller** is a motor field. Its input is the sum, at the first summing junction, of a **drive** (a boost to the resting level $h$, which decides whether to act at all), **noise**, and **preshaping** from the memory traces. Its output, a peak, is the **command** sent to the plant. The noise works like *dither* in an engineering control system: a small random signal added on purpose, so that the system keeps trying slightly different commands. It is NGST's primary variability.
+- The **sensory field** holds what the sensors report, as activation over the same kind of feature dimension.
+- The **prediction field** is a **forward model**: from an *efference copy* of the command (a copy of the outgoing signal, branched off before it reaches the plant), it predicts what the sensors should report.
+- The **comparator**, the second summing junction (Σ), subtracts the prediction from what was sensed. Its output is the **prediction error** $e(t)$. The error does two jobs. It trains the forward model, so that its predictions improve. And it is turned into **value**, $v(t)$, which is high when the error is small: one simple choice is $v(t) = \exp\big(-e(t)^2/\epsilon^2\big)$, where $\epsilon$ sets how close counts as close.
+
+That much is the **fast loop**: one movement, its consequences, and how well they were predicted, over milliseconds to seconds. The **slow loop** underneath is where development happens. It multiplies the value by an **eligibility trace**, a short-lived record of where the motor field was active, and adds the product to the **memory traces**. The memory traces feed back into the controller as preshaping, so commands that were followed by well-predicted consequences become easier to produce. Above both loops, **maturation** changes the fields' own parameters with age, as in the spatial precision hypothesis of 3.4, whatever the experience.
+
+Two things make this loop different from a textbook feedback controller. First, there is no **reference input**: nothing outside the system says what the output should be. The comparator compares sensation with the system's own prediction, so the "target" is generated internally, and it moves as the forward model learns. Second, the controller is not tuned by following the error downhill, as gradient descent would. The error is reduced to a single number, the value, which says only *how well* the last attempt went, not *which way* to change it. Which way comes from the dither: the noise proposes, the value selects. That is selection in NGST's sense, rather than error correction.
+
+In equations, the change from 3.3 is small. The memory trace's build-up term is multiplied by the value signal:
 
 $$
 \tau_l \dot{u}_l(x,t) = v(t)\,\lambda_{\text{build}}\big(-u_l + \sigma(u)\big)\,\sigma(u) \;-\; \lambda_{\text{decay}}\,u_l\,\big(1 - \sigma(u)\big)
 $$
 
-and RSP says that $v(t)$ is how well the prediction field's peak matched the sensory field's peak after the action. This is the three-factor rule of 2.1 written in DFT's terms: the field's own activity, $\sigma(u)$, marks *where* to change, and the value signal says *whether* to. Because the value arrives after the action, the activity has to be held for a moment until it does, which is what an eligibility trace does (Gerstner et al., 2018). DFT architectures already contain something close to the comparison: a **condition of satisfaction** field, which detects when the perceived outcome of an action matches the intended one, and switches the behavior off (Sandamirskaya & Schöner, 2010). Under RSP, the same match would also be a learning signal.
+This is the three-factor rule of 2.1 written in DFT's terms: the field's own activity, $\sigma(u)$, marks *where* to change, and the value signal says *whether* to. Because the value arrives after the action, the activity has to be held for a moment until it does, which is the eligibility trace's job (Gerstner et al., 2018). In the figure, it stands between the motor field and the multiplier (×). DFT architectures already contain something close to the comparator: a **condition of satisfaction** field, which detects when the perceived outcome of an action matches the intended one, and switches the behavior off (Sandamirskaya & Schöner, 2010). Here, the same match is also a learning signal.
 
 Each theory then contributes what it is best at:
 
 | | Contributes | Without it |
 |---|---|---|
-| **NGST** | Where the variation comes from (spontaneous activity, a prepatterned but broad repertoire), and that slow change is selection | Nothing to select from; no account of the transition from primary to secondary variability |
-| **DFT** | How the selected structure behaves moment to moment: stable patterns, decisions, working memory | Selection has nothing concrete to act on, and no account of the timing and stability of behavior |
-| **RSP** | What the value signal is | Selection by an unspecified value, or a memory trace that strengthens everything |
+| **NGST** | The dither (spontaneous activity, a prepatterned but broad repertoire), and the slow loop, in which change is selection | Nothing to select from; no account of the transition from primary to secondary variability |
+| **DFT** | The fields: how the controller, sensors and forward model behave moment to moment, with stable patterns, decisions and working memory | Selection has nothing concrete to act on, and no account of the timing and stability of behavior |
+| **RSP** | The forward model and comparator, and so what the value signal is | Selection by an unspecified value, or a memory trace that strengthens everything |
 
-An architecture like this also suggests a way to compare the theories in [P1](./projects/P1-oral-cavity.md), by removing parts, as Spisak et al. did: the full model; a model with no value gating (closest to pure DST); a model with no field dynamics, only selection over a fixed set of suck patterns (closest to pure NGST); and a model with no prediction (where value comes from milk alone). Each would make different predictions about the developmental course of feeding.
+### 5.4 Worked example: sucking, swallowing and breathing
+
+[P1](./projects/P1-oral-cavity.md) builds an infant oral cavity with a soft tongue, and asks how an infant learns to breathe, suck, and swallow together ([F-M2](../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing)). Here is the same chain set up for that task:
+
+![The same signal chain with feeding-specific labels: hunger as the drive; suck and swallow fields as the controller; brainstem rhythm generators, the mouth and milk as the plant; pressure, milk in the throat and airflow as the sensors; prediction fields for the expected pressure, bolus and airflow](../assets/research/primer/feeding-chain.svg)
+
+*The chain of 5.3, set up for feeding.*
+
+**The plant includes the rhythm generators.** Sucking, swallowing and breathing are each driven by a **central pattern generator** in the brainstem: a circuit that produces a rhythm without needing a rhythmic input (Marder & Bucher, 2001; Barlow, 2009). The fields therefore don't need to command every movement of the tongue. They set the parameters of rhythms that already exist: how hard to suck, and where in the breathing cycle to swallow. That fits the findings. Swallow rhythm is already stable at the first bottle feeds, around 30 weeks after fertilization, and suck rhythm gets faster and steadier with age whether or not the infant has been feeding ([F-M16](../requirements/research/motor.md#f-m16-preterm-suck-rhythm-matures-with-age)). What has to be learned is how the rhythms fit together. In control terms, this is **hierarchical control**: a slow outer controller (the fields) adjusting the setpoints of fast inner ones (the rhythm generators). For P1, the rhythm generators could be simple oscillators, and the fields would only have to coordinate them.
+
+**The fields.** Two are enough to show the idea:
+
+- A **suck-strength field** over intraoral vacuum. Its feature dimension runs from no vacuum to about −150 mmHg, roughly the strongest seen in breastfeeding ([F-M23](../requirements/research/motor.md#f-m23-vacuum-and-tongue-movement-in-breastfeeding)). A peak at a value is a command to suck that hard.
+- A **swallow-timing field** over the phase of the breathing cycle. Its feature dimension wraps around, like a direction, and a peak at a phase is a command to swallow there.
+
+**The sensors and the forward model.** The sensors are the ones P1 measures anyway ([P1-BP1](./projects/P1-oral-cavity.md#p1-bp1-plausibility-protocol-for-f-m2)): pressure in the mouth, pressure in the pharynx (milk arriving in the throat), and airflow through the nose. The forward model predicts each from the command: this much vacuum should bring this much milk; a swallow at this phase should interrupt the airflow for this long. A swallow closes the airway for about half a second ([F-M19](../requirements/research/motor.md#f-m19-breathing-is-reduced-during-bottle-feeding)), so every swallow has a predictable cost in breathing, and how predictable it is depends on where in the breath it falls.
+
+**The drive and the end of a feed.** The drive is a boost to the fields' resting level, which turns a sub-threshold preference into a peak, as in boost-driven detection (3.3). It has two sources, added together: hunger, and a nipple (or anything like one) sensed in the mouth. Hunger alone isn't enough: a newborn doesn't start trying to feed with nothing in its mouth. Something in the mouth alone is enough for a moment: a newborn will suck on a finger even when it isn't hungry ([F-M24](../requirements/research/motor.md#f-m24-non-nutritive-sucking-at-birth)). With both, the boost is strong enough to hold the peaks up for a whole feed. Satiety ends the feed, which is a condition of satisfaction in the sense of 5.3.
+
+**How the loop would reproduce the findings.** The swallow-timing field shows it best:
+
+![Four stacked panels: the breathing cycle, with inspiration and expiration marked; then the swallow-timing field early, with practice, and mature. Early, the field is noisy and below threshold almost everywhere, and swallows fall throughout the cycle. With practice, a broad bump forms near the end of inspiration and swallows cluster around it. Mature, a sharp peak sits at the end of inspiration and swallows fall there](../assets/research/primer/swallow-field.svg)
+
+*The swallow-timing field over development (schematic, made-up values). Ticks show where individual swallows fall.*
+
+1. **Early.** At the first feeds, the field is broad, weak and noisy, so where a swallow falls is decided mainly by noise. That is primary variability, and it is what's seen: at 14-48 hours, term newborns swallow in every phase of breathing, with no pattern accounting for more than about a quarter of swallows. Preterm infants at 33 weeks after fertilization or younger often make runs of swallows with no breath between them (16.6% of swallows). (Bamford et al., 1992, and Gewolb & Vice, 2006, both in [F-M2](../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing).)
+2. **With practice.** Swallows at different phases have different consequences. A swallow in the middle of a breath cuts the airflow off and leaves the next breath irregular. A swallow at the end of inspiration, when the airflow is about to reverse anyway, disturbs it least. *If* the forward model can predict the airflow after the second kind better than after the first, then the value is higher there, and the slow loop builds the memory trace at the end of inspiration. This is the hypothesis that the worked example rests on, and P1 could test it directly.
+3. **Mature.** The memory trace, together with maturation strengthening the kernel, produces a stable peak at the end of inspiration: secondary variability. That is also what's seen. At 30-31 weeks after fertilization, preterm infants swallow mostly in pauses in breathing; after about 33 weeks, mostly at the end of inspiration ([F-M17](../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration)), while breathing during runs of swallows becomes steadier and swallows with no breath between them fall to 1.5% of swallows by term ([F-M2](../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing)).
+
+The suck-strength field would develop in the same way, as the forward model learns how much milk a given vacuum brings: infants suck harder as they mature ([F-M17](../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration)), and take more milk per suck ([F-M15](../requirements/research/motor.md#f-m15-suck-and-swallow-rhythm-in-the-first-month)). And when milk flows, its arrival in the throat is strong input to the swallow field, which would explain why infants make fewer sucks per swallow during nutritive sucking ([F-M22](../requirements/research/motor.md#f-m22-nutritive-and-non-nutritive-sucking)).
+
+**Maturation or learning?** Several of these findings follow age rather than feeding experience: suck rhythm matures with age, not with time since birth ([F-M16](../requirements/research/motor.md#f-m16-preterm-suck-rhythm-matures-with-age)), and Bu'Lock et al. (1990) reached the same conclusion for coordination ([F-M17](../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration)). On the other hand, where term infants' swallows fall in the breath shifts after their first week of feeding ([F-M20](../requirements/research/motor.md#f-m20-swallowing-and-breathing-over-the-first-year)). The chain has a separate path for each: maturation changes the fields' parameters on a fixed schedule, and the slow loop changes the memory traces with experience. That makes the question testable in P1: hold the age schedule fixed and vary the number of feeds, or the reverse, and see which path the robot needs to match the infant data.
+
+**The plant matters.** Infants coordinate differently on different bottles ([F-M21](../requirements/research/motor.md#f-m21-breastfeeding-compared-with-bottle-feeding)). With the controller unchanged, a different plant gives different behavior, so P1 has to choose its nipple and bottle and report them.
+
+**Taking the chain apart.** The architecture also suggests a way to compare the theories, by removing parts, as Spisak et al. did, and asking which version matches the infant data:
+
+| Version | What's removed | Closest to | What it would predict for feeding |
+|---|---|---|---|
+| Full | Nothing | The synthesis | Swallows move to the end of inspiration, with practice and with age |
+| No value gating | The multiplier: memory traces build wherever there is activity | Pure DFT | The trace reinforces whatever is most common early (mid-expiration, in the first days; F-M20), so the early pattern is locked in rather than replaced |
+| No field dynamics | The fields: selection over a fixed set of suck-swallow patterns | Pure NGST | Change comes in jumps between patterns, not as a peak narrowing and drifting |
+| No prediction | The forward model: value comes from milk alone | Reward for intake | Suck as hard and swallow as often as possible, whatever the cost to breathing, up to the point where ventilation stops (about 1.4 swallows a second; F-M19) |
+| No maturation | The age schedule | Learning only | Coordination follows the number of feeds, not age, which F-M16 and F-M17 contradict |
 
 ---
 
-## Open questions for the next draft
-
-- References: after the draft is ready, add every citation to [references.bib](./references.bib), and put any that are useful reading in the theories, findings and robotics literature documents.
-
 ## References
 
-Entries already in [references.bib](./references.bib) are shown with their key. The rest are new and would need adding if kept. DOIs were checked against Crossref or OpenAlex on 2026-12-16 and 2026-12-18.
+Each entry is shown with its key in [references.bib](./references.bib). DOIs were checked against Crossref or OpenAlex on 2026-12-16, 2026-12-18 and 2026-12-21.
 
 **Part 1: Developmental biology**
 
-- Ahmad, S., Huynh, K. M., Lin, G., & Yap, P.-T. (2026). The shifting landscape of brain-wide myelination across the human lifespan. *Nature Communications*. DOI [10.1038/s41467-026-77073-3](https://doi.org/10.1038/s41467-026-77073-3)
-- Ayala, R., Shu, T., & Tsai, L.-H. (2007). Trekking across the brain: The journey of neuronal migration. *Cell*. DOI [10.1016/j.cell.2006.12.021](https://doi.org/10.1016/j.cell.2006.12.021)
-- Blankenship, A. G., & Feller, M. B. (2009). Mechanisms underlying spontaneous patterned activity in developing neural circuits. *Nature Reviews Neuroscience*. DOI [10.1038/nrn2759](https://doi.org/10.1038/nrn2759)
-- Changeux, J.-P., & Danchin, A. (1976). Selective stabilisation of developing synapses as a mechanism for the specification of neuronal networks. *Nature*. DOI [10.1038/264705a0](https://doi.org/10.1038/264705a0)
-- Dekkers, M. P. J., Nikoletopoulou, V., & Barde, Y.-A. (2013). Death of developing neurons: New insights and implications for connectivity. *Journal of Cell Biology*. DOI [10.1083/jcb.201306136](https://doi.org/10.1083/jcb.201306136)
-- Deoni, S. C. L., Dean, D. C., Remer, J., Dirks, H., & O'Muircheartaigh, J. (2015). Cortical maturation and myelination in healthy toddlers and young children. *NeuroImage*. DOI [10.1016/j.neuroimage.2015.04.058](https://doi.org/10.1016/j.neuroimage.2015.04.058)
-- de Vries, J. I. P., Visser, G. H. A., & Prechtl, H. F. R. (1982). The emergence of fetal behaviour. I. Qualitative aspects. *Early Human Development*. DOI [10.1016/0378-3782(82)90033-0](https://doi.org/10.1016/0378-3782(82)90033-0)
-- Gierer, A., & Meinhardt, H. (1972). A theory of biological pattern formation. *Kybernetik*. DOI [10.1007/BF00289234](https://doi.org/10.1007/BF00289234)
-- Greene, N. D. E., & Copp, A. J. (2014). Neural tube defects. *Annual Review of Neuroscience*. DOI [10.1146/annurev-neuro-062012-170354](https://doi.org/10.1146/annurev-neuro-062012-170354)
-- Hensch, T. K. (2005). Critical period plasticity in local cortical circuits. *Nature Reviews Neuroscience*. DOI [10.1038/nrn1787](https://doi.org/10.1038/nrn1787)
-- Hepper, P. G., & Shahidullah, B. S. (1994). Development of fetal hearing. *Archives of Disease in Childhood: Fetal and Neonatal Edition*. DOI [10.1136/fn.71.2.F81](https://doi.org/10.1136/fn.71.2.F81) *(from the abstract)*
-- Huang, S., Eichler, G., Bar-Yam, Y., & Ingber, D. E. (2005). Cell fates as high-dimensional attractor states of a complex gene regulatory network. *Physical Review Letters*. DOI [10.1103/PhysRevLett.94.128701](https://doi.org/10.1103/PhysRevLett.94.128701)
-- Huttenlocher, P. R., & Dabholkar, A. S. (1997). Regional differences in synaptogenesis in human cerebral cortex. *Journal of Comparative Neurology*. DOI [10.1002/(SICI)1096-9861(19971020)387:2<167::AID-CNE1>3.0.CO;2-Z](https://doi.org/10.1002/(SICI)1096-9861(19971020)387:2%3C167::AID-CNE1%3E3.0.CO;2-Z) *(from the abstract)*
-- Katz, L. C., & Shatz, C. J. (1996). Synaptic activity and the construction of cortical circuits. *Science*. DOI [10.1126/science.274.5290.1133](https://doi.org/10.1126/science.274.5290.1133)
-- Kauffman, S. A. (1969). Metabolic stability and epigenesis in randomly constructed genetic nets. *Journal of Theoretical Biology*. DOI [10.1016/0022-5193(69)90015-0](https://doi.org/10.1016/0022-5193(69)90015-0)
-- Kostović, I., & Judaš, M. (2010). The development of the subplate and thalamocortical connections in the human foetal brain. *Acta Paediatrica*. DOI [10.1111/j.1651-2227.2010.01811.x](https://doi.org/10.1111/j.1651-2227.2010.01811.x)
-- Levi-Montalcini, R. (1987). The nerve growth factor 35 years later. *Science*. DOI [10.1126/science.3306916](https://doi.org/10.1126/science.3306916)
-- Lewis, T. L., Courchet, J., & Polleux, F. (2013). Cellular and molecular mechanisms underlying axon formation, growth, and branching. *Journal of Cell Biology*. DOI [10.1083/jcb.201305098](https://doi.org/10.1083/jcb.201305098)
-- Lichtman, J. W., & Colman, H. (2000). Synapse elimination and indelible memory. *Neuron*. DOI [10.1016/S0896-6273(00)80893-4](https://doi.org/10.1016/S0896-6273(00)80893-4)
-- Lüchinger, A. B., Hadders-Algra, M., van Kan, C. M., & de Vries, J. I. P. (2008). Fetal onset of general movements. *Pediatric Research*. DOI [10.1203/PDR.0b013e31815ed03e](https://doi.org/10.1203/PDR.0b013e31815ed03e)
-- Malik, S., et al. (2013). Neurogenesis continues in the third trimester of pregnancy and is suppressed by premature birth. *The Journal of Neuroscience*. DOI [10.1523/JNEUROSCI.4445-12.2013](https://doi.org/10.1523/JNEUROSCI.4445-12.2013)
-- Muñoz-Sanjuán, I., & Brivanlou, A. H. (2002). Neural induction, the default model and embryonic stem cells. *Nature Reviews Neuroscience*. DOI [10.1038/nrn786](https://doi.org/10.1038/nrn786)
-- Nowakowski, T. J., et al. (2017). Spatiotemporal gene expression trajectories reveal developmental hierarchies of the human cortex. *Science*. DOI [10.1126/science.aap8809](https://doi.org/10.1126/science.aap8809)
-- O'Leary, D. D. M., Chou, S.-J., & Sahara, S. (2007). Area patterning of the mammalian cortex. *Neuron*. DOI [10.1016/j.neuron.2007.10.010](https://doi.org/10.1016/j.neuron.2007.10.010)
-- Oppenheim, R. W. (1991). Cell death during development of the nervous system. *Annual Review of Neuroscience*. DOI [10.1146/annurev.ne.14.030191.002321](https://doi.org/10.1146/annurev.ne.14.030191.002321)
-- Rakic, P. (1988). Specification of cerebral cortical areas. *Science*. DOI [10.1126/science.3291116](https://doi.org/10.1126/science.3291116)
-- Silbereis, J. C., Pochareddy, S., Zhu, Y., Li, M., & Sestan, N. (2016). The cellular and molecular landscapes of the developing human central nervous system. *Neuron*. DOI [10.1016/j.neuron.2015.12.008](https://doi.org/10.1016/j.neuron.2015.12.008)
-- Sperry, R. W. (1963). Chemoaffinity in the orderly growth of nerve fiber patterns and connections. *PNAS*. DOI [10.1073/pnas.50.4.703](https://doi.org/10.1073/pnas.50.4.703)
-- Stern, C. D. (2005). Neural induction: old problem, new findings, yet more questions. *Development*. DOI [10.1242/dev.01794](https://doi.org/10.1242/dev.01794) *(from the abstract)*
-- Stiles, J., & Jernigan, T. L. (2010). The basics of brain development. *Neuropsychology Review*. DOI [10.1007/s11065-010-9148-4](https://doi.org/10.1007/s11065-010-9148-4)
-- Turing, A. M. (1952). The chemical basis of morphogenesis. *Philosophical Transactions of the Royal Society B*. DOI [10.1098/rstb.1952.0012](https://doi.org/10.1098/rstb.1952.0012)
-- Wiesel, T. N., & Hubel, D. H. (1963). Single-cell responses in striate cortex of kittens deprived of vision in one eye. *Journal of Neurophysiology*. DOI [10.1152/jn.1963.26.6.1003](https://doi.org/10.1152/jn.1963.26.6.1003)
-- Wolpert, L. (1969). Positional information and the spatial pattern of cellular differentiation. *Journal of Theoretical Biology*. DOI [10.1016/S0022-5193(69)80016-0](https://doi.org/10.1016/S0022-5193(69)80016-0)
+- Ahmad, S., Huynh, K. M., Lin, G., & Yap, P.-T. (2026). The shifting landscape of brain-wide myelination across the human lifespan. *Nature Communications*. DOI [10.1038/s41467-026-77073-3](https://doi.org/10.1038/s41467-026-77073-3) (`ahmad-shifting`)
+- Ayala, R., Shu, T., & Tsai, L.-H. (2007). Trekking across the brain: The journey of neuronal migration. *Cell*. DOI [10.1016/j.cell.2006.12.021](https://doi.org/10.1016/j.cell.2006.12.021) (`ayala-trekking`)
+- Blankenship, A. G., & Feller, M. B. (2009). Mechanisms underlying spontaneous patterned activity in developing neural circuits. *Nature Reviews Neuroscience*. DOI [10.1038/nrn2759](https://doi.org/10.1038/nrn2759) (`blankenship-mechanisms`)
+- Changeux, J.-P., & Danchin, A. (1976). Selective stabilisation of developing synapses as a mechanism for the specification of neuronal networks. *Nature*. DOI [10.1038/264705a0](https://doi.org/10.1038/264705a0) (`changeux-selective`)
+- Dekkers, M. P. J., Nikoletopoulou, V., & Barde, Y.-A. (2013). Death of developing neurons: New insights and implications for connectivity. *Journal of Cell Biology*. DOI [10.1083/jcb.201306136](https://doi.org/10.1083/jcb.201306136) (`dekkers-death`)
+- Deoni, S. C. L., Dean, D. C., Remer, J., Dirks, H., & O'Muircheartaigh, J. (2015). Cortical maturation and myelination in healthy toddlers and young children. *NeuroImage*. DOI [10.1016/j.neuroimage.2015.04.058](https://doi.org/10.1016/j.neuroimage.2015.04.058) (`deoni-cortical`)
+- de Vries, J. I. P., Visser, G. H. A., & Prechtl, H. F. R. (1982). The emergence of fetal behaviour. I. Qualitative aspects. *Early Human Development*. DOI [10.1016/0378-3782(82)90033-0](https://doi.org/10.1016/0378-3782(82)90033-0) (`devries-emergence`)
+- Gewolb, I. H., & Vice, F. L. (2006). Maturational changes in the rhythms, patterning, and coordination of respiration and swallow during feeding in preterm and term infants. *Developmental Medicine & Child Neurology*. DOI [10.1017/S001216220600123X](https://doi.org/10.1017/S001216220600123X) (`gewolb-maturational`)
+- Gierer, A., & Meinhardt, H. (1972). A theory of biological pattern formation. *Kybernetik*. DOI [10.1007/BF00289234](https://doi.org/10.1007/BF00289234) (`gierer-theory`)
+- Greene, N. D. E., & Copp, A. J. (2014). Neural tube defects. *Annual Review of Neuroscience*. DOI [10.1146/annurev-neuro-062012-170354](https://doi.org/10.1146/annurev-neuro-062012-170354) (`greene-neural`)
+- Hensch, T. K. (2005). Critical period plasticity in local cortical circuits. *Nature Reviews Neuroscience*. DOI [10.1038/nrn1787](https://doi.org/10.1038/nrn1787) (`hensch-critical`)
+- Hepper, P. G., & Shahidullah, B. S. (1994). Development of fetal hearing. *Archives of Disease in Childhood: Fetal and Neonatal Edition*. DOI [10.1136/fn.71.2.F81](https://doi.org/10.1136/fn.71.2.F81) *(from the abstract)* (`hepper-development`)
+- Huang, S., Eichler, G., Bar-Yam, Y., & Ingber, D. E. (2005). Cell fates as high-dimensional attractor states of a complex gene regulatory network. *Physical Review Letters*. DOI [10.1103/PhysRevLett.94.128701](https://doi.org/10.1103/PhysRevLett.94.128701) (`huang-cell`)
+- Huttenlocher, P. R., & Dabholkar, A. S. (1997). Regional differences in synaptogenesis in human cerebral cortex. *Journal of Comparative Neurology*. DOI [10.1002/(SICI)1096-9861(19971020)387:2<167::AID-CNE1>3.0.CO;2-Z](https://doi.org/10.1002/(SICI)1096-9861(19971020)387:2%3C167::AID-CNE1%3E3.0.CO;2-Z) *(from the abstract)* (`huttenlocher-regional`)
+- Katz, L. C., & Shatz, C. J. (1996). Synaptic activity and the construction of cortical circuits. *Science*. DOI [10.1126/science.274.5290.1133](https://doi.org/10.1126/science.274.5290.1133) (`katz-synaptic`)
+- Kauffman, S. A. (1969). Metabolic stability and epigenesis in randomly constructed genetic nets. *Journal of Theoretical Biology*. DOI [10.1016/0022-5193(69)90015-0](https://doi.org/10.1016/0022-5193(69)90015-0) (`kauffman-metabolic`)
+- Kostović, I., & Judaš, M. (2010). The development of the subplate and thalamocortical connections in the human foetal brain. *Acta Paediatrica*. DOI [10.1111/j.1651-2227.2010.01811.x](https://doi.org/10.1111/j.1651-2227.2010.01811.x) (`kostovic-development`)
+- Levi-Montalcini, R. (1987). The nerve growth factor 35 years later. *Science*. DOI [10.1126/science.3306916](https://doi.org/10.1126/science.3306916) (`levimontalcini-nerve`)
+- Lewis, T. L., Courchet, J., & Polleux, F. (2013). Cellular and molecular mechanisms underlying axon formation, growth, and branching. *Journal of Cell Biology*. DOI [10.1083/jcb.201305098](https://doi.org/10.1083/jcb.201305098) (`lewis-cellular`)
+- Lichtman, J. W., & Colman, H. (2000). Synapse elimination and indelible memory. *Neuron*. DOI [10.1016/S0896-6273(00)80893-4](https://doi.org/10.1016/S0896-6273(00)80893-4) (`lichtman-synapse`)
+- Lüchinger, A. B., Hadders-Algra, M., van Kan, C. M., & de Vries, J. I. P. (2008). Fetal onset of general movements. *Pediatric Research*. DOI [10.1203/PDR.0b013e31815ed03e](https://doi.org/10.1203/PDR.0b013e31815ed03e) (`luchinger-general`)
+- Malik, S., et al. (2013). Neurogenesis continues in the third trimester of pregnancy and is suppressed by premature birth. *The Journal of Neuroscience*. DOI [10.1523/JNEUROSCI.4445-12.2013](https://doi.org/10.1523/JNEUROSCI.4445-12.2013) (`malik-neurogenesis`)
+- Muñoz-Sanjuán, I., & Brivanlou, A. H. (2002). Neural induction, the default model and embryonic stem cells. *Nature Reviews Neuroscience*. DOI [10.1038/nrn786](https://doi.org/10.1038/nrn786) (`munozsanjuan-neural`)
+- Nowakowski, T. J., et al. (2017). Spatiotemporal gene expression trajectories reveal developmental hierarchies of the human cortex. *Science*. DOI [10.1126/science.aap8809](https://doi.org/10.1126/science.aap8809) (`nowakowski-spatiotemporal`)
+- O'Leary, D. D. M., Chou, S.-J., & Sahara, S. (2007). Area patterning of the mammalian cortex. *Neuron*. DOI [10.1016/j.neuron.2007.10.010](https://doi.org/10.1016/j.neuron.2007.10.010) (`oleary-area`)
+- Oppenheim, R. W. (1991). Cell death during development of the nervous system. *Annual Review of Neuroscience*. DOI [10.1146/annurev.ne.14.030191.002321](https://doi.org/10.1146/annurev.ne.14.030191.002321) (`oppenheim-cell`)
+- Rakic, P. (1988). Specification of cerebral cortical areas. *Science*. DOI [10.1126/science.3291116](https://doi.org/10.1126/science.3291116) (`rakic-specification`)
+- Silbereis, J. C., Pochareddy, S., Zhu, Y., Li, M., & Sestan, N. (2016). The cellular and molecular landscapes of the developing human central nervous system. *Neuron*. DOI [10.1016/j.neuron.2015.12.008](https://doi.org/10.1016/j.neuron.2015.12.008) (`silbereis-cellular`)
+- Sperry, R. W. (1963). Chemoaffinity in the orderly growth of nerve fiber patterns and connections. *PNAS*. DOI [10.1073/pnas.50.4.703](https://doi.org/10.1073/pnas.50.4.703) (`sperry-chemoaffinity`)
+- Stern, C. D. (2005). Neural induction: old problem, new findings, yet more questions. *Development*. DOI [10.1242/dev.01794](https://doi.org/10.1242/dev.01794) *(from the abstract)* (`stern-neural`)
+- Stiles, J., & Jernigan, T. L. (2010). The basics of brain development. *Neuropsychology Review*. DOI [10.1007/s11065-010-9148-4](https://doi.org/10.1007/s11065-010-9148-4) (`stiles-basics`)
+- Turing, A. M. (1952). The chemical basis of morphogenesis. *Philosophical Transactions of the Royal Society B*. DOI [10.1098/rstb.1952.0012](https://doi.org/10.1098/rstb.1952.0012) (`turing-chemical`)
+- Wiesel, T. N., & Hubel, D. H. (1963). Single-cell responses in striate cortex of kittens deprived of vision in one eye. *Journal of Neurophysiology*. DOI [10.1152/jn.1963.26.6.1003](https://doi.org/10.1152/jn.1963.26.6.1003) (`wiesel-singlecell`)
+- Wolpert, L. (1969). Positional information and the spatial pattern of cellular differentiation. *Journal of Theoretical Biology*. DOI [10.1016/S0022-5193(69)80016-0](https://doi.org/10.1016/S0022-5193(69)80016-0) (`wolpert-positional`)
 - For a textbook treatment of all of Part 1: Gilbert and Barresi, *Developmental Biology*, or Wolpert et al., *Principles of Development* (any recent edition). *(Pick one and check sections against it.)*
 
 **Part 2: Neuronal group selection**
 
-- Blumberg, M. S., Marques, H. G., & Iida, F. (2013). Twitching in sensorimotor development from sleeping rats to robots. *Current Biology*. DOI [10.1016/j.cub.2013.04.075](https://doi.org/10.1016/j.cub.2013.04.075)
-- Edelman, G. M. (1987). *Neural Darwinism: The Theory of Neuronal Group Selection*. Basic Books.
+- Blumberg, M. S., Marques, H. G., & Iida, F. (2013). Twitching in sensorimotor development from sleeping rats to robots. *Current Biology*. DOI [10.1016/j.cub.2013.04.075](https://doi.org/10.1016/j.cub.2013.04.075) (`blumberg-twitching`)
+- Edelman, G. M. (1987). *Neural Darwinism: The Theory of Neuronal Group Selection*. Basic Books. (`edelman-neuraldarwinism`)
 - Edelman, G. M. (1993). Neural Darwinism: Selection and reentrant signaling in higher brain function. *Neuron*. DOI [10.1016/0896-6273(93)90304-a](https://doi.org/10.1016/0896-6273(93)90304-a) (`edelman-darwinism`)
-- Edelman, G. M., & Tononi, G. (2000). *A Universe of Consciousness: How Matter Becomes Imagination*. Basic Books.
-- Einspieler, C., & Prechtl, H. F. R. (2005). Prechtl's assessment of general movements: A diagnostic tool for the functional assessment of the young nervous system. *Mental Retardation and Developmental Disabilities Research Reviews*. DOI [10.1002/mrdd.20051](https://doi.org/10.1002/mrdd.20051) *(from the abstract)*
-- Friston, K. J., Tononi, G., Reeke, G. N., Sporns, O., & Edelman, G. M. (1994). Value-dependent selection in the brain: Simulation in a synthetic neural model. *Neuroscience*. DOI [10.1016/0306-4522(94)90592-4](https://doi.org/10.1016/0306-4522(94)90592-4)
-- Gerstner, W., Lehmann, M., Liakoni, V., Corneil, D., & Brea, J. (2018). Eligibility traces and plasticity on behavioral time scales: Experimental support of neoHebbian three-factor learning rules. *Frontiers in Neural Circuits*. DOI [10.3389/fncir.2018.00053](https://doi.org/10.3389/fncir.2018.00053)
+- Einspieler, C., & Prechtl, H. F. R. (2005). Prechtl's assessment of general movements: A diagnostic tool for the functional assessment of the young nervous system. *Mental Retardation and Developmental Disabilities Research Reviews*. DOI [10.1002/mrdd.20051](https://doi.org/10.1002/mrdd.20051) *(from the abstract)* (`einspieler-assessment`)
+- Friston, K. J., Tononi, G., Reeke, G. N., Sporns, O., & Edelman, G. M. (1994). Value-dependent selection in the brain: Simulation in a synthetic neural model. *Neuroscience*. DOI [10.1016/0306-4522(94)90592-4](https://doi.org/10.1016/0306-4522(94)90592-4) (`friston-valuedependent`)
+- Gerstner, W., Lehmann, M., Liakoni, V., Corneil, D., & Brea, J. (2018). Eligibility traces and plasticity on behavioral time scales: Experimental support of neoHebbian three-factor learning rules. *Frontiers in Neural Circuits*. DOI [10.3389/fncir.2018.00053](https://doi.org/10.3389/fncir.2018.00053) (`gerstner-eligibility`)
 - Hadders-Algra, M. (2000). The Neuronal Group Selection Theory: a framework to explain variation in normal motor development. *Developmental Medicine & Child Neurology*. DOI [10.1111/j.1469-8749.2000.tb00714.x](https://doi.org/10.1111/j.1469-8749.2000.tb00714.x) (`haddersalgra-ngst`)
 - Hadders-Algra, M. (2010). Variation and variability: Key words in human motor development. *Physical Therapy*. DOI [10.2522/ptj.20100006](https://doi.org/10.2522/ptj.20100006) (`haddersalgra-variation`)
-- Hadders-Algra, M. (2018). Early human motor development: From variation to the ability to vary and adapt. *Neuroscience & Biobehavioral Reviews*. DOI [10.1016/j.neubiorev.2018.05.009](https://doi.org/10.1016/j.neubiorev.2018.05.009) (`haddersalgra-early`) *(from the abstract)*
-- Petersson, P., Waldenström, A., Fåhraeus, C., & Schouenborg, J. (2003). Spontaneous muscle twitches during sleep guide spinal self-organization. *Nature*. DOI [10.1038/nature01719](https://doi.org/10.1038/nature01719)
-- Prechtl, H. F. R., et al. (1997). An early marker for neurological deficits after perinatal brain lesions. *The Lancet*. DOI [10.1016/S0140-6736(96)10182-3](https://doi.org/10.1016/S0140-6736(96)10182-3)
-- Schultz, W., Dayan, P., & Montague, P. R. (1997). A neural substrate of prediction and reward. *Science*. DOI [10.1126/science.275.5306.1593](https://doi.org/10.1126/science.275.5306.1593)
-- Sporns, O., & Edelman, G. M. (1993). Solving Bernstein's problem: A proposal for the development of coordinated movement by selection. *Child Development*. DOI [10.2307/1131321](https://doi.org/10.2307/1131321)
-- Tononi, G., Sporns, O., & Edelman, G. M. (1992). Reentry and the problem of integrating multiple cortical areas: Simulation of dynamic integration in the visual system. *Cerebral Cortex*. DOI [10.1093/cercor/2.4.310](https://doi.org/10.1093/cercor/2.4.310)
+- Hadders-Algra, M. (2018). Early human motor development: From variation to the ability to vary and adapt. *Neuroscience & Biobehavioral Reviews*. DOI [10.1016/j.neubiorev.2018.05.009](https://doi.org/10.1016/j.neubiorev.2018.05.009) (`haddersalgra-early`) *(from the abstract)* (`haddersalgra-early`)
+- Petersson, P., Waldenström, A., Fåhraeus, C., & Schouenborg, J. (2003). Spontaneous muscle twitches during sleep guide spinal self-organization. *Nature*. DOI [10.1038/nature01719](https://doi.org/10.1038/nature01719) (`petersson-spontaneous`)
+- Prechtl, H. F. R., et al. (1997). An early marker for neurological deficits after perinatal brain lesions. *The Lancet*. DOI [10.1016/S0140-6736(96)10182-3](https://doi.org/10.1016/S0140-6736(96)10182-3) (`prechtl-early`)
+- Schultz, W., Dayan, P., & Montague, P. R. (1997). A neural substrate of prediction and reward. *Science*. DOI [10.1126/science.275.5306.1593](https://doi.org/10.1126/science.275.5306.1593) (`schultz-neural`)
+- Sporns, O., & Edelman, G. M. (1993). Solving Bernstein's problem: A proposal for the development of coordinated movement by selection. *Child Development*. DOI [10.2307/1131321](https://doi.org/10.2307/1131321) (`sporns-solving`)
+- Tononi, G., Sporns, O., & Edelman, G. M. (1992). Reentry and the problem of integrating multiple cortical areas: Simulation of dynamic integration in the visual system. *Cerebral Cortex*. DOI [10.1093/cercor/2.4.310](https://doi.org/10.1093/cercor/2.4.310) (`tononi-reentry`)
 
 **Part 3: Dynamic systems and dynamic fields**
 
-- Amari, S. (1977). Dynamics of pattern formation in lateral-inhibition type neural fields. *Biological Cybernetics*. DOI [10.1007/BF00337259](https://doi.org/10.1007/BF00337259)
-- Bastian, A., Riehle, A., Erlhagen, W., & Schöner, G. (1998). Prior information preshapes the population representation of movement direction in motor cortex. *NeuroReport*. DOI [10.1097/00001756-199801260-00025](https://doi.org/10.1097/00001756-199801260-00025)
-- Bastian, A., Schöner, G., & Riehle, A. (2003). Preshaping and continuous evolution of motor cortical representations during movement preparation. *European Journal of Neuroscience*. DOI [10.1046/j.1460-9568.2003.02906.x](https://doi.org/10.1046/j.1460-9568.2003.02906.x)
-- Chaudhuri, R., Gerçek, B., Pandey, B., Peyrache, A., & Fiete, I. (2019). The intrinsic attractor manifold and population dynamics of a canonical cognitive circuit across waking and sleep. *Nature Neuroscience*. DOI [10.1038/s41593-019-0460-x](https://doi.org/10.1038/s41593-019-0460-x). Open-access preprint: DOI [10.1101/516021](https://doi.org/10.1101/516021)
-- Churchland, M. M., et al. (2012). Neural population dynamics during reaching. *Nature*. DOI [10.1038/nature11129](https://doi.org/10.1038/nature11129)
-- Collins, S., Ruina, A., Tedrake, R., & Wisse, M. (2005). Efficient bipedal robots based on passive-dynamic walkers. *Science*. DOI [10.1126/science.1107799](https://doi.org/10.1126/science.1107799)
-- Georgopoulos, A. P., Schwartz, A. B., & Kettner, R. E. (1986). Neuronal population coding of movement direction. *Science*. DOI [10.1126/science.3749885](https://doi.org/10.1126/science.3749885)
-- Haken, H., Kelso, J. A. S., & Bunz, H. (1985). A theoretical model of phase transitions in human hand movements. *Biological Cybernetics*. DOI [10.1007/BF00336922](https://doi.org/10.1007/BF00336922)
-- Hoyt, D. F., & Taylor, C. R. (1981). Gait and the energetics of locomotion in horses. *Nature*. DOI [10.1038/292239a0](https://doi.org/10.1038/292239a0)
-- Jancke, D., et al. (1999). Parametric population representation of retinal location: Neuronal interaction dynamics in cat primary visual cortex. *Journal of Neuroscience*. DOI [10.1523/JNEUROSCI.19-20-09016.1999](https://doi.org/10.1523/JNEUROSCI.19-20-09016.1999)
-- Kelso, J. A. S., Scholz, J. P., & Schöner, G. (1986). Nonequilibrium phase transitions in coordinated biological motion: Critical fluctuations. *Physics Letters A*. DOI [10.1016/0375-9601(86)90359-2](https://doi.org/10.1016/0375-9601(86)90359-2)
-- Kim, S. S., Rouault, H., Druckmann, S., & Jayaraman, V. (2017). Ring attractor dynamics in the *Drosophila* central brain. *Science*. DOI [10.1126/science.aal4835](https://doi.org/10.1126/science.aal4835)
+- Amari, S. (1977). Dynamics of pattern formation in lateral-inhibition type neural fields. *Biological Cybernetics*. DOI [10.1007/BF00337259](https://doi.org/10.1007/BF00337259) (`amari-dynamics`)
+- Bastian, A., Riehle, A., Erlhagen, W., & Schöner, G. (1998). Prior information preshapes the population representation of movement direction in motor cortex. *NeuroReport*. DOI [10.1097/00001756-199801260-00025](https://doi.org/10.1097/00001756-199801260-00025) (`bastian-prior`)
+- Bastian, A., Schöner, G., & Riehle, A. (2003). Preshaping and continuous evolution of motor cortical representations during movement preparation. *European Journal of Neuroscience*. DOI [10.1046/j.1460-9568.2003.02906.x](https://doi.org/10.1046/j.1460-9568.2003.02906.x) (`bastian-preshaping`)
+- Chaudhuri, R., Gerçek, B., Pandey, B., Peyrache, A., & Fiete, I. (2019). The intrinsic attractor manifold and population dynamics of a canonical cognitive circuit across waking and sleep. *Nature Neuroscience*. DOI [10.1038/s41593-019-0460-x](https://doi.org/10.1038/s41593-019-0460-x). Open-access preprint: DOI [10.1101/516021](https://doi.org/10.1101/516021) (`chaudhuri-intrinsic`)
+- Churchland, M. M., et al. (2012). Neural population dynamics during reaching. *Nature*. DOI [10.1038/nature11129](https://doi.org/10.1038/nature11129) (`churchland-neural`)
+- Collins, S., Ruina, A., Tedrake, R., & Wisse, M. (2005). Efficient bipedal robots based on passive-dynamic walkers. *Science*. DOI [10.1126/science.1107799](https://doi.org/10.1126/science.1107799) (`collins-efficient`)
+- Georgopoulos, A. P., Schwartz, A. B., & Kettner, R. E. (1986). Neuronal population coding of movement direction. *Science*. DOI [10.1126/science.3749885](https://doi.org/10.1126/science.3749885) (`georgopoulos-neuronal`)
+- Haken, H., Kelso, J. A. S., & Bunz, H. (1985). A theoretical model of phase transitions in human hand movements. *Biological Cybernetics*. DOI [10.1007/BF00336922](https://doi.org/10.1007/BF00336922) (`haken-theoretical`)
+- Hoyt, D. F., & Taylor, C. R. (1981). Gait and the energetics of locomotion in horses. *Nature*. DOI [10.1038/292239a0](https://doi.org/10.1038/292239a0) (`hoyt-gait`)
+- Jancke, D., et al. (1999). Parametric population representation of retinal location: Neuronal interaction dynamics in cat primary visual cortex. *Journal of Neuroscience*. DOI [10.1523/JNEUROSCI.19-20-09016.1999](https://doi.org/10.1523/JNEUROSCI.19-20-09016.1999) (`jancke-parametric`)
+- Kelso, J. A. S., Scholz, J. P., & Schöner, G. (1986). Nonequilibrium phase transitions in coordinated biological motion: Critical fluctuations. *Physics Letters A*. DOI [10.1016/0375-9601(86)90359-2](https://doi.org/10.1016/0375-9601(86)90359-2) (`kelso-nonequilibrium`)
+- Kim, S. S., Rouault, H., Druckmann, S., & Jayaraman, V. (2017). Ring attractor dynamics in the *Drosophila* central brain. *Science*. DOI [10.1126/science.aal4835](https://doi.org/10.1126/science.aal4835) (`kim-ring`)
 - Lomp, O., et al. (2016). Developing Dynamic Field Theory architectures for embodied cognitive systems with cedar. *Frontiers in Neurorobotics*. DOI [10.3389/fnbot.2016.00014](https://doi.org/10.3389/fnbot.2016.00014) (`lomp-architectures`)
-- McGeer, T. (1990). Passive dynamic walking. *The International Journal of Robotics Research*. DOI [10.1177/027836499000900206](https://doi.org/10.1177/027836499000900206)
-- Sandamirskaya, Y. (2014). Dynamic neural fields as a step toward cognitive neuromorphic architectures. *Frontiers in Neuroscience*. DOI [10.3389/fnins.2013.00276](https://doi.org/10.3389/fnins.2013.00276)
-- Scheffer, M., et al. (2009). Early-warning signals for critical transitions. *Nature*. DOI [10.1038/nature08227](https://doi.org/10.1038/nature08227)
-- Scholz, J. P., Kelso, J. A. S., & Schöner, G. (1987). Nonequilibrium phase transitions in coordinated biological motion: Critical slowing down and switching time. *Physics Letters A*. DOI [10.1016/0375-9601(87)90038-7](https://doi.org/10.1016/0375-9601(87)90038-7)
-- Schöner, G., Dose, M., & Engels, C. (1995). Dynamics of behavior: Theory and applications for autonomous robot architectures. *Robotics and Autonomous Systems*. DOI [10.1016/0921-8890(95)00049-6](https://doi.org/10.1016/0921-8890(95)00049-6)
-- Schöner, G., & Kelso, J. A. S. (1988). Dynamic pattern generation in behavioral and neural systems. *Science*. DOI [10.1126/science.3281253](https://doi.org/10.1126/science.3281253)
-- Schöner, G., Spencer, J. P., & the DFT Research Group (2016). *Dynamic Thinking: A Primer on Dynamic Field Theory*. Oxford University Press. DOI [10.1093/acprof:oso/9780199300563.001.0001](https://doi.org/10.1093/acprof:oso/9780199300563.001.0001). **The** textbook for Part 3, with exercises and simulators.
+- McGeer, T. (1990). Passive dynamic walking. *The International Journal of Robotics Research*. DOI [10.1177/027836499000900206](https://doi.org/10.1177/027836499000900206) (`mcgeer-passive`)
+- Sandamirskaya, Y. (2014). Dynamic neural fields as a step toward cognitive neuromorphic architectures. *Frontiers in Neuroscience*. DOI [10.3389/fnins.2013.00276](https://doi.org/10.3389/fnins.2013.00276) (`sandamirskaya-neuromorphic`)
+- Scheffer, M., et al. (2009). Early-warning signals for critical transitions. *Nature*. DOI [10.1038/nature08227](https://doi.org/10.1038/nature08227) (`scheffer-earlywarning`)
+- Scholz, J. P., Kelso, J. A. S., & Schöner, G. (1987). Nonequilibrium phase transitions in coordinated biological motion: Critical slowing down and switching time. *Physics Letters A*. DOI [10.1016/0375-9601(87)90038-7](https://doi.org/10.1016/0375-9601(87)90038-7) (`scholz-nonequilibrium`)
+- Schöner, G., Dose, M., & Engels, C. (1995). Dynamics of behavior: Theory and applications for autonomous robot architectures. *Robotics and Autonomous Systems*. DOI [10.1016/0921-8890(95)00049-6](https://doi.org/10.1016/0921-8890(95)00049-6) (`schoner-behavior`)
+- Schöner, G., & Kelso, J. A. S. (1988). Dynamic pattern generation in behavioral and neural systems. *Science*. DOI [10.1126/science.3281253](https://doi.org/10.1126/science.3281253) (`schoner-pattern`)
+- Schöner, G., Spencer, J. P., & the DFT Research Group (2016). *Dynamic Thinking: A Primer on Dynamic Field Theory*. Oxford University Press. DOI [10.1093/acprof:oso/9780199300563.001.0001](https://doi.org/10.1093/acprof:oso/9780199300563.001.0001). **The** textbook for Part 3, with exercises and simulators. (`schoner-thinking`)
 - Schöner, G., & Thelen, E. (2006). Using dynamic field theory to rethink infant habituation. *Psychological Review*. DOI [10.1037/0033-295X.113.2.273](https://doi.org/10.1037/0033-295X.113.2.273) (`dft-habituation`)
-- Schutte, A. R., Spencer, J. P., & Schöner, G. (2003). Testing the dynamic field theory: Working memory for locations becomes more spatially precise over development. *Child Development*. DOI [10.1111/1467-8624.00614](https://doi.org/10.1111/1467-8624.00614)
-- Seelig, J. D., & Jayaraman, V. (2015). Neural dynamics for landmark orientation and angular path integration. *Nature*. DOI [10.1038/nature14446](https://doi.org/10.1038/nature14446)
+- Schutte, A. R., Spencer, J. P., & Schöner, G. (2003). Testing the dynamic field theory: Working memory for locations becomes more spatially precise over development. *Child Development*. DOI [10.1111/1467-8624.00614](https://doi.org/10.1111/1467-8624.00614) (`schutte-testing`)
+- Seelig, J. D., & Jayaraman, V. (2015). Neural dynamics for landmark orientation and angular path integration. *Nature*. DOI [10.1038/nature14446](https://doi.org/10.1038/nature14446) (`seelig-neural`)
 - Smith, L. B., & Thelen, E. (2003). Development as a dynamic system. *Trends in Cognitive Sciences*. DOI [10.1016/S1364-6613(03)00156-6](https://doi.org/10.1016/S1364-6613(03)00156-6) (`dst-tics-2003`)
-- Smith, L. B., Thelen, E., Titzer, R., & McLin, D. (1999). Knowing in the context of acting: The task dynamics of the A-not-B error. *Psychological Review*. DOI [10.1037/0033-295X.106.2.235](https://doi.org/10.1037/0033-295X.106.2.235)
+- Smith, L. B., Thelen, E., Titzer, R., & McLin, D. (1999). Knowing in the context of acting: The task dynamics of the A-not-B error. *Psychological Review*. DOI [10.1037/0033-295X.106.2.235](https://doi.org/10.1037/0033-295X.106.2.235) (`smith-knowing`)
 - Spencer, J. P., et al. (2011). Twenty years and going strong: A dynamic systems revolution in motor and cognitive development. *Child Development Perspectives*. DOI [10.1111/j.1750-8606.2011.00194.x](https://doi.org/10.1111/j.1750-8606.2011.00194.x) (`spencer-dynamic`)
-- Thelen, E., & Fisher, D. M. (1982). Newborn stepping: An explanation for a "disappearing" reflex. *Developmental Psychology*. DOI [10.1037/0012-1649.18.5.760](https://doi.org/10.1037/0012-1649.18.5.760)
-- Thelen, E., Fisher, D. M., & Ridley-Johnson, R. (1984). The relationship between physical growth and a newborn reflex. *Infant Behavior and Development*. DOI [10.1016/S0163-6383(84)80007-7](https://doi.org/10.1016/S0163-6383(84)80007-7)
-- Thelen, E., Schöner, G., Scheier, C., & Smith, L. B. (2001). The dynamics of embodiment: A field theory of infant perseverative reaching. *Behavioral and Brain Sciences*. DOI [10.1017/S0140525X01003910](https://doi.org/10.1017/S0140525X01003910)
-- Thelen, E., & Smith, L. B. (1994). *A Dynamic Systems Approach to the Development of Cognition and Action*. MIT Press. DOI [10.7551/mitpress/2524.001.0001](https://doi.org/10.7551/mitpress/2524.001.0001)
-- Thelen, E., & Ulrich, B. D. (1991). Hidden skills: A dynamic systems analysis of treadmill stepping during the first year. *Monographs of the Society for Research in Child Development*. DOI [10.2307/1166099](https://doi.org/10.2307/1166099)
-- Wilson, H. R., & Cowan, J. D. (1973). A mathematical theory of the functional dynamics of cortical and thalamic nervous tissue. *Kybernetik*. DOI [10.1007/BF00288786](https://doi.org/10.1007/BF00288786)
+- Thelen, E., & Fisher, D. M. (1982). Newborn stepping: An explanation for a "disappearing" reflex. *Developmental Psychology*. DOI [10.1037/0012-1649.18.5.760](https://doi.org/10.1037/0012-1649.18.5.760) (`thelen-newborn`)
+- Thelen, E., Fisher, D. M., & Ridley-Johnson, R. (1984). The relationship between physical growth and a newborn reflex. *Infant Behavior and Development*. DOI [10.1016/S0163-6383(84)80007-7](https://doi.org/10.1016/S0163-6383(84)80007-7) (`thelen-relationship`)
+- Thelen, E., Schöner, G., Scheier, C., & Smith, L. B. (2001). The dynamics of embodiment: A field theory of infant perseverative reaching. *Behavioral and Brain Sciences*. DOI [10.1017/S0140525X01003910](https://doi.org/10.1017/S0140525X01003910) (`thelen-embodiment`)
+- Thelen, E., & Smith, L. B. (1994). *A Dynamic Systems Approach to the Development of Cognition and Action*. MIT Press. DOI [10.7551/mitpress/2524.001.0001](https://doi.org/10.7551/mitpress/2524.001.0001) (`thelen-systems`)
+- Thelen, E., & Ulrich, B. D. (1991). Hidden skills: A dynamic systems analysis of treadmill stepping during the first year. *Monographs of the Society for Research in Child Development*. DOI [10.2307/1166099](https://doi.org/10.2307/1166099) (`thelen-hidden`)
+- Wilson, H. R., & Cowan, J. D. (1973). A mathematical theory of the functional dynamics of cortical and thalamic nervous tissue. *Kybernetik*. DOI [10.1007/BF00288786](https://doi.org/10.1007/BF00288786) (`wilson-mathematical`)
 
 **Part 4: Reinforcement from sensorimotor predictability**
 
 - DeCasper, A. J., & Fifer, W. P. (1980). Of human bonding: Newborns prefer their mothers' voices. *Science*. DOI [10.1126/science.7375928](https://doi.org/10.1126/science.7375928) (`decasper-bonding`)
-- Eitam, B., Kennedy, P. M., & Higgins, E. T. (2013). Motivation from control. *Experimental Brain Research*. DOI [10.1007/s00221-012-3370-7](https://doi.org/10.1007/s00221-012-3370-7)
-- Hemed, E., et al. (2022). Motivation(s) from control: response-effect contingency and confirmation of sensorimotor predictions reinforce different levels of selection. *Experimental Brain Research*. DOI [10.1007/s00221-022-06345-3](https://doi.org/10.1007/s00221-022-06345-3) (`hemed-motivation`)
-- Oudeyer, P.-Y., Kaplan, F., & Hafner, V. V. (2007). Intrinsic motivation systems for autonomous mental development. *IEEE Transactions on Evolutionary Computation*. DOI [10.1109/TEVC.2006.890271](https://doi.org/10.1109/TEVC.2006.890271)
-- Ravid-Roth, T., et al. (2025). Learning to move, moving to learn: A quarter century of insights into infant motor development. *Infant Behavior and Development*. DOI [10.1016/j.infbeh.2025.102131](https://doi.org/10.1016/j.infbeh.2025.102131) (`ravidroth-learning`) *(from the abstract)*
-- Rovee, C. K., & Rovee, D. T. (1969). Conjugate reinforcement of infant exploratory behavior. *Journal of Experimental Child Psychology*. DOI [10.1016/0022-0965(69)90025-3](https://doi.org/10.1016/0022-0965(69)90025-3)
-- Spisak, J., et al. (2026). A computational model of infant sensorimotor exploration in the mobile paradigm. *IEEE Transactions on Cognitive and Developmental Systems*. DOI [10.1109/tcds.2025.3635281](https://doi.org/10.1109/tcds.2025.3635281) (`spisak-mobile`) *(from the abstract)*
+- Eitam, B., Kennedy, P. M., & Higgins, E. T. (2013). Motivation from control. *Experimental Brain Research*. DOI [10.1007/s00221-012-3370-7](https://doi.org/10.1007/s00221-012-3370-7) (`eitam-motivation`)
+- Oudeyer, P.-Y., Kaplan, F., & Hafner, V. V. (2007). Intrinsic motivation systems for autonomous mental development. *IEEE Transactions on Evolutionary Computation*. DOI [10.1109/TEVC.2006.890271](https://doi.org/10.1109/TEVC.2006.890271) (`oudeyer-intrinsic`)
+- Ravid-Roth, T., et al. (2025). Learning to move, moving to learn: A quarter century of insights into infant motor development. *Infant Behavior and Development*. DOI [10.1016/j.infbeh.2025.102131](https://doi.org/10.1016/j.infbeh.2025.102131) (`ravidroth-learning`) *(from the abstract)* (`ravidroth-learning`)
+- Rovee, C. K., & Rovee, D. T. (1969). Conjugate reinforcement of infant exploratory behavior. *Journal of Experimental Child Psychology*. DOI [10.1016/0022-0965(69)90025-3](https://doi.org/10.1016/0022-0965(69)90025-3) (`rovee-conjugate`)
+- Spisak, J., et al. (2026). A computational model of infant sensorimotor exploration in the mobile paradigm. *IEEE Transactions on Cognitive and Developmental Systems*. DOI [10.1109/tcds.2025.3635281](https://doi.org/10.1109/tcds.2025.3635281) (`spisak-mobile`) *(from the abstract)* (`spisak-mobile`)
 
 **Part 5: Putting the pieces together**
 
+- Bamford, O., Taciak, V., & Gewolb, I. H. (1992). The relationship between rhythmic swallowing and breathing during suckle feeding in term neonates. *Pediatric Research*. DOI [10.1203/00006450-199206000-00016](https://doi.org/10.1203/00006450-199206000-00016) (`bamford-swallowing`)
 - Barlow, S. M. (2009). Central pattern generation involved in oral and respiratory control for feeding in the term infant. *Current Opinion in Otolaryngology & Head and Neck Surgery*. DOI [10.1097/MOO.0b013e32832b312a](https://doi.org/10.1097/MOO.0b013e32832b312a) (`barlow-cpg`)
+- Bu'Lock, F., Woolridge, M. W., & Baum, J. D. (1990). Development of co-ordination of sucking, swallowing and breathing: Ultrasound study of term and preterm infants. *Developmental Medicine & Child Neurology*. DOI [10.1111/j.1469-8749.1990.tb08427.x](https://doi.org/10.1111/j.1469-8749.1990.tb08427.x) (`bulock-coordination`)
 - Erlhagen, W., & Schöner, G. (2002). Dynamic field theory of movement preparation. *Psychological Review*. DOI [10.1037/0033-295X.109.3.545](https://doi.org/10.1037/0033-295X.109.3.545) (`erlhagen-dft`)
-- Marder, E., & Bucher, D. (2001). Central pattern generators and the control of rhythmic movements. *Current Biology*. DOI [10.1016/S0960-9822(01)00581-4](https://doi.org/10.1016/S0960-9822(01)00581-4)
-- Sandamirskaya, Y., & Schöner, G. (2010). An embodied account of serial order: How instabilities drive sequence generation. *Neural Networks*. DOI [10.1016/j.neunet.2010.07.012](https://doi.org/10.1016/j.neunet.2010.07.012)
-- Schöner, G., Kopecz, K., & Erlhagen, W. (1997). The dynamic neural field theory of motor programming: Arm and eye movements. *Advances in Psychology*. DOI [10.1016/S0166-4115(97)80011-8](https://doi.org/10.1016/S0166-4115(97)80011-8)
+- Marder, E., & Bucher, D. (2001). Central pattern generators and the control of rhythmic movements. *Current Biology*. DOI [10.1016/S0960-9822(01)00581-4](https://doi.org/10.1016/S0960-9822(01)00581-4) (`marder-central`)
+- Sandamirskaya, Y., & Schöner, G. (2010). An embodied account of serial order: How instabilities drive sequence generation. *Neural Networks*. DOI [10.1016/j.neunet.2010.07.012](https://doi.org/10.1016/j.neunet.2010.07.012) (`sandamirskaya-embodied`)
+- Schöner, G., Kopecz, K., & Erlhagen, W. (1997). The dynamic neural field theory of motor programming: Arm and eye movements. *Advances in Psychology*. DOI [10.1016/S0166-4115(97)80011-8](https://doi.org/10.1016/S0166-4115(97)80011-8) (`schoner-motor`)
 
 [Research plan](./README.md) | [Theories](./theories.md) | [Research glossary](./research-glossary.md)
