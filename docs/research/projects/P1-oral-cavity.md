@@ -155,7 +155,7 @@ The robot we start from, and the newborn feeding it has to reproduce.
 **Sucking, swallowing and breathing together:**
 
 30. [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing): Vice and Gewolb (2008), *Respiratory patterns and strategies during feeding in preterm infants*. DOI [10.1111/j.1469-8749.2008.02065.x](https://doi.org/10.1111/j.1469-8749.2008.02065.x) (`vice-respiratory`). The finding that P1-BP1 tests.
-31. Gewolb and Vice (2006), *Maturational changes in the rhythms, patterning, and coordination of respiration and swallow during feeding in preterm and term infants*. DOI [10.1017/S001216220600123X](https://doi.org/10.1017/S001216220600123X) (`gewolb-maturational`). [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing)'s quantitative companion. P1-BP1's statistics depend on its full text, which we still need.
+31. Gewolb and Vice (2006), *Maturational changes in the rhythms, patterning, and coordination of respiration and swallow during feeding in preterm and term infants*. DOI [10.1017/S001216220600123X](https://doi.org/10.1017/S001216220600123X) (`gewolb-maturational`). [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing)'s quantitative companion. P1-BP1 takes its O1-O3 statistics from it.
 32. Bamford et al. (1992), *The Relationship between Rhythmic Swallowing and Breathing during Suckle Feeding in Term Neonates*. DOI [10.1203/00006450-199206000-00016](https://doi.org/10.1203/00006450-199206000-00016) (`bamford-swallowing`). The term counterpart to [F-M2](../../requirements/research/motor.md#f-m2-breathing-sucking-and-swallowing).
 33. Qureshi et al. (1999), *Changes in Rhythmic Swallow Patterns and Swallow-Breath Interactions during Suckle Feeding in Term Infants during the First Month of Life*. DOI [10.1203/00006450-199904020-01304](https://doi.org/10.1203/00006450-199904020-01304) (`qureshi-swallow`). Conference abstract. Cited by P1-BP1 for its margins.
 34. [F-M17](../../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration): Mizuno and Ueda (2003), *The maturation and coordination of sucking, swallowing, and respiration in preterm infants*. DOI [10.1067/mpd.2003.mpd0312](https://doi.org/10.1067/mpd.2003.mpd0312) (`mizuno-maturation`). Where swallows fall in the breathing cycle as preterm infants mature.
@@ -368,9 +368,10 @@ What this means for choosing findings:
     follows postmenstrual age rather than experience. P1 plans controllers that improve with practice, and maps feeding
     experience to age ([time mapping](#time-mapping)), so this challenges the design. Reproducing the preterm course may need a
     mechanism of maturation as well. The shift after a term infant's first week of feeding ([F-M20](../../requirements/research/motor.md#f-m20-swallowing-and-breathing-over-the-first-year)) may fit practice better.
-11. Where in the breathing cycle does a mature swallow fall? The papers don't obviously agree: the end of inspiration
-    ([F-M17](../../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration); Gewolb and Vice, 2006), expiration-swallow-expiration or inspiration-swallow-expiration (F-M2), or
-    mid-expiration in the first 48 hours ([F-M20](../../requirements/research/motor.md#f-m20-swallowing-and-breathing-over-the-first-year)). They may be classifying phases differently. P1-BP1's O3 has to pick one scheme.
+11. Where in the breathing cycle does a mature swallow fall? The papers don't agree: the end of inspiration, from 35 weeks PMA
+    ([F-M17](../../requirements/research/motor.md#f-m17-swallowing-moves-to-the-end-of-inspiration)) or only at term (Gewolb and Vice, 2006, who find the end of expiration commonest before that), expiration-swallow-expiration or inspiration-swallow-expiration (F-M2), or
+    mid-expiration in the first 48 hours ([F-M20](../../requirements/research/motor.md#f-m20-swallowing-and-breathing-over-the-first-year)). They classify phases differently, at least in part: a pause is over 0.15 s without airflow in
+    Bamford et al. (1992), and an apnea at least 2 s without chest movement in Gewolb and Vice. P1-BP1's O3 has to pick one scheme.
 12. How closely must the tongue and oral cavity match the [newborn dimensions](../../requirements/research/motor.md#physiological-constraints) to be admissible?
     BabyBot's tongue (40 × 28 mm) is about average in width for a term fetus, but between the 90th and 95th centiles in length.
 
@@ -388,8 +389,8 @@ any data is collected for it. After that, controllers are tuned on the calibrati
 and the test experiments are run once. Any later change is recorded as described in
 [Amendments](#amendments).
 
-Several values marked *TODO* need the full text of Gewolb and Vice (2006), of which only the
-abstract has been read. The protocol assumes open questions 1 and 6 are answered "sucking, swallowing
+Gewolb and Vice (2006) has now been read in full, and its statistics are under
+[Primary outcomes](#primary-outcomes). The values that depend on them are still marked *TODO*. The protocol assumes open questions 1 and 6 are answered "sucking, swallowing
 and breathing together" and "nutritive". With dry sucking alone, F-M2 cannot be tested, and this
 protocol would shrink to the suck-rhythm findings the literature review adds.
 
@@ -398,7 +399,7 @@ protocol would shrink to the suck-rhythm findings the literature review adds.
 | System under study, boundary, substrate | [System, boundary, and substrate](#system-boundary-and-substrate) | Drafted. Substrate depends on open question 8 |
 | Benchmark version and the calibration/test split | [Benchmark](#benchmark-newborn-feeding-v1) | Drafted. E-M?-1 needs its finding |
 | Per experiment: primary outcomes, levels, measurement mapping, exclusion rules, deviations from the human paradigm | [Primary outcomes](#primary-outcomes), [Measurement mapping](#measurement-mapping), [Exclusion rules](#exclusion-rules), [Deviations from the infant paradigm](#deviations-from-the-infant-paradigm) | Drafted. Statistics and detection criteria are *TODO* |
-| Δ per primary outcome, how it was chosen, raw or standardized | [Margins](#margins) | *TODO*: needs Gewolb and Vice (2006) |
+| Δ per primary outcome, how it was chosen, raw or standardized | [Margins](#margins) | *TODO*: the statistics from Gewolb and Vice (2006) are now in, the margins are not chosen |
 | α and multiplicity corrections | [α and multiplicity](#α-and-multiplicity) | Drafted |
 | Individuals: what counts, how many, and why | [Individuals and sample size](#individuals-and-sample-size) | Drafted. Number is *TODO* |
 | Time mapping | [Time mapping](#time-mapping) | Drafted |
@@ -474,15 +475,42 @@ From Vice and Gewolb's full text, which describes these patterns qualitatively:
 
 The paper gives no numbers for O1-O3: no counts of infants or feeds showing O1, and no means or
 standard deviations for O2 or O3. Those come from the same group's quantitative companion,
-Gewolb and Vice (2006), which this protocol should take its O1-O3 statistics from (*TODO*: get and
-read it). From its abstract, its measures are close to these but not the same:
+Gewolb and Vice (2006), which this protocol should take its O1-O3 statistics from. From its full text, its measures are
+close to these but not the same:
 
 - For **O1**, it reports the percentage of *swallows* that are apneic (16.6%, 6.6% and 1.5%, falling with age), not of
   feeds that show the pattern. O1 could be redefined to match.
 - For **O2**, it reports the variability of breath-breath and swallow-breath intervals, rather than a circular variance.
 - Its age bands are 35 weeks PMA or less, over 35 weeks, and term, where E-M2-1 and E-M2-3 use 32-33.9, 34-35.9 and
   36 or more.
-- Its 20 preterm infants may overlap with Vice and Gewolb's 34: same group, same range of gestational ages.
+- Its 20 preterm infants are those of Gewolb et al. (2001), and its 16 term infants those of Qureshi et al. (2002). The
+  preterm infants may also overlap with Vice and Gewolb's 34: same group, same range of gestational ages.
+- For **O3**, it classifies each swallow by the breathing before and after it, from chest movement, with an apnea being at
+  least 2 s.
+
+Its statistics are means, with standard errors (not standard deviations) in parentheses. The preterm columns are 21 and 20
+recordings of the same 20 infants, each treated as a separate data point.
+
+| Gewolb and Vice (2006) | Preterm, ≤35 weeks PMA | Preterm, >35 weeks PMA | Term, 1-4 days | Term, 1 month | Term, combined |
+|---|---|---|---|---|---|
+| Apneic swallows, % (O1) | 16.6 (4.7) | 6.6 (1.6)* | - | - | 1.5 (0.4) |
+| Breath-breath coefficient of variation (O2) | 0.693 (0.059) | 0.641 (0.052) | - | - | 0.405 (0.016) |
+| Swallow-breath coefficient of variation (O2) | 0.259 (0.021) | 0.260 (0.021) | - | - | 0.342 (0.021) |
+| Inspiration-swallow-inspiration, % (O3) | 6.6 (1.1) | 10.6 (1.7) | 11.4 (1.0) | 7.8 (1.4) | 9.5 (0.9) |
+| Inspiration-swallow-apnea, % (O3) | 0.2 (0.1) | 0.2 (0.1) | 0.0 (0.0) | 0.0 (0.0) | 0.0 (0.0) |
+| Inspiration-swallow-expiration, % (O3) | 12.3 (2.5) | 15.1 (3.2) | 38.6 (3.1) | 45.3 (4.0) | 42.0 (2.6) |
+| Apnea-swallow-inspiration, % (O3) | 6.5 (0.9) | 3.7 (0.6) | 0.3 (0.1) | 0.7 (0.3) | 0.5 (0.2) |
+| Apnea-swallow-apnea, % (O3) | 15.8 (4.0) | 5.6 (1.5) | 0.6 (0.4) | 1.5 (0.5) | 1.0 (0.3) |
+| Apnea-swallow-expiration, % (O3) | 0.5 (0.2) | 0.5 (0.2) | 0.1 (0.1) | 0.5 (0.3) | 0.3 (0.2) |
+| Expiration-swallow-inspiration, % (O3) | 33.4 (4.0) | 37.3 (4.1) | 31.7 (4.4) | 28.7 (4.5) | 30.1 (3.1) |
+| Expiration-swallow-apnea, % (O3) | 6.7 (0.9) | 4.0 (0.6) | 0.3 (0.2) | 1.1 (0.3) | 0.7 (0.2) |
+| Expiration-swallow-expiration, % (O3) | 17.9 (3.4) | 22.7 (3.5) | 17.3 (2.2) | 17.2 (2.0) | 17.3 (1.5) |
+
+\* From the abstract. The results section gives 6.7 (1.8).
+
+Two of these bear on the outcomes below. The swallow-breath interval is *more* variable at term, which the authors did not
+expect, so O2's "stabilizes with age" depends on the measure chosen. And the commonest preterm relationship is
+expiration-swallow-inspiration, not the two that Vice and Gewolb (2008) name.
 
 
 | ID | Outcome | [Level](../research-glossary.md#observables-and-level-of-abstraction) | Measured from | Developmental claim it tests |
@@ -518,7 +546,8 @@ gestational age at birth, bottle-fed for about half their oral feeds, and no int
 hemorrhage above grade 2, concurrent sepsis, craniofacial anomalies or maternal drug abuse. These have
 no robot equivalent beyond "a healthy, working individual" (see [Failed runs](#failed-runs)).
 Bamford et al. (1992) never used an infant's first feed, and left breath intervals over 2 s out of the
-breathing rate. (*TODO*: check Gewolb and Vice (2006) for feed-level exclusion rules.)
+breathing rate. Gewolb and Vice (2006) state no exclusions for feeds, but stopped any
+that reached 20 minutes, and left out swallow-breath intervals under 0.1 s.
 
 #### Deviations from the infant paradigm
 
@@ -534,7 +563,7 @@ breathing rate. (*TODO*: check Gewolb and Vice (2006) for feed-level exclusion r
 
 #### Margins
 
-*TODO*, once the statistics are extracted from Gewolb and Vice (2006) and Bamford et al. (1992):
+*TODO*, from the statistics of Gewolb and Vice (2006), [above](#primary-outcomes), and Bamford et al. (1992):
 Vice and Gewolb (2008) reports O1-O3 only qualitatively, so it cannot supply margins on its own. Δ for
 each outcome comes from the [usual order](../research-outcomes.md#choosing-the-margin-δ).
 Between-study variation is possible for O2 and O3 at term, since Bamford et al., Mizuno et al. and
@@ -659,7 +688,7 @@ from P1-BP1 and why.
 - Bamford, O., Taciak, V., & Gewolb, I. H. (1992). The relationship between rhythmic swallowing and breathing during suckle feeding in term neonates. *Pediatric Research*. DOI [10.1203/00006450-199206000-00016](https://doi.org/10.1203/00006450-199206000-00016) (`bamford-swallowing`)
 - Barlow, S. M. (2009). Central pattern generation involved in oral and respiratory control for feeding in the term infant. *Current Opinion in Otolaryngology & Head and Neck Surgery*, 17, 187-193. DOI [10.1097/MOO.0b013e32832b312a](https://doi.org/10.1097/MOO.0b013e32832b312a) (`barlow-cpg`)
 - Gewolb, I. H., Vice, F. L., Schweitzer-Kenney, E. L., Taciak, V. L., & Bosma, J. F. (2001). Developmental patterns of rhythmic suck and swallow in preterm infants. *Developmental Medicine & Child Neurology*, 43, 22-27. DOI [10.1111/j.1469-8749.2001.tb00381.x](https://doi.org/10.1111/j.1469-8749.2001.tb00381.x) - the recording methods Vice and Gewolb cite (`gewolb-rhythmic`)
-- Gewolb, I. H., & Vice, F. L. (2006). Maturational changes in the rhythms, patterning, and coordination of respiration and swallow during feeding in preterm and term infants. *Developmental Medicine & Child Neurology*, 48, 589-594. DOI [10.1017/S001216220600123X](https://doi.org/10.1017/S001216220600123X) - the quantitative source for O1-O3. Only the abstract has been read (`gewolb-maturational`)
+- Gewolb, I. H., & Vice, F. L. (2006). Maturational changes in the rhythms, patterning, and coordination of respiration and swallow during feeding in preterm and term infants. *Developmental Medicine & Child Neurology*, 48, 589-594. DOI [10.1017/S001216220600123X](https://doi.org/10.1017/S001216220600123X) - the quantitative source for O1-O3 (`gewolb-maturational`)
 - Mizuno, K., Ueda, A., & Takeuchi, T. (2002). Effects of different fluids on the relationship between swallowing and breathing during nutritive sucking in neonates. *Biology of the Neonate*. DOI [10.1159/000047183](https://doi.org/10.1159/000047183) (`mizuno-fluids`)
 - Qureshi, M., et al. (1999). Changes in rhythmic swallow patterns and swallow-breath interactions during suckle feeding in term infants during the first month of life. *Pediatric Research* (abstract). DOI [10.1203/00006450-199904020-01304](https://doi.org/10.1203/00006450-199904020-01304) (`qureshi-swallow`)
 - Qureshi, M. A., Vice, F. L., Taciak, V. L., Bosma, J. F., & Gewolb, I. H. (2002). Changes in rhythmic suckle feeding patterns in term infants in the first month of life. *Developmental Medicine & Child Neurology*, 44, 34-39. DOI [10.1111/j.1469-8749.2002.tb00256.x](https://doi.org/10.1111/j.1469-8749.2002.tb00256.x) (`qureshi-suckle`)
