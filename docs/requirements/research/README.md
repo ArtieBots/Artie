@@ -45,9 +45,20 @@ Each *finding* is a section headed by its ID and a short statement, followed by:
 * **Reproduced when**: What an Artie robot has to do to count as having met the finding (the research requirement). Again, typically this is just running the Artie through the same experimental procedure as described in the paper and showing statistical equivalence.
 * **Notes**: Any notes, useful thoughts/things to follow up on, related papers, caveats, etc.
 
+### Headline findings
+
+When a file collects many findings about the same ability, group them under a *headline finding*: the overarching thing that the findings add up to, such as "infants learn to breathe, suck, and swallow in combination". The [motor findings](./motor.md) are grouped this way. A group is a section with:
+
+* A heading that names the ability, without an ID (`## Breathing, sucking and swallowing`).
+* **Headline**: The headline finding, in one sentence.
+* A table of its findings.
+* The findings themselves, in the format above, one heading level down (`### F-M2: ...`).
+
+A headline finding is a summary, not a research requirement: it has no ID, and Artie meets it by meeting the findings under it. Findings keep their IDs, and links to them keep working, when they move into a group.
+
 ## Timeline
 
-[timeline.html](./timeline.html) plots every finding at the developmental age it describes, from early gestation to the first months after birth, with a filter by modality, zoom, and details for each finding. It is a standalone page: GitHub shows it as source, so open it in a browser (download it, or view it from a local checkout). Ideally we will host the Artie docs on a website at some point, so when that happens, this would just live as part of that website.
+[timeline.html](./timeline.html) plots the findings at the developmental ages they describe, from early gestation to the first months after birth, with a filter by modality, zoom, and details for each row. [Headline findings](#headline-findings) get one row each, spanning the ages of all the findings under them; a finding that isn't in a group gets its own. It is a standalone page: GitHub shows it as source, so open it in a browser (download it, or view it from a local checkout). Ideally we will host the Artie docs on a website at some point, so when that happens, this would just live as part of that website.
 
 It is generated from the findings in this folder by [make_timeline.py](./make_timeline.py), using each finding's **Age** field, along with the static snapshot below ([timeline.svg](./timeline.svg)). After adding or editing findings, regenerate both:
 
@@ -55,7 +66,7 @@ It is generated from the findings in this folder by [make_timeline.py](./make_ti
 python docs/requirements/research/make_timeline.py
 ```
 
-The script lists where it placed each finding, and warns about any Age field it cannot place. **Try to keep Age fields specific - "33-36 weeks' gestation", "2-5 days", "3 months" - so that they can be plotted by this tool.**
+The script lists where it placed each row, and warns about any Age field it cannot place. **Try to keep Age fields specific - "33-36 weeks' gestation", "2-5 days", "3 months" - so that they can be plotted by this tool.**
 
 CI runs the script with `--check`, and fails if either file is out of date or a finding's Age field can't be placed, so remember to regenerate and commit them along with the findings.
 
