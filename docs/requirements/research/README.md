@@ -40,7 +40,7 @@ Each *finding* is a section headed by its ID and a short statement, followed by:
 
 * **Finding**: What the infant can do, according to the souce.
 * **Age**: The developmental stage (ideally given in months). See [timeline](#timeline) below.
-* **Source**: The source (typically an academic paper, but any citable, authoritative source is acceptable), with its DOI listed in [references.bib](../../research/references.bib).
+* **Source**: The source (typically an academic paper, but any citable, authoritative source is acceptable), with an entry in [references.bib](../../research/references.bib), cited as described in [Citations](../../research/citations.md).
 * **Paradigm**: The experimental procedure used in the source to provide evidence for the claim. An Artie robot meets this finding (research requirement) when the robot is run through the same experimental setup and the results show statistical equivalence with the subjects in the source experiment. See the [Research Process](../../research/research-process.md).
 * **Reproduced when**: What an Artie robot has to do to count as having met the finding (the research requirement). Again, typically this is just running the Artie through the same experimental procedure as described in the paper and showing statistical equivalence.
 * **Notes**: Any notes, useful thoughts/things to follow up on, related papers, caveats, etc.

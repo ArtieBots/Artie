@@ -23,7 +23,7 @@ Artie's research is organized in four layers:
 1. **Robotics references**: As we implement theories in Artie (so that we can recreate findings), we often find ourselves doing difficult or even novel robotics/engineering tasks. When that happens, it makes sense to review the literature first. Robotics references we have found that may be helpful in the Artie Project can be found [in their own document](./robotics.md).
 1. **Projects**: The final document to touch on is the [Projects Roadmap](./projects/README.md). This document describes the various research projects that have been proposed or accomplished, and the format a typical Artie *project* should take. How a project decides whether a mechanism reproduces what infants do is described in the [research process](./research-process.md).
 
-Every paper we track for the various layers is cited by DOI, with an entry in [references.bib](./references.bib). Copies of papers are not kept in this repository, since that would constitute redistribution, which most publishers aren't a big fan of.
+Every paper we track for the various layers is cited by DOI, with an entry in [references.bib](./references.bib), in the form described in [Citations](./citations.md). Copies of papers are not kept in this repository, since that would constitute redistribution, which most publishers aren't a big fan of.
 
 Throughout the Artie documentation, you will see references to requirements (engineering requirements and research ones - i.e., *findings*), specific papers, and projects. These references are given as IDs that start with *F-* for *findings*, *T-* for *theories*, *R-* for *robotics*, and *P-* for *projects*.
 

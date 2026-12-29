@@ -122,6 +122,7 @@ For research contributions - extending our understanding of human development or
 1. [Research glossary](./docs/research/research-glossary.md) - the technical terms Artie research uses, some of which mean something more specific than usual: mechanism, individual, level of abstraction, and so on
 1. [Research outcomes](./docs/research/research-outcomes.md) - the kinds of results a project can aim for, and the claims that establish them, up to a technical definition of "more biologically plausible"
 1. [Research projects](./docs/research/projects/README.md) - the roadmap of projects, and the format for proposing one.
+1. [Citations](./docs/research/citations.md) - the one way papers are cited in the docs, the conventions for references.bib, and how to add a paper from Zotero.
 
 ### Engineering track
 
