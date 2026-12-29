@@ -114,7 +114,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Ar
 <rect x="4" y="806.0" width="4" height="10" rx="1" fill="var(--motor)"/><text x="12" y="815.0" class="label">F-M18  Milk transfer in preterm in…</text>
 <rect x="596.35" y="805.0" width="40.71" height="12" rx="6" fill="var(--motor)" fill-opacity="0.85"><title>F-M18: Milk transfer in preterm infants. Age: Preterm (as oral feeding begins, and at 6 to 8 oral feeds a day), compared with term infants at 0-4 weeks</title></rect>
 <rect x="4" y="828.0" width="4" height="10" rx="1" fill="var(--motor)"/><text x="12" y="837.0" class="label">F-M19  Breathing is reduced during…</text>
-<rect x="596.35" y="827.0" width="40.71" height="12" rx="6" fill="var(--motor)" fill-opacity="0.85"><title>F-M19: Breathing is reduced during bottle feeding. Age: Early infancy, term and preterm (exact ages are not in the abstract)</title></rect>
+<rect x="596.35" y="827.0" width="40.71" height="12" rx="6" fill="var(--motor)" fill-opacity="0.85"><title>F-M19: Breathing is reduced during bottle feeding. Age: 2-7 weeks after birth, term and preterm (as reported by Bamford et al., 1992; check against the full text)</title></rect>
 <rect x="4" y="850.0" width="4" height="10" rx="1" fill="var(--motor)"/><text x="12" y="859.0" class="label">F-M20  Swallowing and breathing ov…</text>
 <rect x="596.35" y="849.0" width="531.04" height="12" rx="6" fill="var(--motor)" fill-opacity="0.85"><title>F-M20: Swallowing and breathing over the first year. Age: 0-12 months (first studied at 48 hours)</title></rect>
 <rect x="4" y="872.0" width="4" height="10" rx="1" fill="var(--motor)"/><text x="12" y="881.0" class="label">F-M21  Breastfeeding compared with…</text>
