@@ -106,7 +106,7 @@ def field(section, name):
 def plain(text):
     """Markdown to plain text: drop the citation keys, link targets and italics."""
     text = re.sub(r"\s*\(`[^`]+`\)", "", text)
-    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    text = re.sub(r"\[([^\]]+)\]\((?:[^()\s]|\([^()\s]*\))+\)", r"\1", text)
     return re.sub(r"\*([^*]+)\*", r"\1", text)
 
 
