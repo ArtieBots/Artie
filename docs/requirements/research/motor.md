@@ -29,6 +29,15 @@ locomotion, feeding, and facial movement. See the [entry format](./README.md#ent
 | [F-M22](#f-m22-nutritive-and-non-nutritive-sucking) | Infants make fewer sucks and breaths per swallow when milk is flowing | About 7 weeks |
 | [F-M23](#f-m23-vacuum-and-tongue-movement-in-breastfeeding) | Infants draw milk from the breast with suction, by lowering the tongue | 3-24 weeks |
 | [F-M24](#f-m24-non-nutritive-sucking-at-birth) | Newborns suck a finger in bursts; preterm infants suck less and pause longer | Neonate (preterm and term) |
+| [F-M25](#f-m25-faster-milk-flow-changes-sucking-and-breathing) | Term infants suck and swallow more, and breathe less, when milk flows faster | 5-12 days |
+| [F-M26](#f-m26-milk-flow-in-preterm-infants) | Preterm infants suck more weakly, and breathe less, on a high-flow nipple | Preterm |
+| [F-M27](#f-m27-sucking-develops-in-stages) | In preterm infants, expression matures first, then suction, then their rhythmic alternation | Preterm |
+| [F-M28](#f-m28-preterm-feeding-efficiency-and-experience) | Preterm infants with more feeding experience feed more efficiently, at most gestational ages | 32-37 weeks' gestation |
+| [F-M29](#f-m29-feeding-experience-predicts-preterm-feeding) | How well a preterm infant feeds is best predicted by feeding experience | Preterm |
+| [F-M30](#f-m30-swallowing-pauses-shorten-with-gestation) | In preterm infants, the breathing pauses for swallowing shorten with gestation, not feeding experience | Preterm to term |
+| [F-M31](#f-m31-sucking-bursts-lengthen-over-six-months) | From 1 to 6 months, infants suck in longer and fewer bursts | 1-6 months |
+| [F-M32](#f-m32-newborns-control-the-shape-of-a-suck) | The pressure within a newborn's suck follows a smooth, controlled course | Newborn |
+| [F-M33](#f-m33-preterm-infants-suck-more-weakly-than-term-infants) | Preterm infants suck with less pressure, and take less milk per suck, than term infants | 35-39 weeks PMA |
 
 F-M4 and F-M13 were judged to be [overview papers](#overview-papers), not findings. That's why their numbers are missing from the table.
 
@@ -48,7 +57,7 @@ F-M4 and F-M13 were judged to be [overview papers](#overview-papers), not findin
 - **Source:** Vice and Gewolb, *Respiratory patterns and strategies during feeding in preterm infants*. DOI [10.1111/j.1469-8749.2008.02065.x](https://doi.org/10.1111/j.1469-8749.2008.02065.x) (`vice-respiratory`)
 - **Paradigm:** Longitudinal bottle feeding: each infant recorded weekly from the start of bottle feeding until discharge, with pharyngeal pressure, nasal airflow, and thoraco-abdominal movement recorded simultaneously.
 - **Reproduced when:** *TODO*: proposed in [P1's plausibility protocol](../../research/projects/P1-oral-cavity.md#p1-bp1-plausibility-protocol-for-f-m2), to be copied here once the numbers it needs are in.
-- **Notes:** Similar findings exist for at-term newborns (e.g., Bamford et al., *The Relationship between Rhythmic Swallowing and Breathing during Suckle Feeding in Term Neonates*, DOI [10.1203/00006450-199206000-00016](https://doi.org/10.1203/00006450-199206000-00016), `bamford-swallowing`). Worked on by [P1: Oral cavity](../../research/projects/P1-oral-cavity.md). *(From the full text: the paper describes the maturation of these patterns qualitatively and gives no numbers for them; its only table is respiratory synchrony by age. The quantitative measures are in the same group's Gewolb and Vice (2006), DOI [10.1017/S001216220600123X](https://doi.org/10.1017/S001216220600123X) (`gewolb-maturational`), and the recording methods in Gewolb et al. (2001) (`gewolb-rhythmic`, now [F-M16](#f-m16-preterm-suck-rhythm-matures-with-age)).)* From Gewolb and Vice (2006), in 20 preterm and 16 term infants: *apneic swallows* (three or more with no breath between them) fall from 16.6% of swallows at 35 weeks postmenstrual age or less, to 6.6% after 35 weeks, to 1.5% at term; breathing during swallow runs is steadier at term (coefficient of variation 0.69, 0.64, 0.41; the two preterm groups do not differ significantly); and more swallows fall at the end of inspiration at term (12%, 15%, 42%). Against the general trend, the swallow-to-breath interval is *more* variable at term (coefficient of variation 0.34, against 0.26 in both preterm groups). The commonest pattern in the preterm infants is expiration-swallow-inspiration (33% and 37%), which does not match Vice and Gewolb (2008), who name expiration-swallow-expiration and inspiration-swallow-expiration as the commonest. The infants are the same ones as in [F-M16](#f-m16-preterm-suck-rhythm-matures-with-age) (preterm) and [F-M15](#f-m15-suck-and-swallow-rhythm-in-the-first-month) (term), so the three papers are not independent, and repeat recordings of an infant are treated as separate data points. *(From the full text.)* From Bamford et al. (1992), in 23 term infants at 14-48 hours: there is little coordination between swallowing and breathing, swallows occur in every phase of breathing (the commonest pattern, inspiration-swallow-expiration, is 24%), and swallow rhythm is kept up at the expense of breathing. *(From the full text.)* [F-M15](#f-m15-suck-and-swallow-rhythm-in-the-first-month) to [F-M24](#f-m24-non-nutritive-sucking-at-birth) cover the rest of newborn feeding.
+- **Notes:** Similar findings exist for at-term newborns (e.g., Bamford et al., *The Relationship between Rhythmic Swallowing and Breathing during Suckle Feeding in Term Neonates*, DOI [10.1203/00006450-199206000-00016](https://doi.org/10.1203/00006450-199206000-00016), `bamford-swallowing`). Worked on by [P1: Oral cavity](../../research/projects/P1-oral-cavity.md). *(From the full text: the paper describes the maturation of these patterns qualitatively and gives no numbers for them; its only table is respiratory synchrony by age. The quantitative measures are in the same group's Gewolb and Vice (2006), DOI [10.1017/S001216220600123X](https://doi.org/10.1017/S001216220600123X) (`gewolb-maturational`), and the recording methods in Gewolb et al. (2001) (`gewolb-rhythmic`, now [F-M16](#f-m16-preterm-suck-rhythm-matures-with-age)).)* From Gewolb and Vice (2006), in 20 preterm and 16 term infants: *apneic swallows* (three or more with no breath between them) fall from 16.6% of swallows at 35 weeks postmenstrual age or less, to 6.6% after 35 weeks, to 1.5% at term; breathing during swallow runs is steadier at term (coefficient of variation 0.69, 0.64, 0.41; the two preterm groups do not differ significantly); and more swallows fall at the end of inspiration at term (12%, 15%, 42%). Against the general trend, the swallow-to-breath interval is *more* variable at term (coefficient of variation 0.34, against 0.26 in both preterm groups). The commonest pattern in the preterm infants is expiration-swallow-inspiration (33% and 37%), which does not match Vice and Gewolb (2008), who name expiration-swallow-expiration and inspiration-swallow-expiration as the commonest. The infants are the same ones as in [F-M16](#f-m16-preterm-suck-rhythm-matures-with-age) (preterm) and [F-M15](#f-m15-suck-and-swallow-rhythm-in-the-first-month) (term), so the three papers are not independent, and repeat recordings of an infant are treated as separate data points. *(From the full text.)* From Bamford et al. (1992), in 23 term infants at 14-48 hours: there is little coordination between swallowing and breathing, swallows occur in every phase of breathing (the commonest pattern, inspiration-swallow-expiration, is 24%), and swallow rhythm is kept up at the expense of breathing. *(From the full text.)* [F-M15](#f-m15-suck-and-swallow-rhythm-in-the-first-month) to [F-M33](#f-m33-preterm-infants-suck-more-weakly-than-term-infants) cover the rest of newborn feeding.
 
 ## F-M3: Fetal facial expressions
 
@@ -147,7 +156,7 @@ F-M4 and F-M13 were judged to be [overview papers](#overview-papers), not findin
 - **Source:** Qureshi et al., *Changes in rhythmic suckle feeding patterns in term infants in the first month of life*. DOI [10.1111/j.1469-8749.2002.tb00256.x](https://doi.org/10.1111/j.1469-8749.2002.tb00256.x) (`qureshi-suckle`)
 - **Paradigm:** 16 healthy term infants, each bottle-fed room-temperature formula in a soundproof room at a scheduled feed, at 1-4 days and at about 1 month. Nipple pressure gives the sucks, and a transnasal pharyngeal pressure catheter the swallows, over the whole feed. A run is three or more events no more than 2 s apart; regularity is the coefficient of variation of the interval between events in runs. *(From the full text.)*
 - **Reproduced when:** *TODO*
-- **Notes:** Candidate gold standard for [P1](../../research/projects/P1-oral-cavity.md): it has means and standard deviations for every measure. The one-month suck rate is 70 per minute in the abstract but about 68 in the results. This is the full paper; `qureshi-swallow` is a 1999 conference abstract from the same group.
+- **Notes:** Candidate gold standard for [P1](../../research/projects/P1-oral-cavity.md): it has means and standard deviations for every measure. The one-month suck rate is 70 per minute in the abstract but about 68 in the results. This is the full paper; `qureshi-swallow` is a 1999 conference abstract from the same group. Supporting papers: Medoff-Cooper et al. (2010), *Sucking patterns and behavioral state in 1- and 2-day-old full-term infants*, DOI [10.1111/j.1552-6909.2010.01173.x](https://doi.org/10.1111/j.1552-6909.2010.01173.x) (`medoffcooper-state`): in 56 term infants, sucks become more frequent from the first day of life to the second, even after allowing for how alert the infant is *(from the full text)*; Lang et al. (2011), *Quantification of intraoral pressures during nutritive sucking: methods with normal infants*, DOI [10.1007/s00455-010-9305-1](https://doi.org/10.1007/s00455-010-9305-1) (`lang-orometer`): ten measures of sucking in 91 term infants, which change during a feed and with age; and McGowan et al. (1991), *Developmental patterns of normal nutritive sucking in infants*, DOI [10.1111/j.1469-8749.1991.tb14798.x](https://doi.org/10.1111/j.1469-8749.1991.tb14798.x) (`mcgowan-patterns`): from 1.5 to 11.5 months, sucking gets faster but the milk per suck *falls*, where here it rises over the first month. *(Lang et al. and McGowan et al. from the abstracts; check against the full texts.)*
 
 ## F-M16: Preterm suck rhythm matures with age
 
@@ -156,7 +165,7 @@ F-M4 and F-M13 were judged to be [overview papers](#overview-papers), not findin
 - **Source:** Gewolb et al., *Developmental patterns of rhythmic suck and swallow in preterm infants*. DOI [10.1111/j.1469-8749.2001.tb00381.x](https://doi.org/10.1111/j.1469-8749.2001.tb00381.x) (`gewolb-rhythmic`)
 - **Paradigm:** 20 healthy preterm infants (born at 26-33 weeks), recorded weekly on two to four occasions from the first bottle feeds until discharge: nipple and pharyngeal pressure, nasal airflow, and chest movement over a complete feed. Runs and regularity are defined as in [F-M15](#f-m15-suck-and-swallow-rhythm-in-the-first-month), and each measure is correlated with PMA and with age since birth. *(From the full text.)*
 - **Reproduced when:** *TODO*
-- **Notes:** The *learned or innate* conclusion matters for [P1](../../research/projects/P1-oral-cavity.md), whose controllers are meant to improve with practice. Amaizu et al. (2008) shows that the parts of the skill mature at different times (see [F-M18](#f-m18-milk-transfer-in-preterm-infants)).
+- **Notes:** The *learned or innate* conclusion matters for [P1](../../research/projects/P1-oral-cavity.md), whose controllers are meant to improve with practice. Amaizu et al. (2008) shows that the parts of the skill mature at different times (see [F-M18](#f-m18-milk-transfer-in-preterm-infants)). Compare [F-M30](#f-m30-swallowing-pauses-shorten-with-gestation), which also finds that maturity matters more than experience, and [F-M28](#f-m28-preterm-feeding-efficiency-and-experience) and [F-M29](#f-m29-feeding-experience-predicts-preterm-feeding), which find that experience matters to how well infants feed.
 
 ## F-M17: Swallowing moves to the end of inspiration
 
@@ -201,7 +210,7 @@ F-M4 and F-M13 were judged to be [overview papers](#overview-papers), not findin
 - **Source:** Goldfield et al., *Coordination of sucking, swallowing, and breathing and oxygen saturation during early infant breast-feeding and bottle-feeding*. DOI [10.1203/01.pdr.0000238378.24238.9d](https://doi.org/10.1203/01.pdr.0000238378.24238.9d) (`goldfield-coordination`)
 - **Paradigm:** 36 healthy term infants, breastfed exclusively for 4-6 weeks, then started on expressed milk from one of two bottle systems and studied within two weeks of that. Each was recorded for 3-4 minutes at the breast and at the bottle: intraoral pressure, swallowing sounds (a microphone below the cricoid), chest and abdominal movement, and oxygen saturation. Circular statistics test whether swallows favor a phase of the relation between sucking and breathing. *(From the full text.)*
 - **Reproduced when:** *TODO*
-- **Notes:** The choice of bottle and nipple changes the result, so P1 has to choose and report its own. Funded by Playtex, the maker of the bottle that did better, and mothers chose the bottle rather than being assigned one. Of 70 infants enrolled, 36 completed. Coordination was less stable in the hard-walled group, but the paper reports only a main effect of group, with no effect of breast against bottle and no interaction, so the difference can't be put down to the bottle. The circular statistics suit [P1-BP1](../../research/projects/P1-oral-cavity.md#p1-bp1-plausibility-protocol-for-f-m2)'s O2.
+- **Notes:** The choice of bottle and nipple changes the result, so P1 has to choose and report its own. Funded by Playtex, the maker of the bottle that did better, and mothers chose the bottle rather than being assigned one. Of 70 infants enrolled, 36 completed. Coordination was less stable in the hard-walled group, but the paper reports only a main effect of group, with no effect of breast against bottle and no interaction, so the difference can't be put down to the bottle. Supporting paper: Fadavi et al. (1997), *Mechanics and energetics of nutritive sucking: a functional comparison of commercially available nipples*, DOI [10.1016/s0022-3476(97)80016-9](https://doi.org/10.1016/s0022-3476(97)80016-9) (`fadavi-nipples`), which assigned 48 term infants to one of four nipples at random, and found that one gave a higher peak flow and more milk per suck, with no significant difference in suction, sucking frequency, or oxygen saturation. *(From the abstract; check against the full text.)* The circular statistics suit [P1-BP1](../../research/projects/P1-oral-cavity.md#p1-bp1-plausibility-protocol-for-f-m2)'s O2.
 
 ## F-M22: Nutritive and non-nutritive sucking
 
@@ -229,6 +238,87 @@ F-M4 and F-M13 were judged to be [overview papers](#overview-papers), not findin
 - **Paradigm:** 90 term (37 to under 42 weeks) and 90 preterm neonates. A clinician put an index finger in the awake infant's mouth for 30 s, twice, and scored the sucking with a clinical checklist (the test for oropharyngeal dysphagia in Indian neonates). *(From the full text.)*
 - **Reproduced when:** *TODO*
 - **Notes:** The only finding here that needs no liquid, so it is the natural one to start with if P1 begins dry. Scored by eye and touch, with no instruments. The paper gives the preterm range both as 28 and as 32 to under 37 weeks. The paper gives two measures of sucks per burst without saying how they differ: 8.2 (term) against 5.0 (preterm), used above, and 10.2 against 6.3, which its discussion uses.
+
+## F-M25: Faster milk flow changes sucking and breathing
+
+- **Finding:** When milk is made to flow faster, term infants suck and swallow more often, take bigger swallows, and breathe less; swallowing still closes the airway for as long as before. When the flow drops, they make more sucks for each swallow. The changes in milk intake, sucking and swallowing reverse when the flow goes back down.
+- **Age:** 5-12 days
+- **Source:** Al-Sayed et al., *Ventilatory sparing strategies and swallowing pattern during bottle feeding in human infants*. DOI [10.1152/jappl.1994.77.1.78](https://doi.org/10.1152/jappl.1994.77.1.78) (`alsayed-sparing`)
+- **Paradigm:** 7 healthy term infants, bottle-fed with the pressure in the bottle switched between low and high to change how easily milk flows. Nasal flowmeter for breathing, fluid-filled catheters in the throat and bottle for swallowing and sucking, and continuous measurement of the volume in the bottle. *(From the abstract; check against the full text.)*
+- **Reproduced when:** *TODO*
+- **Notes:** The same infant is compared with itself as one variable changes, so it is a direct test of whether a controller adapts. The authors suggest that the bigger swallows, and the extra sucks per swallow at low flow, both spare breathing. Consistent with [F-M19](#f-m19-breathing-is-reduced-during-bottle-feeding); the preterm counterpart is [F-M26](#f-m26-milk-flow-in-preterm-infants).
+
+## F-M26: Milk flow in preterm infants
+
+- **Finding:** With a high-flow nipple, preterm infants suck more weakly than with a low-flow one, and their breathing slows and shrinks more. The author concludes that preterm infants have a limited ability to regulate the flow of milk themselves.
+- **Age:** Preterm (exact ages are not in the abstract)
+- **Source:** Mathew, *Breathing patterns of preterm infants during bottle feeding: Role of milk flow*. DOI [10.1016/s0022-3476(05)83056-2](https://doi.org/10.1016/s0022-3476(05)83056-2) (`mathew-milkflow`)
+- **Paradigm:** Two phases. First, 10 preterm infants bottle-fed with two commercial nipples (one meant for term and one for preterm infants), which did not differ. Then 9 preterm infants fed with laser-cut nipples of low and high flow, whose flow varies much less from nipple to nipple. *(From the abstract; check against the full text.)*
+- **Reproduced when:** *TODO*
+- **Notes:** Commercial nipples of the same type varied so much in flow that no difference showed until laser-cut ones were used, so P1 should measure the flow of its own nipples.
+
+## F-M27: Sucking develops in stages
+
+- **Finding:** In preterm infants, sucking matures through five stages, defined by whether suction is present and by how rhythmic suction and expression (squeezing the nipple) are. Expression is established first, then suction, then a rhythmic alternation of the two. The stage goes up with postmenstrual age and with the number of oral feeds a day, and infants at later stages take more of their milk, faster.
+- **Age:** Preterm, from 1-2 to 6-8 oral feeds a day (exact ages are not in the abstract)
+- **Source:** Lau et al., *Characterization of the developmental stages of sucking in preterm infants during bottle feeding*. DOI [10.1080/080352500750043765](https://doi.org/10.1080/080352500750043765) (`lau-stages`)
+- **Paradigm:** Longitudinal bottle feeding with a nipple that measures suction and expression separately, at 1-2, 3-5 and 6-8 oral feeds a day. Outcomes are the percentage of the milk taken and the rate (ml/min). *(From the abstract; check against the full text.)* *(The order of the stages is as Tamilia et al. (2014) report it.)*
+- **Reproduced when:** *TODO*
+- **Notes:** An ordered sequence, so it tests the course of development and not only its end. Needs expression measured as well as suction. Supporting paper, from the same group: Lau et al. (1997), *Oral feeding in low birth weight infants*, DOI [10.1016/s0022-3476(97)70240-3](https://doi.org/10.1016/s0022-3476(97)70240-3) (`lau-lowbirthweight`), in infants born at 26-29 weeks: feeding can succeed without the term pattern of suction and expression, and goes better when milk flows only while the infant sucks. *(From the abstract; check against the full text.)*
+
+## F-M28: Preterm feeding efficiency and experience
+
+- **Finding:** Preterm infants above 34 weeks' gestational age feed more efficiently than those below it, and at most gestational ages between 32 and 37 weeks, infants with more weeks of feeding experience feed more efficiently.
+- **Age:** 32-37 weeks' gestation
+- **Source:** Casaer et al., *Feeding behaviour in preterm neonates*. DOI [10.1016/0378-3782(82)90035-4](https://doi.org/10.1016/0378-3782(82)90035-4) (`casaer-feeding`)
+- **Paradigm:** 100 bottle-fed preterm infants. Efficiency is the milk taken per minute and the number of times the teat is inserted per 10 ml, related to gestational age and to weeks of feeding experience. *(From the abstract; check against the full text.)*
+- **Reproduced when:** *TODO*
+- **Notes:** Evidence for practice, against [F-M16](#f-m16-preterm-suck-rhythm-matures-with-age) and [F-M30](#f-m30-swallowing-pauses-shorten-with-gestation). It is observational: infants with more feeding experience are also older, even at the same gestational age at birth, so it does not separate practice from maturation. It also measures how well infants feed, not the rhythm of sucking. The abstract does not say outright whether "gestational age" means age at birth, which is how it is read here (*TODO*: check).
+
+## F-M29: Feeding experience predicts preterm feeding
+
+- **Finding:** In preterm infants, feeding experience is the best predictor of how well a feed goes. The number of sucks in the first burst also predicts it, and rises (weakly) with experience (r = 0.22).
+- **Age:** Preterm (exact ages are not in the abstract)
+- **Source:** Pickler et al., *Relationship of the first suck burst to feeding outcomes in preterm infants*. DOI [10.1097/00005237-200604000-00010](https://doi.org/10.1097/00005237-200604000-00010) (`pickler-firstburst`)
+- **Paradigm:** 95 preterm infants, observed without intervention. Outcomes are the percentage of the milk taken in the first 5 minutes, the volume per minute, and the percentage taken over the whole feed, in correlations and regressions with illness, maturity and experience. Sucks were measured from chin movement (Tamilia et al., 2014). *(From the abstract; check against the full text.)*
+- **Reproduced when:** *TODO*
+- **Notes:** Like [F-M28](#f-m28-preterm-feeding-efficiency-and-experience), evidence for practice, observational, and about how well infants feed rather than their rhythm.
+
+## F-M30: Swallowing pauses shorten with gestation
+
+- **Finding:** As preterm infants mature, the pause in breathing at each swallow gets shorter, and pauses spanning several swallows become fewer and shorter. This follows gestation rather than feeding experience. At term age, preterm infants still have more pauses longer than 4 s than term infants do.
+- **Age:** Preterm (28-37 weeks' gestation) up to term age, compared with term infants
+- **Source:** Hanlon et al., *Deglutition apnoea as indicator of maturation of suckle feeding in bottle-fed preterm infants*. DOI [10.1111/j.1469-8749.1997.tb07482.x](https://doi.org/10.1111/j.1469-8749.1997.tb07482.x) (`hanlon-apnoea`)
+- **Paradigm:** 42 bottle-fed preterm infants and 29 term infants, measuring how long breathing stops around swallows. *(From the abstract; check against the full text.)*
+- **Reproduced when:** *TODO*
+- **Notes:** Agrees with [F-M16](#f-m16-preterm-suck-rhythm-matures-with-age) that maturity matters more than experience, from an independent group, and with the fall in apneic swallows in [F-M2](#f-m2-breathing-sucking-and-swallowing). Term infants also have pauses spanning several swallows, so this is not fully mature at term.
+
+## F-M31: Sucking bursts lengthen over six months
+
+- **Finding:** Between 1 and 6 months, breastfed infants suck in longer bursts (17.8, 23.8 and 32.4 sucks per burst at 1, 3 and 6 months) and in fewer of them (33.9, 28.0 and 18.6 per feed). Both breastfed and bottle-fed infants come to take more milk per minute, with more sucks in a row.
+- **Age:** 1-6 months
+- **Source:** Taki et al., *Maturational changes in the feeding behaviour of infants - a comparison between breast-feeding and bottle-feeding*. DOI [10.1111/j.1651-2227.2009.01498.x](https://doi.org/10.1111/j.1651-2227.2009.01498.x) (`taki-maturational`)
+- **Paradigm:** Longitudinal: 16 breastfed and 8 bottle-fed infants, each measured at 1, 3 and 6 months. *(From the abstract; check against the full text.)*
+- **Reproduced when:** *TODO*
+- **Notes:** Continues [F-M15](#f-m15-suck-and-swallow-rhythm-in-the-first-month) past the first month. The significant differences are between 1 and 6 months. How much of it is growth, which a fixed-size robot does not do, is not known.
+
+## F-M32: Newborns control the shape of a suck
+
+- **Finding:** Newborns control suction along a smooth course: within a suck, the rate at which the pressure changes is bell-shaped, as it is in skilled adult movements such as reaching. The authors take this as evidence of a guide generated inside the nervous system (general tau theory).
+- **Age:** Newborn (term)
+- **Source:** Craig and Lee, *Neonatal control of nutritive sucking pressure: evidence for an intrinsic τ-guide*. DOI [10.1007/s002210050634](https://doi.org/10.1007/s002210050634) (`craig-tauguide`)
+- **Paradigm:** 12 term newborns, bottle-fed, with the intraoral pressure of each suck fitted to the course that tau theory predicts. *(From the abstract; check against the full text.)*
+- **Reproduced when:** *TODO*
+- **Notes:** Gives [P1](../../research/projects/P1-oral-cavity.md) a target for the shape of a single suck, where the other findings give its rate and size. The pressure profile is the finding; tau theory is one explanation of it.
+
+## F-M33: Preterm infants suck more weakly than term infants
+
+- **Finding:** Preterm infants suck with less pressure than term infants (peaks of 48.5 against 65.5 cm H2O), less often, and with less milk per suck, and do less work to take the same volume of milk. They also make fewer sucks per burst (7.7 against 13.6).
+- **Age:** 35.2-38.6 weeks PMA (the means of the preterm and term groups in Jain et al.)
+- **Source:** Jain et al., *Energetics and mechanics of nutritive sucking in the preterm and term neonate*. DOI [10.1016/s0022-3476(87)80213-5](https://doi.org/10.1016/s0022-3476(87)80213-5) (`jain-energetics`); Medoff-Cooper et al., *Neonatal sucking as a clinical assessment tool: preliminary findings*. [PubMed](https://pubmed.ncbi.nlm.nih.gov/2717440/) (`medoffcooper-tool`)
+- **Paradigm:** *Jain et al.:* 9 preterm and 9 term infants, about three weeks after birth, fed under the same conditions, recording intraoral pressure, flow, volume and work for each suck. *Medoff-Cooper et al.:* 44 preterm and 42 term infants, in a 5-minute test on an apparatus that measures sucking pressure. *(From the abstract; check against the full text.)*
+- **Reproduced when:** *TODO*
+- **Notes:** The two papers agree in direction but not in size: Medoff-Cooper et al. report maximum pressures of 84 (preterm) and 100.3 (term), and the abstract gives no unit. The sucks per burst are from Medoff-Cooper et al. The same comparison without milk is [F-M24](#f-m24-non-nutritive-sucking-at-birth).
 
 ## Physiological constraints
 

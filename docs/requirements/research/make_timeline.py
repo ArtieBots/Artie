@@ -36,6 +36,10 @@ OVERRIDES = {
     "F-M8": (14.0, BIRTH + 4 * WEEKS_PER_MONTH, "planning seen in fetuses from 14 weeks, absent at birth, reemerging at about 4 months"),
     "F-M10": (BIRTH, BIRTH + 2 * WEEKS_PER_MONTH, "stepping reflex in newborns, fading by about 2 months"),
     "F-M19": (BIRTH, BIRTH + 4.0, "term and preterm infants; exact ages not in the abstract, so placed in the first four weeks (Koenig et al.)"),
+    "F-M26": (32.0, 40.0, "preterm infants; exact ages not in the abstract, so placed from 32 to 40 weeks PMA (Mathew)"),
+    "F-M27": (32.0, 40.0, "preterm infants; exact ages not in the abstract, so placed from 32 to 40 weeks PMA (Lau et al.)"),
+    "F-M29": (32.0, 40.0, "preterm infants; exact ages not in the abstract, so placed from 32 to 40 weeks PMA (Pickler et al.)"),
+    "F-M30": (28.0, 40.0, "preterm infants of 28 to 37 weeks' gestation, followed up to term age (Hanlon et al.)"),
 }
 
 
