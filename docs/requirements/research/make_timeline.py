@@ -1,4 +1,4 @@
-"""Generate timeline.html and timeline.svg: every research finding plotted against developmental age.
+"""Generate timeline.html and timeline.svg: the research findings plotted against developmental age.
 
 Run from anywhere after editing the findings:
 
@@ -10,6 +10,11 @@ self-contained, interactive timeline.html next to them, plus a static timeline.s
 for the README. Only the standard library is used.
 
 With --check it writes nothing, and exits with an error if either file is out of date (CI runs this).
+
+A file with many findings can group them under headline findings. A group is a "## " section with a
+**Headline** field, and its findings are the "### F-" sections inside it. The timeline then plots one row
+for the group, spanning the ages of all its findings, instead of one row for each. A finding that isn't in
+a group ("## F-") gets a row of its own.
 
 An Age field it cannot place is reported, and the finding is left off the timeline until either the
 Age field is made more specific or an entry is added to OVERRIDES below.
@@ -35,6 +40,11 @@ OVERRIDES = {
     "F-M3": (24.0, 35.0, "two fetuses scanned between 24 and 35 weeks' gestation (Reissland et al.)"),
     "F-M8": (14.0, BIRTH + 4 * WEEKS_PER_MONTH, "planning seen in fetuses from 14 weeks, absent at birth, reemerging at about 4 months"),
     "F-M10": (BIRTH, BIRTH + 2 * WEEKS_PER_MONTH, "stepping reflex in newborns, fading by about 2 months"),
+    "F-M19": (BIRTH, BIRTH + 4.0, "term and preterm infants; exact ages not in the abstract, so placed in the first four weeks (Koenig et al.)"),
+    "F-M26": (32.0, 40.0, "preterm infants; exact ages not in the abstract, so placed from 32 to 40 weeks PMA (Mathew)"),
+    "F-M27": (32.0, 40.0, "preterm infants; exact ages not in the abstract, so placed from 32 to 40 weeks PMA (Lau et al.)"),
+    "F-M29": (32.0, 40.0, "preterm infants; exact ages not in the abstract, so placed from 32 to 40 weeks PMA (Pickler et al.)"),
+    "F-M30": (28.0, 40.0, "preterm infants of 28 to 37 weeks' gestation, followed up to term age (Hanlon et al.)"),
 }
 
 
@@ -89,37 +99,88 @@ def parse_age(text):
     return None
 
 
-def findings():
+def field(section, name):
+    return (re.search(rf"- \*\*{name}:\*\* (.*)", section) or [None, ""])[1].strip()
+
+
+def plain(text):
+    """Markdown to plain text: drop the citation keys, link targets and italics."""
+    text = re.sub(r"\s*\(`[^`]+`\)", "", text)
+    text = re.sub(r"\[([^\]]+)\]\((?:[^()\s]|\([^()\s]*\))+\)", r"\1", text)
+    return re.sub(r"\*([^*]+)\*", r"\1", text)
+
+
+def read_finding(section, fname, modality):
+    """One finding's section as (row, problem); the row is None if its age cannot be placed."""
+    head = re.match(r"#+ ((F-[A-Z]+\d+): (.*))", section)
+    fid, title = head.group(2), head.group(3).strip()
+    age = field(section, "Age")
+    if fid in OVERRIDES:
+        start, end, why = OVERRIDES[fid]
+        placement = f"Plotted as {why}."
+    else:
+        span = parse_age(age)
+        if span is None:
+            return None, f"{fid}: cannot place Age '{age}' (add it to OVERRIDES or make the Age field specific)"
+        start, end = span
+        placement = ""
+    return {
+        "label": f"{fid}  {title}", "heading": f"{fid}: {title}", "modality": modality,
+        "start": round(min(start, end), 3), "end": round(max(start, end), 3),
+        "age": age, "finding": plain(field(section, "Finding")),
+        "source": plain(field(section, "Source"))[:300],
+        "placement": placement, "members": [],
+        "url": GITHUB + fname + "#" + slug(head.group(1)),
+    }, None
+
+
+def read_group(section, fname, modality):
+    """A headline finding's section as (row, problems). Its span is that of the findings in it."""
+    title = re.match(r"## (.*)", section).group(1).strip()
+    members, problems = [], []
+    for sub in re.split(r"(?m)^(?=### F-)", section)[1:]:
+        row, problem = read_finding(sub, fname, modality)
+        members.append(row) if row else problems.append(problem)
+    if not members:
+        return None, problems + [f"{fname}: '{title}' has a Headline but no findings that can be placed"]
+    start, end = min(m["start"] for m in members), max(m["end"] for m in members)
+    n = len(members)
+    return {
+        "label": title, "heading": title, "modality": modality, "start": start, "end": end,
+        "age": age_label(start) if start == end else f"{age_label(start)} to {age_label(end)}",
+        "finding": plain(field(section, "Headline")), "source": "",
+        "placement": f"The span of {n} finding{'s' if n > 1 else ''}. Ages in weeks (wk) are postmenstrual.",
+        "members": [m["heading"] for m in members],
+        "url": GITHUB + fname + "#" + slug(title),
+    }, problems
+
+
+def rows():
+    """One row for each headline finding, and for each finding outside a group, in file order."""
     out, problems = [], []
     for fname, modality in FILES.items():
         text = (HERE / fname).read_text(encoding="utf-8")
-        # Only findings (## F-...); overview papers are ### headings and are skipped.
-        for sec in re.split(r"(?m)^(?=## F-)", text)[1:]:
-            head = re.match(r"## ((F-[A-Z]+\d+): (.*))", sec)
-            fid, title = head.group(2), head.group(3).strip()
-            field = lambda name: (re.search(rf"- \*\*{name}:\*\* (.*)", sec) or [None, ""])[1].strip()
-            age, finding, source = field("Age"), field("Finding"), field("Source")
-            if fid in OVERRIDES:
-                start, end, why = OVERRIDES[fid]
-                placement = f"Plotted as {why}."
+        for section in re.split(r"(?m)^(?=## )", text)[1:]:
+            if section.startswith("## F-"):
+                row, problem = read_finding(section, fname, modality)
+                found = [problem] if problem else []
+            elif field(section, "Headline"):
+                row, found = read_group(section, fname, modality)
             else:
-                span = parse_age(age)
-                if span is None:
-                    problems.append(f"{fid}: cannot place Age '{age}' (add it to OVERRIDES or make the Age field specific)")
-                    continue
-                start, end = span
-                placement = ""
-            source = re.sub(r"\s*\(`[^`]+`\)", "", source)
-            source = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", source)
-            out.append({
-                "id": fid, "title": title, "modality": modality,
-                "start": round(min(start, end), 3), "end": round(max(start, end), 3),
-                "age": age, "finding": re.sub(r"\*([^*]+)\*", r"\1", finding),
-                "source": re.sub(r"\*([^*]+)\*", r"\1", source)[:300],
-                "placement": placement,
-                "url": GITHUB + fname + "#" + slug(head.group(1)),
-            })
+                # Overview papers and other notes. A finding here would be left off without a word, and
+                # only findings have a "Reproduced when".
+                row, found = None, [
+                    f"{fid}: it is in a section with no Headline field, so it is not on the timeline"
+                    for fid in re.findall(r"(?ms)^### (F-[A-Z]+\d+):(?:(?!^### ).)*?^- \*\*Reproduced when:", section)]
+            problems += found
+            if row:
+                out.append(row)
     return out, problems
+
+
+def count(items):
+    """How many findings the rows cover."""
+    return sum(len(d["members"]) or 1 for d in items)
 
 
 PAGE = """<!doctype html>
@@ -172,9 +233,10 @@ svg { display: block; width: 100%; touch-action: pan-y; }
 </head>
 <body>
 <h1>Findings Timeline</h1>
-<p class="lede">Every <a href="__README__">research requirement</a> plotted at the developmental age it describes. The axis is
+<p class="lede">The <a href="__README__">research requirements</a> plotted at the developmental ages they describe. Related findings
+share a row, under their headline finding, which spans all of their ages. The axis is
 postmenstrual age: weeks of gestation before birth, then days and months after a full-term birth at 40 weeks.
-Hover a finding for details; click it to open it. To zoom, use the span buttons, or hold Ctrl (Cmd on a Mac) and
+Hover a row for details; click it to open it. To zoom, use the span buttons, or hold Ctrl (Cmd on a Mac) and
 scroll over the chart, or pinch on a trackpad; drag to pan.</p>
 <div class="controls">
   <fieldset><legend>Modality</legend>__MODALITIES__</fieldset>
@@ -186,7 +248,7 @@ scroll over the chart, or pinch on a trackpad; drag to pan.</p>
   </fieldset>
 </div>
 <div id="chart"><svg id="svg" role="img" aria-label="Timeline of research findings by developmental age"></svg></div>
-<p class="note">__COUNT__ findings. Spans for findings with vague ages are explained in their details. Generated from the findings
+<p class="note">__COUNT__ findings, in __ROWS__ rows. Spans for findings with vague ages are explained in their details. Generated from the findings
 files by <code>make_timeline.py</code>; regenerate it after editing them.</p>
 <div id="tip" role="tooltip"></div>
 <script>
@@ -265,7 +327,7 @@ function render() {
   rows.forEach((d, i) => {
     const y = TOP + i * ROW_H + ROW_H / 2;
     const label = el("text", { x: 8, y: y + 4, class: "row-label" }, svg);
-    label.textContent = (d.id + "  " + d.title).slice(0, 34) + ((d.id + "  " + d.title).length > 34 ? "…" : "");
+    label.textContent = d.label.slice(0, 34) + (d.label.length > 34 ? "…" : "");
     label.addEventListener("click", () => window.open(d.url, "_blank", "noopener"));
     el("rect", { x: 4, y: y - 5, width: 4, height: 10, rx: 1, fill: COLORS[d.modality] }, svg);
     const xa = X(d.start), xb = X(d.end);
@@ -276,10 +338,11 @@ function render() {
     } else {
       mark = el("rect", { x: xa, y: y - 6, width: xb - xa, height: 12, rx: 6, fill: COLORS[d.modality], "fill-opacity": 0.85, class: "mark", tabindex: 0 }, g);
     }
-    mark.setAttribute("aria-label", `${d.id}: ${d.title}. Age: ${d.age}`);
+    mark.setAttribute("aria-label", `${d.heading}. Age: ${d.age}`);
     const show = ev => {
-      tip.innerHTML = `<b>${esc(d.id)}: ${esc(d.title)}</b>${esc(d.finding)}<div class="meta">Age: ${esc(d.age)}` +
-        (d.placement ? `<br>${esc(d.placement)}` : "") + `<br>${esc(d.source)}</div>`;
+      tip.innerHTML = `<b>${esc(d.heading)}</b>${esc(d.finding)}<div class="meta">Age: ${esc(d.age)}` +
+        (d.placement ? `<br>${esc(d.placement)}` : "") + (d.source ? `<br>${esc(d.source)}` : "") +
+        d.members.map(m => `<br>${esc(m)}`).join("") + `</div>`;
       tip.style.display = "block";
       place(ev);
     };
@@ -397,16 +460,15 @@ def static_svg(items):
         out.append(f'<text x="{x}" y="{H - BOTTOM + 18}" text-anchor="middle" class="tick">{age_label(w)}</text>')
     out.append(f'<text x="{X(BIRTH)}" y="{TOP - 12}" text-anchor="middle" class="tick" style="fill: var(--birth)">full-term birth</text>')
     out.append(f'<text x="{x0}" y="{TOP - 12}" class="tick">gestation →</text>')
-    # One row per finding.
+    # The rows.
     for i, d in enumerate(items):
         y = TOP + i * ROW_H + ROW_H / 2
         color = f"var(--{d['modality'].lower()})"
-        label = f"{d['id']}  {d['title']}"
-        label = label[:34] + ("…" if len(label) > 34 else "")
+        label = d["label"][:34] + ("…" if len(d["label"]) > 34 else "")
         out.append(f'<rect x="4" y="{y - 5}" width="4" height="10" rx="1" fill="{color}"/>'
                    f'<text x="12" y="{y + 4}" class="label">{esc(label)}</text>')
         xa, xb = X(d["start"]), X(d["end"])
-        title = f"<title>{esc(d['id'])}: {esc(d['title'])}. Age: {esc(d['age'])}</title>"
+        title = f"<title>{esc(d['heading'])}. Age: {esc(d['age'])}</title>"
         if xb - xa < 6:
             out.append(f'<circle cx="{round((xa + xb) / 2, 2)}" cy="{y}" r="5.5" fill="{color}">{title}</circle>')
         else:
@@ -418,7 +480,7 @@ def static_svg(items):
 
 def main():
     check = "--check" in sys.argv[1:]
-    items, problems = findings()
+    items, problems = rows()
     for p in problems:
         print("WARNING:", p, file=sys.stderr)
     modalities = "".join(
@@ -427,7 +489,8 @@ def main():
         for m in FILES.values())
     page = (PAGE.replace("__DATA__", json.dumps(items, ensure_ascii=False))
                 .replace("__MODALITIES__", modalities)
-                .replace("__COUNT__", str(len(items)))
+                .replace("__COUNT__", str(count(items)))
+                .replace("__ROWS__", str(len(items)))
                 .replace("__README__", html.escape(GITHUB + "README.md")))
     outputs = {"timeline.html": page, "timeline.svg": static_svg(items)}
     if check:
@@ -438,13 +501,13 @@ def main():
             print(f"Out of date: {', '.join(stale)}. Run: python docs/requirements/research/make_timeline.py",
                   file=sys.stderr)
             return 1
-        print(f"timeline.html and timeline.svg are up to date ({len(items)} findings).")
+        print(f"timeline.html and timeline.svg are up to date ({count(items)} findings in {len(items)} rows).")
         return 1 if problems else 0
     for name, text in outputs.items():
         (HERE / name).write_text(text, encoding="utf-8", newline="\n")
-    print(f"Wrote timeline.html and timeline.svg with {len(items)} findings ({len(problems)} left off).")
+    print(f"Wrote timeline.html and timeline.svg with {count(items)} findings in {len(items)} rows ({len(problems)} problems).")
     for d in items:
-        print(f"  {d['id']:6s} {d['start']:6.2f}-{d['end']:6.2f} wk PMA  <- {d['age']}")
+        print(f"  {d['label'][:34]:34s} {d['start']:6.2f}-{d['end']:6.2f} wk PMA  <- {d['age']}")
     return 1 if problems else 0
 
 
